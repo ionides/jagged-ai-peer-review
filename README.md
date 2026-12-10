@@ -12,7 +12,7 @@ The manuscript is `ms.qmd`. To compile:
 quarto render ms.qmd --to pdf
 ```
 
-**Requirements:** Quarto, Python 3, `pandas`, `numpy`, `scipy`, `matplotlib`.
+**Requirements:** Quarto, Python 3, `pandas`, `numpy`, `scipy`, `matplotlib`, `seaborn`, `scikit-learn`.
 
 **Model:** All AI reviews were generated using `claude-sonnet-4-6` (April–May 2026).
 
@@ -140,7 +140,7 @@ The two headline metrics, chosen to treat AI-unique and human-unique findings sy
 **Human Overlap** = 1 − E / (total human issues), computed per project from each sub-report's Coverage record. 
 **AI-Unique Rate** = A + C / (total AI findings) = A + C / (A + B + C + D), computed per project from each sub-report's Findings classification.
 
-The two labels A and E used for computing the two measures given above are explored further in @fig-themes (Figure 3) and @fig-matrix (Figure 4) in the paper.
+The labels used for computing the two measures are explored further in Figure 3 (human issues by E vs. B/D coverage, and AI-only A/C findings, by theme) and Figure 4 (A/C findings by agent) in the paper.
 
 #### Classification Rules
 

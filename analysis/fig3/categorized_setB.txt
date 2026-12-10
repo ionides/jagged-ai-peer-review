@@ -1,0 +1,914 @@
+Theme definitions:
+1. Statistical interpretation — misreading or mischaracterizing statistical results
+2. Model improvement direction — what structural change would actually fix the problem
+3. Argumentation / narrative — coherence, motivation, logical consistency of the write-up
+4. Presentation / visualization — figures, tables, captions, formatting, numbers
+5. Domain / data context — subject-matter knowledge, data provenance, real-world meaning
+6. Technical / coding error — code or computation that does not do what the stated method says
+
+============================================================
+W21
+============================================================
+
+[W21_PROJECT01] "We observe no significant evidence that the ARIMA model performs better than white noise" is an error: The AIC table shows that ARMA(1,1) is a big improvement over white noise, with some small potential advantage from larger models.
+→ 1. Statistical interpretation
+
+[W21_PROJECT01] The authors identify model misspecification as a likely cause of the high variability when numerically evaluating and maximizing the likelihood. In the time allowed, it is hard to resolve such issues. The high weekly variability in measurement (likely not present in the actual transmission dynamics) may be relevant. Also, perhaps the noise modeling in the process and/or measurement model is a misfit.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT01] What is the red horizontal line in the log_test_positive_ratio plot?
+→ 4. Presentation / visualization
+
+[W21_PROJECT02] Please explain what the "infected" variable measures. Is it the number of positive tests? Does this raise issues for understanding the data?
+→ 5. Domain / data context
+
+[W21_PROJECT02] The project support a claim that "It is impossible to use SEIR, SEIQR and SECSDR to simulate the daily Infected case no matter how to change the parameters" but it is possible to make appropriate modifications to allow these models to fit the data. The key question becomes what modification(s) are needed. In the conclusion, the project notes that time-varying parameters could be the key for doing this. Retrospectively, the authors might have tried to hypothesize how adding extra Q, C, D compartments will fix the problem before spending time on these model variations.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT03] The ordinary differential equation (ODE) models written down do not perfectly match the POMP model implemented. The ODE is a deterministic skeleton corresponding to the POMP model.
+→ 6. Technical / coding error
+
+[W21_PROJECT03] The first SIRV model fits considerably better (8 units of log likelihood gained, for two degrees of freedom, the parameters u and σ). The model is still not fully identifiable, but that is not needed to do a likelihood ratio test.
+→ 1. Statistical interpretation
+
+[W21_PROJECT03] The second SIRV model does not give this improvement in log likelihood, so gives a worse description of vaccination. One could investigate why, e.g., by looking at conditional log likelihoods to see which time points are less well described. A problem with the coding of this model is that there is a t² in the model for vaccination which is incorrectly included as dt² in the latent process model equations and code. That could explain some of the issue.
+→ 6. Technical / coding error
+
+[W21_PROJECT03] There could be benefits from running the code for longer, perhaps even using the greatlakes cluster.
+→ 2. Model improvement direction
+
+[W21_PROJECT04] In Section 5.3, notice the indications of bimodality in the likelihood surface (clustered values in the maximized log likelihood). One mode has likelihood roughly 2 log units higher. They correspond to quite different values of phi and H_0. This would be worth further comment, interpretation and maybe investigation.
+→ 1. Statistical interpretation
+
+[W21_PROJECT04] There is a possibility of a relationship in the coherence plot at low frequencies (e.g., a coherence close to 0.6 at frequency close to zero). Is this where you would expect the relationship, or were you expecting a high frequency relationship?
+→ 1. Statistical interpretation
+
+[W21_PROJECT04] Similarly, when making a likelihood ratio test, explain exactly what was tested and how.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT05] There is evidence of model misspecification. The perturbed model (with parameters having a random walk) obtains log likelihoods around -300. As the perturbations decrease, the likelihood goes down and filtering failures (large drops in the estimated likelihood) start occurring. This is most likely a result of insufficient process and/or measurement noise.
+→ 1. Statistical interpretation
+
+[W21_PROJECT05] All models use binomial measurement, which can be problematic partly because of the bounded support and partly because it cannot fit overdispersion. Similarly, no models included additional noise in the rates.
+→ 2. Model improvement direction
+
+[W21_PROJECT05] Reference list is limited to course notes, plus the data set source. More context could be added.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT06] All the models used are stationary, and the WallStreetBets intervention is perhaps temporary, so there might be room for improvement on these business-as-usual financial models. For example, perhaps volatility might increase with increasing stock price when there is a deliberate manipulation of the stock price, and this is the opposite of the usual pattern.
+→ 5. Domain / data context
+
+[W21_PROJECT06] Make sure the text explains what is going on: usually, we only show code and computer output that is part of the story explained in the text.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT06] In Conclusions: compare the maximized log likelihood, not the median log likelihood from a stochastic search.
+→ 1. Statistical interpretation
+
+[W21_PROJECT06] If some parameters are weakly identified, that is not necessarily a problem for the model: it just means that those parts of the model are not so important.
+→ 1. Statistical interpretation
+
+[W21_PROJECT06] The maximized likelihood may be more relevant than the median when doing multiple searches to numerically maximize the likelihood.
+→ 1. Statistical interpretation
+
+[W21_PROJECT06] The assumptions and purposes of the different models could be discussed more, to put the maximized likelihoods and other results in context.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT06] In the global search, the convergence points form two clusters, most clearly seen in log likelihood vs $\mu_h$.
+→ 1. Statistical interpretation
+
+[W21_PROJECT06] Some sections are short on motivation: if you have a section on filtering simulated data, you should explain briefly why it is there, and what you learn from it.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT07] Rather than estimating $N$ to fit in with the normalization, one could perhaps try to include the normalization in the measurement model? It is not immediately clear how to do that, so it would need more work.
+→ 2. Model improvement direction
+
+[W21_PROJECT07] The plots called "profiles" are incorrectly calculated. From the code, we see they are computed as a profile over $\eta$ and plotted against other parameters. That may explain some of the issues with interpreting the plots.
+→ 6. Technical / coding error
+
+[W21_PROJECT08] The decreasing likelihood in the HMM search is likely a symptom of model misspecification: the model needs extra noise to explain the data, and this noise is provided by the perturbations in early iterations of the IF2 optimization. As the optimization algorithm decreases the perturbations, the perturbed likelihood goes down even as the proper likelihood (of the actual model, without perturbations) increases.
+→ 1. Statistical interpretation
+
+[W21_PROJECT09] The plot of "recovered" exactly matches "new cases". Something strange may be going on. The project does not explain how "recovered" is defined.
+→ 6. Technical / coding error
+
+[W21_PROJECT09] For the ODE analysis, the fitted cumulative incidence is not increasing. Clearly, there is some error.
+→ 6. Technical / coding error
+
+[W21_PROJECT10] The project did not get so far into the POMP modeling. The simulated models have far less variability than the data, which likely explains why they cannot provide a statistical fit. Modeling multiple COVID waves is not easy: see Projects 13 and 15 for successful approaches.
+→ 2. Model improvement direction
+
+[W21_PROJECT11] The perturbed model (with parameters having a random walk) obtains log likelihoods around -300. As the perturbations decrease, the likelihood goes down and filtering failures (large drops in the estimated likelihood) start occurring. This is most likely a result of insufficient process and/or measurement noise. All models use binomial measurement, which can be problematic partly because of the bounded support and partly because it cannot fit overdispersion. Similarly, no models included additional noise in the rates.
+→ 1. Statistical interpretation
+
+[W21_PROJECT11] Effective sample size is often close to zero, which is another indication of insufficient stochasticity in the model. Modeling multiple COVID waves is not easy: see Projects 13 and 15 for successful approaches.
+→ 1. Statistical interpretation
+
+[W21_PROJECT11] References should follow a standard format. Links are helpful, but one should be able to look through the reference list without clicking on each one.
+→ 4. Presentation / visualization
+
+[W21_PROJECT12] The initial simulation is much too variable to match the data, but that is just a consequence of the initial guess parameters. Better to present simulations at plausible parameter values, say the MLE.
+→ 4. Presentation / visualization
+
+[W21_PROJECT12] The trial simulation for the stochastic volatility model does not take plausible values, compared to the data. This may be fixed after likelihood maximization, but could use checking and discussing.
+→ 1. Statistical interpretation
+
+[W21_PROJECT12] Did the authors look at diagnostic plots to investigate model specification and convergence issues?
+→ 3. Argumentation / narrative
+
+[W21_PROJECT13] Section 2.2 presents an ODE model and then a POMP model including stochasticity, but does not explain the relationship between the two. The ODE model is the deterministic skeleton for the actual model used. Additionally, there is an inconsistency: the SE rate is correctly proportional to I+A+P in the stochastic version, but only proportional to I in the skeleton, which is presumably a typo.
+→ 6. Technical / coding error
+
+[W21_PROJECT13] Overdispersion in the process model might also help — the binomial process noise seems too small to fit the data well.
+→ 2. Model improvement direction
+
+[W21_PROJECT13] The convergence plots show weak identifiability of some parameters, and this should be noted.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT14] The project interprets the maximization difficulty in terms of the challenge of searching a large box. The local search is quite successful, with many searches jumping up to the consensus maximum around 500. The global search finds two modes, one with a reporting rate around 10% and another with a close to 100%. The latter corresponds to quite a different interpretation, where depletion of susceptibles has no dynamic importance. There is also some hint of a third mode, with even lower reporting rate.
+→ 1. Statistical interpretation
+
+[W21_PROJECT14] The log likelihood search sometimes falls off a likelihood cliff, perhaps because the binomial distribution in the measurement and/or process models does not always have quite enough stochasticity to explain the data. Viewing the log likelihood on this scale makes it hard to distinguish the likelihoods of the candidate modes.
+→ 1. Statistical interpretation
+
+[W21_PROJECT14] The measurement model in the code is negative binomial, rather than the binomial reported in the text, so if overdispersion is the issue it could be needed in the process model.
+→ 6. Technical / coding error
+
+[W21_PROJECT14] The search and results might look cleaner if phase were reparameterized to take values only in $(0,2\pi)$ since otherwise the periodicity of phase adds extra clutter to the numerical results.
+→ 2. Model improvement direction
+
+[W21_PROJECT15] A time-varying measurement model would also make sense in the context of COVID.
+→ 2. Model improvement direction
+
+[W21_PROJECT16] The project acknowledges that the computation put into maximizing the stochastic volatility model might be insufficient - for example, there is a trend in the likelihood against H_0 suggesting that more searching would yield gains. However, an advantage of GARCH is that it is quicker to compute with.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT16] The POMP modeling part of project looks to be carried out hastily. The profile shows evidence for phi < 1, but that does not make the likelihood for phi=1 "unstable", just lower. The profile is a better search than the local investigation, and even finds a slightly higher likelihood than the global search - the maximized profile likelihood should be taken as the new estimate of the MLE.
+→ 1. Statistical interpretation
+
+============================================================
+W22
+============================================================
+
+[W22_PROJECT01] Fig 1. "Blue line" in caption should read red line.
+→ 4. Presentation / visualization
+
+[W22_PROJECT01] ARIMA models with different levels of integration ($D\neq 0$) do not have directly comparable likelihoods.
+→ 1. Statistical interpretation
+
+[W22_PROJECT01] A key feature that the ARIMA models can explain here, which the GARCH and stochastic volatility cannot, is the strong weekly periodicity. People play more video games on weekends. You would have to put that into the volatility models to see if they can add value to ARMA. Or you could compare with 7-day differences. Or model weekly totals.
+→ 2. Model improvement direction
+
+[W22_PROJECT01] There is no particular rationale given for why a stochastic leverage model might be suitable for game play. Why would volatility be associated with increases or decreases in game play? It seemed more like an exercise in running code developed for a different situation.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT01] A model (and/or exploratory analysis) explicitly linking the game growth to COVID incidence would have been nice. Since the introduction discusses an interaction between COVID levels, one may expect the work to move toward a model including such an interaction.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT01] The choice $p=5$, $q=5$ in GARCH(p,q) is not explained.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT02] The profile for beta is flat over this interval. You have not justified a confidence interval of around 3-7.
+→ 1. Statistical interpretation
+
+[W22_PROJECT02] The conclusion "the confidence intervals of the two transmission rates are sill the same" is wrong. The obtained intervals are determined only by the interval over which the profile has been calculated. It would be more correct to say that in both cases beta is unidentifiable over this interval.
+→ 1. Statistical interpretation
+
+[W22_PROJECT02] The weak identifiability might suggest exploring the possibility of fixing one or more parameter at scientifically plausible values.
+→ 2. Model improvement direction
+
+[W22_PROJECT02] Figure captions, figure numbers and section numbers would make it easier for referees.
+→ 4. Presentation / visualization
+
+[W22_PROJECT02] It would be good to have a benchmark likelihood, e.g. from log ARMA. The project references a previous project which does carry out a benchmark analysis, and one could follow their approach.
+→ 2. Model improvement direction
+
+[W22_PROJECT03] It is hard to comment constructively on an incomplete piece of work.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT03] References are missing.
+→ 4. Presentation / visualization
+
+[W22_PROJECT03] Evidently, the authors ran out of time. It is okay if time limits the scope of the analysis, but that does not need to limit the level of scholarship.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT03] More background on Twitch in general and the data in particular would have been useful to many readers.
+→ 5. Domain / data context
+
+[W22_PROJECT04] Figure captions would be helpful. For the simulations, the blue line is presumably the data, but this is not described.
+→ 4. Presentation / visualization
+
+[W22_PROJECT04] Diagnostics show a difficulty explaining the resurgence at the end of the data (low effective sample size) but this may not be too critical.
+→ 1. Statistical interpretation
+
+[W22_PROJECT04] The fits around the MLE have a very high reporting rate, close to 1. How do you interpret that?
+→ 5. Domain / data context
+
+[W22_PROJECT04] It would be good to compare the likelihood (equivalently, AIC) between the mechanistic model and the ARMA benchmark. In this case, it appears ARMA does somewhat better - maybe showing potential room for improvement in the model.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT04] Typo: "$I_t$: the number of recovered at time $t$"
+→ 4. Presentation / visualization
+
+[W22_PROJECT05] Weekly periodicity cannot be described by GARCH.
+→ 1. Statistical interpretation
+
+[W22_PROJECT05] Very few replications are carried out for the Monte Carlo inference. This may be due to time constraints, but such limitations need to be mentioned.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT05] Why is the pairs plot so sparse? Is it because a likelihood cutoff was used which led to only one point being included? A referee noticed that, in the plots of local search, the reader can find that log likelihood doesn't converge in the process of iteration. By looking into the code, we find that the iterating filter was done for 20 times, but only 8 of them are shown on the plot, which means the other 12 of them got problematic results. The common case is that the functions of `rmeasure` and `dmeasure` aren't set properly so they return `NA` values, or the model design needs to be improved. In practice, some bad initial values of parameters can also cause this problem. The authors can try to solve this problem by tuning the parameters, debugging the measurement functions or redesigning the model.
+→ 6. Technical / coding error
+
+[W22_PROJECT05] It would be interesting to see a likelihood comparison between the different models.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT06] Signs in the "conservation of mass" flow equations are wrong. For example, we should have $S(t)=S(t_0)- N_{SE}(t)$.
+→ 6. Technical / coding error
+
+[W22_PROJECT06] The report does not describe the measurement model. From the code, one can see that the `dnbinom` specification is incorrect, since it uses a parameterization corresponding to a binomial distribution.
+→ 6. Technical / coding error
+
+[W22_PROJECT06] A benchmark (perhaps log-ARMA) would help to establish the goodness of fit of the model, or identify misspecification issues.
+→ 2. Model improvement direction
+
+[W22_PROJECT06] In the code, the authors set $E(0) = 14$ and $I(0) = 7$ but did not explain this setting in the report. This may be done to match by eye, but it should be explained and the decision could have consequences for the conclusions.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT07] Model is missing a normal error in the term $Y_n = \exp\{H_n/2\} \epsilon_n$.
+→ 6. Technical / coding error
+
+[W22_PROJECT07] Conclusion: "The POMP models perform much better than the GARCH for both Ford and Tesla" does not seem to be supported by the likelihoods. But, it looks like the Tesla POMP model was fitted to a reduced length time series (for practical reasons of finishing the analysis) which is not described in the report.
+→ 1. Statistical interpretation
+
+[W22_PROJECT07] An AIC table for ARMA(p,q) is mentioned but not shown.
+→ 4. Presentation / visualization
+
+[W22_PROJECT07] Plotting simulations from the mechanistic models would allow us to visually assess the fitted models and compare the performance of the local to the global search.
+→ 4. Presentation / visualization
+
+[W22_PROJECT07] Typo: "(why we want to use log return instead of return?)" should be deleted. Also, in technical contexts, we usually say "return" to refer to the so-called log return.
+→ 4. Presentation / visualization
+
+[W22_PROJECT08] The report raises the question of why the SEIREIR model fits worse than ARIMA. Perhaps plotting on a log scale might help. One might see that the fixed initial conditions (especially $I_0=100$) are problematic.
+→ 2. Model improvement direction
+
+[W22_PROJECT08] The authors also tried to learn the periodicity in data using smoothed periodogram. However, the related plot (smoothed periodogram) is missing in the report.
+→ 4. Presentation / visualization
+
+[W22_PROJECT08] The author stated that "The result shows that ARIMA(2,1,0) is better for the data.". However, the rejection of alternative hypotheses (I assume that is what happened) does not really mean one is better than another but more like choosing alternative over null is not statistically supported.
+→ 1. Statistical interpretation
+
+[W22_PROJECT08] The iterated filtering convergence plots show incomplete convergence: the likelihood continues to go up. This suggests more iterations, and/or a larger random walk standard deviation.
+→ 1. Statistical interpretation
+
+[W22_PROJECT08] More discussion of the parameters corresponding to the MLE (or parameter values with likelihood close to the identified maximum) would be nice to see.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT08] Captions for graphs would help the reader.
+→ 4. Presentation / visualization
+
+[W22_PROJECT08] Typo: "We fix $N=843400$" should be $84.34 \times 10^6$
+→ 6. Technical / coding error
+
+[W22_PROJECT09] Further diagnostic analysis could investigate which data points are problematic for the mechanistic model to explain (e.g., using effective sample size) which might lead to insights on ways to get improved understanding in future.
+→ 2. Model improvement direction
+
+[W22_PROJECT09] A bug has led to a collection of identical points reported for the global search.
+→ 6. Technical / coding error
+
+[W22_PROJECT09] The conclusion $b_2>b_1$ may not be statistically significant. One could make a suitable profile likelihood, or equivalently a likelihood ratio test.
+→ 1. Statistical interpretation
+
+[W22_PROJECT09] The initial values for the state variables $E_0 = 30$, $I_0 = 30$ may be questionable. As an alternative, the initial states for $E$ and $I$ could be parameterized similarly to $S$, as in lecture notes Ch 17.
+→ 2. Model improvement direction
+
+[W22_PROJECT09] The local search shows issues. The log likelihood diverges with iterations. Possibly, the authors could plot particle filters diagnostic and look at ESS, which might give clues what is going wrong. Problematic model assumptions could be state initializations and/or process overdispersion. It is also possible that reducing the random walk size would change the local search trends.
+→ 1. Statistical interpretation
+
+[W22_PROJECT09] The report does not specify the measurement model.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT10] The paper used a Negative Binomial measurement model for the SIR model and a normal approximation to the Binomial for the SEAPIRD model. This difference, and its potential consequences, should be discussed.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT10] The omicron SIR model is fitted with $N=5\times 10^5$ whereas in the text and elsewhere the authors report $N=5\times 10^7$. This is a major problem, only detectable via careful reading by someone with access to the code. It could be avoided by not hard-coding numbers in the report.
+→ 6. Technical / coding error
+
+[W22_PROJECT11] The outlier removal decisions seem reasonable. However, the county data reveal that some of these outliers are shared across counties, which makes it harder to explain them as data collection or processing errors.
+→ 5. Domain / data context
+
+[W22_PROJECT11] The MIF2 diagnostics show that some of the searches essentially failed (green and cyan in the local search). It might be clearer to remove them from subsequent analysis.
+→ 4. Presentation / visualization
+
+[W22_PROJECT11] It would be useful to compare to an ARMA or log-ARMA benchmark likelihood, to give some indication of whether substantial additional changes are required reach the point of having a mechanistic model with good statistical fit.
+→ 2. Model improvement direction
+
+[W22_PROJECT12] For the mechanistic model, one either has to analyze cases summed over weeks or to explicitly model the weekly periodicity.
+→ 2. Model improvement direction
+
+[W22_PROJECT12] Compare the mechanistic fit likelihoods to the ARMA benchmark.
+→ 2. Model improvement direction
+
+[W22_PROJECT12] For the ADF test, it is best not to present unprocessed R output. Better still, one could avoid the test entirely. ADF is only a test against a unit root hypothesis. Simply plotting the data would be better to detect a wider range of phenomena that might suggest a nonstationary model.
+→ 4. Presentation / visualization
+
+[W22_PROJECT12] Fig 14 shows clearly how the initial values are inappropriately specified for the model. Also, how the model fails to capture the week day effect in the data. The model has to compensate for these shortcomings by having a large amount of noise in order to do its best to fit the data.
+→ 1. Statistical interpretation
+
+[W22_PROJECT12] The fixed choices $E_0=30000$ and $I_0=15000$ are not discussed - one must go to the code to find them. However, these unsuccessful choices critically affect all the other model-based analysis. Better to estimate them from data.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT13] Why are initial values treated as known, rather than estimated?
+→ 3. Argumentation / narrative
+
+[W22_PROJECT13] The fixed initial value of H does not make sense, but perhaps this does not matter since it gets reset to zero at each observation time.
+→ 6. Technical / coding error
+
+[W22_PROJECT13] The fixed value $\phi=14$ is not explained.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT13] It could be interesting to compare the results for California and Texas, but the report does not make progress on that. Indeed, the report does not put the analysis into the context of the characteristics of the two states analyzed.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT13] The visual simulation of local search in California seems to give the wrong value of original daily new cases report in the plot, because the line is the same as the one in Texas. This may be a result of a coding problem where some variable names are re-used for the California and Texas cases.
+→ 6. Technical / coding error
+
+[W22_PROJECT13] There is a sign mistake in $\mathrm{Binomial}(S,1-\exp\{\beta \frac{1}{N} \Delta t \})$ which may have been inherited from https://ionides.github.io/531w21/final_project/project15/blinded.html. It is okay to borrow from cited past projects, but one should borrow critically.
+→ 6. Technical / coding error
+
+[W22_PROJECT13] The results are shown at low computational intensity, for example, only 5 iterations are used to look for the MLE in the local search. Evidently, the group did not learn to take advantage of greatlakes.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT14] One could use t-distributed returns within a stochastic volatility model, with or without leverage.
+→ 2. Model improvement direction
+
+[W22_PROJECT14] The convergence diagnostics for the Breto model are disappointing, showing decreasing likelihoods and substantial variation. This could indicate model misspecification of some kind.
+→ 1. Statistical interpretation
+
+[W22_PROJECT14] The local search for the stochastic volatility model has nice consistent results, but also shows a steady decline in the likelihood as the random walk variance on parameters is reduced, indicative of model misspecification. Maybe t-distributed returns would help with this?
+→ 1. Statistical interpretation
+
+[W22_PROJECT14] In the Heston model, the authors also illustrate the model formulas and useful notations. However, for the first plot, there is no proper interpretation or caption to describe which row is the simulated volatility or the actual volatility.
+→ 4. Presentation / visualization
+
+[W22_PROJECT14] It would be helpful (and maybe interesting) to compare simulations from all the fitted models.
+→ 4. Presentation / visualization
+
+[W22_PROJECT15] The model is initialized with I=1, which may be inappropriate here. That may explain why the simulations start slower than the data. It could also seriously bias parameter estimates. Plotting the simulations and data on a log scale would help to make this evident.
+→ 2. Model improvement direction
+
+[W22_PROJECT15] For the delta wave, this problem is particularly acute (the omicron wave seems to start plausibly from I=1). Consequences of this can be diagnosed by the evidence of noisy likelihood maximization and high noise in the resulting simulations as they try to fit the data from an inappropriate initial condition.
+→ 6. Technical / coding error
+
+[W22_PROJECT15] Comparing to a benchmark likelihood, such as log-ARMA, might also have helped to identify model misspecification issues.
+→ 2. Model improvement direction
+
+[W22_PROJECT15] Fixing rho=0.1 is a strong assumption that should be relaxed later.
+→ 2. Model improvement direction
+
+[W22_PROJECT15] The profile likelihood should be based on a smooth curve based on the Monte Carlo point estimates. Sometimes it is helpful to plot the points, but these cannot readily give a formal interval.
+→ 1. Statistical interpretation
+
+[W22_PROJECT15] All these issues together result in a model that gives unstable likelihood evaluation and is hard to filter and hence to obtain maximum likelihood estimates.
+→ 1. Statistical interpretation
+
+[W22_PROJECT15] Typo in the title: "Comparsion". Many other typos may make readers wonder if the numerical work is similarly careless. Readers use easier-to-measure writing quality as a proxy for harder-to-see technical care.
+→ 4. Presentation / visualization
+
+[W22_PROJECT16] The model has no measurement or process over-dispersion which might cause problems fitting to data. This could explain the observed difficulties with convergence of the optimization.
+→ 2. Model improvement direction
+
+[W22_PROJECT16] A benchmark (e.g., ARMA or iid negative binomial) would help see whether the mechanistic model has reasonable statistical fit.
+→ 2. Model improvement direction
+
+[W22_PROJECT16] The authors propose a complex model, and to make progress they fix many of the parameters. That could be problematic if one or more parameters are accidentally fixed in a way that disagrees with the data.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT17] "4 of the AR polynomial roots are inside the unit circle and one of the MA polynomial roots are inside the unit circle" does not seem to match the figure. Also, the figure shows inverse roots so they should be inside for invertibility and causality.
+→ 1. Statistical interpretation
+
+[W22_PROJECT17] "most of the residual values stay close to the horizontal line y=0" suggesting a good fit of our model" is not a warranted conclusion. The residuals show heteroskedasticity and/or long tails, with some autocorrelation. Residuals are centered on zero by construction.
+→ 1. Statistical interpretation
+
+[W22_PROJECT17] I(0)=270000 is a very large number of initial infected individuals. This is fixed in the code, rather than being estimated, which could cause problems with fitting other parameters.
+→ 5. Domain / data context
+
+[W22_PROJECT17] Likelihoods are not quite comparable before and after differencing. This could explain all or some of the difference between the SARIMA and SEIR log likelihoods. Note that SEIR beats the ARMA likelihood.
+→ 1. Statistical interpretation
+
+[W22_PROJECT17] The source of the data is unclear. The Kaggle link provided refers to something not updated since 2020-07-27. The authors say "the beginning of the pandemic in the US, 2021 June 5st" but that is not when the pandemic began. It is a reasonable date for the arrival of the delta variant, but the project makes no mention of this variant.
+→ 5. Domain / data context
+
+[W22_PROJECT17] The model, with time-varying beta, made more sense in the analysis of a prior project which this project closely follows. At that time, the dynamics were driven by initial spread and social distancing interventions. More recently, variants and vaccination have been more critical.
+→ 5. Domain / data context
+
+[W22_PROJECT18] Annual data for only 40 years is somewhat limited for fitting models. Would it be possible to get higher-frequency data? Or, once log-transformed, it might be meaningful to fit a longer time series to get a longer historical perspective.
+→ 5. Domain / data context
+
+[W22_PROJECT18] The rationale for using ARMA(0,1) rather than ARMA(0,0) is weak. It seems like there is essentially no likelihood improvement for adding the one extra parameter. Likely, the estimated MA(1) coefficient is very close to zero.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT18] This is too little data to fit a fairly complex model like stochastic volatility with leverage. Maybe start with a simpler POMP model, or test whether a model with no leverage is sufficient.
+→ 5. Domain / data context
+
+[W22_PROJECT19] If you want to difference the data, 7-day differencing would remove the weekly periodicity. One could sum up cases over each week as another way to avoid dealing with day-of-week effects. This is simpler than the idea proposed in the conclusion of explicitly modeling day of week as a covariate.
+→ 2. Model improvement direction
+
+[W22_PROJECT19] Shapiro-Wilk test does not add much to the QQ plot here. The QQ plot tells you the nature of the non-normality (long tails both ends) which Shapiro-Wilk does not.
+→ 1. Statistical interpretation
+
+[W22_PROJECT19] You reject the null hypothesis that the postulated model is reasonable, and then say "therefore, the model can be represented by ..." which is not a clear conclusion.
+→ 1. Statistical interpretation
+
+[W22_PROJECT19] It could be worth estimating E(t_0) and/or I(t_0) rather than fixing them. The model seems to struggle at the start of the wave.
+→ 2. Model improvement direction
+
+[W22_PROJECT20] For whatever reason, the noise on your maximization is quite large (many log units) so the crude cutoff of 1.92 log units on the profile is primarily noise. One could use a smoothed estimate of the likelihood to improve this somewhat.
+→ 1. Statistical interpretation
+
+[W22_PROJECT20] The use of Box-Cox transformations for ARMA models is not explained, and exactly what was done is unclear. Are ARMA likelihoods properly adjusted for a transformation?
+→ 3. Argumentation / narrative
+
+[W22_PROJECT20] What is the purpose of fitting the SARMA model to a different time interval from the mechanistic data - in that case, it no longer provides a benchmark likelihood.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT21] It appears the fitted ARMA(4,4) is not doing a good job of explaining weekly periodicity. Perhaps sum cases over weeks to avoid this issue.
+→ 2. Model improvement direction
+
+[W22_PROJECT21] Population models are typically close to log-linear, so ARMA modeling is preferred on the log scale.
+→ 2. Model improvement direction
+
+[W22_PROJECT21] Looking into the code, we find that the authors fixed the parameters $\mu_{IR}$, $\mu_{EI}$ and $\tau$. This needs more explanation and justification.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT21] The delta wave model also has problems with its initial conditions.
+→ 6. Technical / coding error
+
+[W22_PROJECT21] The ARMA analysis is disconnected to the mechanistic modeling. ARMA is fitted with the complete data while pomp model is fitted partially so it is inappropriate to compare the partial model with a full model if the authors plan to make comparison based on the log likelihood as a benchmark.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT21] The iterated filtering searches can get lost - especially evident for the delta variant. This can be due to model misspecification or a choice of random walk intensity which is much too large.
+→ 1. Statistical interpretation
+
+[W22_PROJECT22] It would be interesting to see if a longer-tailed distribution for epsilon_n, such as t, fits better.
+→ 2. Model improvement direction
+
+[W22_PROJECT23] It can be important to estimate the initial value $I_0$ since it can have considerable effect on the dynamics.
+→ 2. Model improvement direction
+
+[W22_PROJECT23] The measurement model for the SEIQR model is curious. Cases are an instantaneous measurement of Q, so individuals in Q can be counted in many measurement intervals (or none at all, if they move quickly out of Q). Generally, one needs an accumulator variable to make a reasonable measurement model.
+→ 6. Technical / coding error
+
+[W22_PROJECT23] Conclusion: "The log likelihood value of the SEIQR model is the lowest" is a typo, and should read "highest".
+→ 4. Presentation / visualization
+
+[W22_PROJECT23] It would be useful to have ARMA or iid benchmarks. The SIR and SEIR log likelihoods are very low, perhaps suggesting a problem with the model.
+→ 2. Model improvement direction
+
+[W22_PROJECT23] The local search suggests an initial susceptible rate $\eta$ from roughly 0.94 to 0.96, and the authors state that the best initial guess of parameters is with $\eta = 0.95$. However, in the global search, the authors used a range of 0.4 to 0.6 for the parameter $\eta$.
+→ 6. Technical / coding error
+
+============================================================
+W24
+============================================================
+
+[W24_PROJECT01] Is there an error in Fig. 1? $Z(t)$ seems to be defined as non-negative. It is unusual to require $\Delta(Z(t))$ to be non-negative.
+→ 4. Presentation / visualization
+
+[W24_PROJECT01] The diagram is written with $S$ as a compartment, and in the Csnippet the value of `S` changes dynamically. For a covariate, the value would be data. New sovereign states entering $S$ could be considered as a covariate process, analogous to birth/immigration in an epidemic model.
+→ 6. Technical / coding error
+
+[W24_PROJECT01] $\Delta Z(t)$ is described as the number of democracies, but is it actually the change in that number? Perhaps the plot of the graphs for $Z(t)$ and $\Delta Z(t)$ seem incorrectly labeled. The graph on the right looks like the differences of the $Z(t)$ values, without performing the transform defined for $\Delta Z(t)$, while the graph on the left aligns more with the newly defined $\Delta Z(t)$, the positive change of new democratic states.
+→ 4. Presentation / visualization
+
+[W24_PROJECT01] From the measurement model, it is clear that $N$ counts democracies. But, the model does not let states return from democracy to autocracy?
+→ 5. Domain / data context
+
+[W24_PROJECT01] Fig. 7. The "moderate evidence" has p-values well above the usual evidence requirements. It is still okay to comment on small and statistically insignificant effects, but this needs explanation.
+→ 1. Statistical interpretation
+
+[W24_PROJECT01] Section 2.2. Fig. 2 is explained to show that the parameter estimated are well identified, but some combinations of them seem weakly identified, for example the nonlinear trade-off between $\mu_{RN}$ and $\rho$.
+→ 1. Statistical interpretation
+
+[W24_PROJECT01] In the profile, $k$ is not identifiable as it has values across its whole range that maximize the likelihood. It is nice that the project created several profiles of different parameters.
+→ 1. Statistical interpretation
+
+[W24_PROJECT02] ARIMA with differencing parameter I>0 does not have immediately comparable likelihood, so is not appropriate as a benchmark. One could use ARMA with a trend (linear, quadratic, or exponential) instead.
+→ 1. Statistical interpretation
+
+[W24_PROJECT02] If the formal null and alternative hypotheses are defined for the KPSS test, it may be clearer what can legitimately be concluded from it.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT02] The log-likelihood search is incomplete, as evidenced by the local search beating the preliminary global search.
+→ 1. Statistical interpretation
+
+[W24_PROJECT02] In Fig 3.1, the effective sample size is usually 1, and never more than 2.2. This indicates serious particle depletion. Evidently, Np=50 particles is insufficient, though model improvements may be needed as well as extra computational effort.
+→ 1. Statistical interpretation
+
+[W24_PROJECT02] Diagnostic plot. The starting point has very low likelihood. A search starting from not such a poor place might be easier.
+→ 2. Model improvement direction
+
+[W24_PROJECT02] To acknowledge the preliminary nature of the mechanistic model, it is premature to conclude that "ARMA is a better fit to the data".
+→ 1. Statistical interpretation
+
+[W24_PROJECT02] There is a mismatch between the text reported log-likelihood (-205) and the value in the R output (-288).
+→ 6. Technical / coding error
+
+[W24_PROJECT03] Usually, we only use seasonality in ARMA when there is a known forcing frequency (e.g., one year). Here, there is no particular reason to pick a SARIMA period. The report finds a period of about 4 weeks and then writes equations with a period of 12 weeks.
+→ 6. Technical / coding error
+
+[W24_PROJECT03] It may be hard to explain the waves without including the limited protection that infection with earlier strains provided against later strains.
+→ 5. Domain / data context
+
+[W24_PROJECT03] The initial values of E and I are not discussed. In the code, they are set to the same values used by 2024 project 15, without explanation.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT03] Pay attention to units. The observation times are coded in weeks, not days. So, other time units must also be in weeks for consistency. The mistakes arising here may be because the project borrows heavily from 2024 project 15, for which the observation times were coded in days.
+→ 6. Technical / coding error
+
+[W24_PROJECT03] Fixing μ_EI and μ_IR at 0.1/week (i.e., a 10 week expected duration) is especially problematic given the unit mistake.
+→ 6. Technical / coding error
+
+[W24_PROJECT04] The introduction promises an investigation of four different regions, but results are only shown for data from one. Simulation results are carried out for three cities. These simulations are discussed as if they were data, which is confusing.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT04] The simulations for California, Washington and New York are rather similar. They all have the same population, the same in initial conditions, the same feature that the susceptible fraction jumps straight back to 800,000 after an epidemic. It is unclear, even from the code, what is being plotted and why the curves modeling these three cities are similar but different.
+→ 6. Technical / coding error
+
+[W24_PROJECT04] Showing simulation results as EDA is unexpected. Better for EDA to focus on data.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT04] Readers attempting to reproduce the numerical results found that the code failed to run.
+→ 6. Technical / coding error
+
+[W24_PROJECT04] The authors say they use a software package called `GenSA`. This package is not explained. The fitting criterion seems to be least squares, leading to a fit which is essentially constant at zero. This is not very informative. Maximum likelihood, with a plausible measurement model, would be much better - and was the approach taught in class.
+→ 6. Technical / coding error
+
+[W24_PROJECT04] This SEIR model can only fit one peak, whereas the actual pandemic had multiple waves. The report described this as a "commendable" explanation of the data, which is misleading.
+→ 1. Statistical interpretation
+
+[W24_PROJECT04] The authors plug a single simulation into least squares and optimize that function to an optizer. That does not correspond to maximum likelihood estimation. Methods to evaluate and optimize the likelihood were taught in class, and should be used. Overall, the project does not demonstrate mastery of the ideas or methods for likelihood-based inference discussed in the second half of the course.
+→ 6. Technical / coding error
+
+[W24_PROJECT05] Log likelihood for differenced models are not immediately comparable to those for the original data. One has to properly account for the transformation.
+→ 1. Statistical interpretation
+
+[W24_PROJECT06] In the introduction, the data source/citation and time frame of their analysis should be included. The data is from 4/15/2019 to 4/12/2024, but this is not clear unless you look at the dataset.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT06] "The number of significant spikes in the ACF plot is 1, hence, we can assume that the AR term has value 1. Likewise, the number of significant spikes in the PACF plot is 4. Hence, it can be inferred that the MA term is 4." Here, both the counting and the reasoning are incorrect.
+→ 1. Statistical interpretation
+
+[W24_PROJECT06] garch is not well explained. The `rugarch` package returns the log-likelihood using the `likelihood()` function. The authors should have figured out that the numbers only make sense if that is how it is.
+→ 6. Technical / coding error
+
+[W24_PROJECT06] It is not clear what the quantity called AIC is. It is not the usual definition, minus twice the log-likelihood plus twice the number of parameters.
+→ 1. Statistical interpretation
+
+[W24_PROJECT06] There is no reference to previous 531 projects. Project 6 is rather similar to project 7, which credits a 531w22 project. The 2022 project is much better done, and avoids problems such as misunderstanding of log-likelihood shared by both 2024 projects 6 and 7.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT07] The time series decomposition is not well explained. What does "seasonality" mean here?
+→ 3. Argumentation / narrative
+
+[W24_PROJECT07] The GARCH AIC values are clearly measuring something different from the standard definition of AIC used for the ARMA AIC table. So, what are the numbers being presented?
+→ 6. Technical / coding error
+
+[W24_PROJECT07] A natural way to combine the different analysis sections would be to compare log-likelihood or AIC for the different models under consideration. That would involve resolving the problem of what the code calculates for the number called AIC for GARCH.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT07] A curious feature of the likelihood search for the POMP model is that a small fraction of searches find higher likelihood with φ around 0.9, whereas most searches find φ very close to 1. This could be noted and discussed, even if there was no time to resolve it.
+→ 1. Statistical interpretation
+
+[W24_PROJECT07] The conclusions should be thoughtful about limitations as well as pointing out the positive results. For a course project, on a short timescale, there are bound to be weaknesses. Here, for example, the effective sample size is sometimes rather small. One solution would be to add long tails (t, not normal) to the stochastic volatility model, just as was done for GARCH.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT07] References should have titles, authors and dates, in a standard format such as APA. There should also be more citations in the text.
+→ 4. Presentation / visualization
+
+[W24_PROJECT08] ARMA modeling would be more successful on the log scale.
+→ 2. Model improvement direction
+
+[W24_PROJECT08] The residual plot for ARMA shows dramatic heteroskedasticity. When the authors say "We can observe certain stationarity and good fit for this model," they are failing to see the information in the plot.
+→ 1. Statistical interpretation
+
+[W24_PROJECT08] Early figures are numbered, but later figures are missing numbers and captions.
+→ 4. Presentation / visualization
+
+[W24_PROJECT09] ARMA modeling is known to be a poor choice for financial markets, so may not be worth much space in the report. Here, there are many ARMA figures, which are not explained and don't contribute much.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT09] It is interesting to investigate the possibility of simplifying the leverage model - that is the sort of analysis which the flexibility of the POMP model class permits.
+→ 2. Model improvement direction
+
+[W24_PROJECT09] The ARMA(5,5) inverse roots are essentially on the unit circle, indicating numerical instability at the boundary of the causal, invertible parameter space. Concluding this is a good, stable model is wrong. There is no point making the diagnostic plots if you ignore the problems they reveal.
+→ 1. Statistical interpretation
+
+[W24_PROJECT09] The decreasing likelihood through the search iterations suggests model misspecification: the noise in the parameters included for the parameter search is needed to explain the data.
+→ 1. Statistical interpretation
+
+[W24_PROJECT09] The global search has not converged; `H_0` continues to decrease, for example.
+→ 1. Statistical interpretation
+
+[W24_PROJECT09] The code variable `sigma_eta` is not explained in the mathematical description of the model.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT10] Plotting the flu simulations for the manually chosen parameters may be less relevant for the final results than simulations from the estimated maximum likelihood parameters. It would be nice to know if those fit better, visually.
+→ 4. Presentation / visualization
+
+[W24_PROJECT10] It would have been useful (and routine practice) to provide an ARMA benchmark. This project properly focuses primarily on interpretable mechanistic models, but a brief excursion into ARMA modeling would be helpful.
+→ 2. Model improvement direction
+
+[W24_PROJECT10] Having found a decent model for flu, it would be worthwhile to discuss the fitted parameters. These should also have units, where applicable.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT10] References should have titles, authors and dates, in a standard format such as APA. There should also be more citations in the text.
+→ 4. Presentation / visualization
+
+[W24_PROJECT11] Ljung-Box is also of borderline relevance. The null assumes independence, whereas time-varying variance suggests a model should have a lack of independence even if it is uncorrelated — GARCH and stochastic volatility both have that property.
+→ 1. Statistical interpretation
+
+[W24_PROJECT11] The following sentence does not make sense: "Having verified both the stationarity and independence of the data, we can now proceed to the next stage: selecting an appropriate ARMA model." If we really want a stationary, independent model, the only possible ARMA model is ARMA(0,0). Later, the group claim that models which are not independent (e.g., GARCH and stochastic volatility) fit the data better, highlighting the flaw in the reasoning.
+→ 1. Statistical interpretation
+
+[W24_PROJECT11] ARMA(0,0)+GARCH seems to be indistinguishable from GARCH, since there is no ARMA component. So, is the difference only the software used to fit the model? That could use some explanation and investigation.
+→ 1. Statistical interpretation
+
+[W24_PROJECT11] The stated GARCH log-likelihood seems far too high, and is much higher than the stated ARMA(0,0)+GARCH log-likelihood. Such inconsistencies should be noted, and ideally resolved.
+→ 1. Statistical interpretation
+
+[W24_PROJECT11] The authors did not provide the data with their report, so they do not meet the reproducibility expectations for the final project. Also, they have some absolute rather than relative file references.
+→ 6. Technical / coding error
+
+[W24_PROJECT11] In the "Exploratory Data Analysis" section, authors don't explain the huge jump on 2023/05/25 and its potential influence on their model fitting. As can be seen in their data plot, the close price on 2023/05/24 is 305 and the next day close price increases to 379, which is a considerable surge. This may be the reason for low ESS in their POMP model at time 340 (roughly). In section "POMP Model - Local Search", there is a great decrease in ESS, probably suggesting a bad fit on 2023/05/25.
+→ 5. Domain / data context
+
+[W24_PROJECT11] In their GARCH analysis, they find the residuals following a t-distribution are more reasonable, but in their POMP model, they still build the model using normal distribution.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT11] In the filter diagnostics that plotted effective sample size and conditional likelihood for the last iteration of their filtering process, there is a clear spike around time 340, as well as a smaller spike around 510. It would have been useful to mention this spike, even if it turns out to be irrelevant in their modeling. Is there something of note that happens around those time points in the data? Or is this something worth adjusting the model to account for?
+→ 1. Statistical interpretation
+
+[W24_PROJECT13] Preferring `auto.arima` because it also does some other things, that may or may not be appropriate and are unexplained and presumably not understood by the group, is a problematic way to pick statistical methodology. Better to stick with a less sophisticated analysis that you fully understand.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT13] The conclusions do not relate the ARIMA analysis to the POMP analysis. In fact, they don't discuss ARIMA at all, despite much of the report being spent on it. It would be good to compare log-likelihoods, though this requires care since the differencing when I>0 affects likelihood comparisons.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT13] The SARIMA code unfortunately sets `frequency=52` rather than `frequency=7` for 7 days in a week with daily data. The latter is the periodicity identified in the plots.
+→ 6. Technical / coding error
+
+[W24_PROJECT13] In the local search results, the log-likelihood does not change much from the beginning of the particle filtering. This suggests the search is not improving the results much, which is corroborated by the parameters not changing much either throughout the run. Either running the local search for more iterations or choosing a different starting location is suggested. Because of this, the statement that most of the parameters converge is incorrect.
+→ 1. Statistical interpretation
+
+[W24_PROJECT13] To evaluate the parameter estimates, it would be helpful to include a profile likelihood. This can help give a better idea if the parameters are accurately estimated. If this was omitted only because of lack of time, that should be mentioned.
+→ 2. Model improvement direction
+
+[W24_PROJECT14] Data whose scale varies considerably over time are often best plotted on a log scale.
+→ 4. Presentation / visualization
+
+[W24_PROJECT14] The SEIR model equations do not perfectly match the implemented equations in the code.
+→ 6. Technical / coding error
+
+[W24_PROJECT14] The parameter values given as the result of the local search are the starting point for that search, as can be seen by looking at the convergence diagnostics. Considerably better likelihood values are obtained by the end of the local search.
+→ 1. Statistical interpretation
+
+[W24_PROJECT14] There is an inconsistency in log-likelihood values reported within the text and those shown in code outputs (-628.8447 and -629.6903), which raises concerns about the accuracy of the reported results.
+→ 4. Presentation / visualization
+
+[W24_PROJECT14] The report does not discuss the specification and estimation of initial state values. That can be established from the provided code, but should be in the report.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT14] The model-based assessment does not get beyond basic iterated filtering to global maximization or profiles. Given the head-start acquired by building on a previous project, one can expect to get further.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT14] Adding a diagram for the process model would help readers to easily understand your model.
+→ 4. Presentation / visualization
+
+[W24_PROJECT15] Linear models and autocorrelation analysis may also be better applied on a log scale in such cases.
+→ 2. Model improvement direction
+
+[W24_PROJECT15] The likelihood ratio test is used to compare two models, where one is a nested version of the other. It is not correct to use the LRT to compare an ARMA and POMP model in this context.
+→ 1. Statistical interpretation
+
+[W24_PROJECT16] If you consider `auto.arima` as the best way to identify an ARIMA model, you should say what it does. Alternatively, it may be better to stick with a less sophisticated analysis that you fully understand.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT16] Given the weak identifiability, the appropriate conclusions from this study should be fairly inconclusive. However, the methods and models could scale up to a larger data analysis with more statistical power.
+→ 1. Statistical interpretation
+
+[W24_PROJECT16] Comment on the ARMA benchmark to assess the fit of the mechanistic model. It looks favorable for the POMP model, but log-ARMA might be a more competitive challenge.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT16] In the formula for `S_u`, `vac_rate` should read `(1-vac_rate)`. This is correct in the code.
+→ 6. Technical / coding error
+
+============================================================
+W25
+============================================================
+
+[W25_PROJECT01] $k$ could be an important parameter for fitting the data, and it should be estimated not fixed.
+→ 2. Model improvement direction
+
+[W25_PROJECT01] Data of this kind can be more insightfully plotted on a log scale (presented in the project later). Also, the linear analysis (additive decomposition, periodogram, ARMA) are better on a log scale. The team is correct to note that comparing likelihoods on log and natural scale requires care (i.e., a Jacobian transformation, see the Measles and Polio case studies in the notes).
+→ 4. Presentation / visualization
+
+[W25_PROJECT01] Sec 5.6 is not a poor man's profile as defined in the notes, it is a slice. The plot in 5.6.1 shows terrible likelihoods for large rho, much lower than the benchmark, but this is just due to a mismatch between the state parameters and the proposed reporting rate. This is fixed in Sec 5.7. It would be better to focus more on the profile than the slice.
+→ 1. Statistical interpretation
+
+[W25_PROJECT02] Poisson noise (no overdispersion) in the main observation model. Subsequently, there is a nice analysis of how negative binomial noise is investigated but is found to be less necessary for a model having opponent covariates and momentum. Alternatively, the negative binomial model could imply that momentum is not necessary. Apparently, one team for one season is not enough to distinguish this. The authors recognize this. They appropriately investigate the question of whether momentum matters with an open mind, looking for the evidence both ways coming from the models and data.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT02] The analysis is missing a benchmark, but does compare to alternative versions of the model.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT02] A typo in the normal transition density model: $\phi x_{n-1}$ should be $x_n - \phi x_{n-1}$.
+→ 6. Technical / coding error
+
+[W25_PROJECT03] The phase profile is misinterpreted: "The singleton CI suggests limited identifiability — the likelihood is sharply peaked at one value. This indicates the data contains insufficient information about the seasonal timing." The sharp peak shows very strong identifiability, which might be expected from the known seasonal behavior of flu.
+→ 1. Statistical interpretation
+
+[W25_PROJECT03] The rho profile is misinterpreted similarly. The beta0 profile is described as "smooth and fairly symmetric near the peak" when the plotted profile doesn't seem to have these properties.
+→ 1. Statistical interpretation
+
+[W25_PROJECT03] Data of this kind can be more insightfully plotted on a log scale (presented in the project later). Also, the linear analysis (additive decomposition, periodogram, ARMA) are better on a log scale.
+→ 4. Presentation / visualization
+
+[W25_PROJECT03] The interpretation of ARMA residuals is poor, "the residuals are normally distributed but contain some extreme values." These are far from normal, and the time plot of residuals shows extreme heteroskedasticity. The residual diagnostics are trying to remind the team that they should consider a logarithmic transformation.
+→ 1. Statistical interpretation
+
+[W25_PROJECT03] The ARMA benchmark should be carried out as log-ARMA for situations where ARMA fits better on a log scale, as in Chapter 18 (measles case study).
+→ 2. Model improvement direction
+
+[W25_PROJECT03] The report acknowledges previous 531 flu projects, but it does not explain its own creative contribution beyond applying similar approaches to a new dataset. There is much room for improving on previous approaches, and your own contribution should be clarified. A new dataset could involve unique modeling and inference challenges that require substantial creativity, but the report does not make that argument.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT03] The conclusion "peaks occurring approximately every 60 weeks (around 1.15 years)" is curious. The data are only for about 2yr, so seasonality will not be well identified. But, if it has a relationship with the annual cycle, presumably that would be at a period of 1.0 yr.
+→ 1. Statistical interpretation
+
+[W25_PROJECT04] The roots on, and close to, the unit circle suggest poor stability. Thus, the conclusion that "the roots confirm stationarity and invertibility" is weak. There's no point looking at diagnostic plots if you ignore what they are telling you.
+→ 1. Statistical interpretation
+
+[W25_PROJECT04] ARIMA(5,1,5) is a large model, but also it is not the model with lowest AIC. How about ARIMA(1,1,3) or (1,1,4)?
+→ 2. Model improvement direction
+
+[W25_PROJECT05] In the conclusion, these two likelihoods are improperly compared: "as seen in the difference in likelihoods between the SARIMA model (-96) and the POMP models (-328), there is a significant scope for improvement in the mechanistic models." The SARIMA is fitted to the log of the data, and not adjusted for the transformation.
+→ 1. Statistical interpretation
+
+[W25_PROJECT05] It would be nice to have the Jacobian correction so that the SARIMA log-likelihood for log-data can be properly compared to the POMP log-likelihood for the raw data.
+→ 1. Statistical interpretation
+
+[W25_PROJECT05] Two log-likelihoods claimed to both equal -332.02 are neither equal to -332.01 (they are -331.077 and -331.386). A strange typo, but fortunately these likelihoods are indeed close.
+→ 4. Presentation / visualization
+
+[W25_PROJECT06] MAPE is not comparable between data transformations (for the same reason log-likelihood is not), yet the team uses it to assess methods across different data transformations without proper adjustment. Using elaborate modern methods (VMD, N-BEATS) should not come at the expense of complete and careful use of the appropriate methods studied in class.
+→ 1. Statistical interpretation
+
+[W25_PROJECT06] Likelihood is a more efficient inference metric than MAPE; if the team preferred MAPE, they should have calculated MAPE also for the SEIR model to allow a fair comparison.
+→ 1. Statistical interpretation
+
+[W25_PROJECT06] The SEIR model is not compared to the ARMA benchmark. The fitted SEIR model falls short of ARMA by 157 log-likelihood units (3760 vs. 3603), a large discrepancy suggesting the SEIR model is missing something important.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT06] Particle depletion, numerical overflow, and degeneracy in measurement likelihoods during inference are typical signs of a poor model fit. The inflexible modeling of seasonality or the lack of overdispersion in the process model may be the issue; diagnostic checks for the POMP model would help track this down.
+→ 2. Model improvement direction
+
+[W25_PROJECT06] For comparing ARMA with log-ARMA, a Jacobian calculation should be used to put the log-likelihood and AIC values on the same scale (as in the measles case study, Chapter 18).
+→ 1. Statistical interpretation
+
+[W25_PROJECT07] The report says, "The residuals from the SARIMA model appear to be white noise overall." This is a weak interpretation. The tails are substantially longer than normal. One point could even be considered an outlier. The residuals have a slow trend.
+→ 1. Statistical interpretation
+
+[W25_PROJECT07] It would be worth trying to understand the parameter estimates, since that would lead to insights about what biological interpretation the fitted model is actually proposing. How do they fit with known dengue epidemiology? The value $\rho=4\times 10^{-5}$ might be a useful clue.
+→ 5. Domain / data context
+
+[W25_PROJECT07] It is incorrect that "The oscillating pattern displayed in the ACF plots supports that the data is non-stationary." The usual motivation for the sample ACF assumes a stationary model.
+→ 1. Statistical interpretation
+
+[W25_PROJECT07] This dataset is called "Travel-related cases" so it may be that not much local transmission occurs in US. In that case, modeling US cases by an SIR model (or any extension of it) may be hard to interpret. The pattern could be driven not by US transmission but by a sinusoidal fluctuation in imported cases.
+→ 5. Domain / data context
+
+[W25_PROJECT07] The model supposes that $N=3.2\times 10^6$ Americans are at risk of dengue. Where does this figure come from?
+→ 5. Domain / data context
+
+[W25_PROJECT08] The ADF test is not designed to look for non-stationary variance which is the main issue here. The assertion "we reject the null hypothesis of a unit root and conclude that the series are stationary" is a classic example of false reasoning — not all processes without a unit root are stationary. This logical flaw has consequences for time series analysis.
+→ 1. Statistical interpretation
+
+[W25_PROJECT08] Various ARMA models are fitted, but not compared against the null (white noise). The larger ARMA models probably have roots close to canceling. Log-returns are close to uncorrelated, so for a linear Gaussian model they are inferred (incorrectly) to be approximately independent.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT08] The asymmetric t-distribution for GARCH looks like a suitable model, judged by likelihood, but more could be said about contrasting these different models.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT08] The model fit of the mechanistic and non-mechanistic models could be compared, e.g., by AIC. One can also compare conditional log-likelihoods of individual observations to see in which parts of the dataset the mechanistic hypothesis is (and is not) helpful.
+→ 2. Model improvement direction
+
+[W25_PROJECT09] dmeas and rmeas are not quite consistent. dmeas does not subtract home advantage (i.e., give it to the opponents) when playing away.
+→ 6. Technical / coding error
+
+[W25_PROJECT09] It would be nice to present likelihoods as well as predictive scores. Likelihood provides tools such as likelihood ratio test and AIC to assess how the improvement in prediction (on a training set) compares.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT09] This project is relatively light on diagnostic investigations. How would one assess outliers, over-dispersion, or other possibilities for improved model specification? The baseline models already successfully demonstrate no major model misspecification.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT10] The mechanistic model falls quite a long way short of the non-mechanistic benchmarks (ARMA and plain regression), indicating problems with the model. More diagnostic plots are needed to explore why the proposed dynamic model structure is not fitting well, for example looking at the likelihood anomalies as in Chapter 18 (the measles case study).
+→ 2. Model improvement direction
+
+[W25_PROJECT10] The decreasing log-likelihood with iteration is an indication of model misspecification. The proposed solution to use more particles or reduce random walk step size will not help — the problem is exactly that as the random walk step size reduces, the model no longer fits so well.
+→ 1. Statistical interpretation
+
+[W25_PROJECT10] When AIC suggests a very large ARIMA such as (5,1,6), the data are sometimes indicating a need to think of alternative model specifications — for example, fitting a trend.
+→ 2. Model improvement direction
+
+[W25_PROJECT11] The t distribution can be used for stochastic volatility models just as readily as for GARCH models. It is good for non-mechanistic and mechanistic models to challenge each other for new ideas. But, the insights from them can and should be included in the mechanistic models.
+→ 2. Model improvement direction
+
+[W25_PROJECT11] Although the author acknowledges the poor convergence in the local search, they have decided to use 1000 particles with 50 iterations. Maybe it's worth trying more particles and more iterations (something like 5000 particles and 100 iterations). This way, they may be able to see if it's the problem with particle filtering or if there is model misspecification.
+→ 2. Model improvement direction
+
+[W25_PROJECT11] Fig 3.1 has a caption "density of gold prices". Also, a histogram of marginal values of a time series is usually not a good idea. When the time series has a trend, it is an especially poor choice.
+→ 4. Presentation / visualization
+
+[W25_PROJECT11] The reason given for choosing ARMA(1,1) is parsimony, but (1,0) and (0,1) have better AIC and more parsimony.
+→ 1. Statistical interpretation
+
+[W25_PROJECT12] The likelihood values are quite close. We saw in class (Quiz 2, Q12-02) that quantities called log-likelihood for GARCH software are sometimes not exactly the log-likelihood. It would be worth saying how you know the GARCH likelihood is actually a likelihood not a conditional likelihood of some kind.
+→ 1. Statistical interpretation
+
+[W25_PROJECT12] "This log-likelihood [of the stochastic volatility (SV) model] is notably higher than our ARIMA and GARCH benchmarks": this is true except for the t-distributed GARCH model. That suggests including a t-distribution in the SV model.
+→ 1. Statistical interpretation
+
+[W25_PROJECT12] The Table 3 lowest AIC value is referenced as -5046.13 in the text, but that number does not appear in the table.
+→ 4. Presentation / visualization
+
+[W25_PROJECT13] There are major issues with how the project is presented. Various things are incomplete in strange ways, e.g., "(tweaked for a typical exoplanet study—let me know if your bounds differ)", that look GenAI generated.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT13] The passage describing the DEoptim algorithm reads like GenAI text (e.g., "This method is perfect for handling complex, non-linear, and multi-modal likelihood surfaces ... Why DEoptim? It's fantastic at finding the global maximum...").
+→ 3. Argumentation / narrative
+
+[W25_PROJECT13] The use of DEoptim rather than methods studied in class raises questions. There are no benchmarks and no serious discussion of convergence diagnostics beyond an assertion that the search was effective. The project could be avoiding mastery of material covered in class, rather than improving on it.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT13] "Simulated trajectories follow the general pattern of the observed data" does not seem to match the figure, where the simulated trajectories oscillate rapidly, unlike the data.
+→ 1. Statistical interpretation
+
+[W25_PROJECT13] The source code has hard-coded results described as "Note: I made up these numbers based on typical patterns—swap in your actual log-likelihood values if you have them!" In various places, the results appear to have been fabricated.
+→ 6. Technical / coding error
+
+[W25_PROJECT13] It would be good to have statistical benchmark models to help assess the quality of fit from the likelihood of the mechanistic model. A suitable regression model could be appropriate even if ARMA is not.
+→ 2. Model improvement direction
+
+[W25_PROJECT13] The residual plot and residual histogram are inappropriately interpreted despite very clear seasonal patterns with periodicity approximately 400. The ACF plot shows very large autocorrelation values for all of the first 50 lags, which is totally inconsistent with the author's interpretations and indicates severe residual autocorrelation and violation of residual assumptions.
+→ 1. Statistical interpretation
+
+[W25_PROJECT13] The claim that the algorithm "converged to a best log-likelihood of -151017.163 ... demonstrating effective optimization over 50 iterations" is not supported — there is no evidence that the algorithm converged.
+→ 1. Statistical interpretation
+
+[W25_PROJECT13] Multiple nonsensical uses of "your" make it look like the writing was produced to a considerable extent by GenAI.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT14] Formally, it is incorrect to say "a strong autocorrelation at lag one that decays gradually across subsequent lags indicates a non-stationary time series". The usual motivation for the sample ACF assumes a stationary model. The rate of decay in that case just depends on the timescale of dependence.
+→ 1. Statistical interpretation
+
+[W25_PROJECT14] The main value of ARMA is probably to provide a benchmark to check when the mechanistic model is becoming well specified. The ARMA likelihood is not discussed in this context (and is not presented, though it can be back-calculated from the reported AIC).
+→ 3. Argumentation / narrative
+
+[W25_PROJECT15] Why is GARCH selected by log-likelihood not AIC? And, are you sure the software is reporting the actual likelihood not some approximation? Quantities called log-likelihood for GARCH software are sometimes not exactly the log-likelihood. It would be worth saying how you know your numbers are correct.
+→ 1. Statistical interpretation
+
+[W25_PROJECT15] Various models are investigated, and it would be nice to have more direct comparison. At least, a table with all the likelihoods. Perhaps also some analysis of conditional log-likelihoods at each time point to see which observations the models differ on.
+→ 4. Presentation / visualization
+
+[W25_PROJECT15] "Even though we cannot directly compare loglikelihood from tseries::garch [12], we can still argue that GARCH(3,1) is the most promising one" could be confusing. Is this calculated conditionally on some initial data? It needs explanation to say something is wrong but we use it anyway.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT16] The reporting rate is estimated to be close to one, and there is no depletion of susceptibles since cases are much less than N=48×10^6. This particular mechanistic model is not doing a good job. The real reporting rate for pertussis is probably very low, since mild or asymptomatic infections are common.
+→ 5. Domain / data context
+
+[W25_PROJECT16] The implemented SEIR model has no overdispersion in the process model and no seasonality. There are various things to try to fix it up. The main contribution of the benchmark likelihoods is to remind us that the mechanistic model is not fully effective yet and needs more work.
+→ 2. Model improvement direction
+
+[W25_PROJECT16] Given the identified problems with the mechanistic model, it would be good to provide diagnostic plots (effective sample size, likelihood anomalies, etc). Without these, it is difficult to assess whether the POMP models failed due to misspecification, poor initialization, or numerical instability.
+→ 2. Model improvement direction
+
+[W25_PROJECT17] The report identifies seasonality in gasoline prices, which is interesting, but then ignores this exploratory discovery by proceeding with models that do not include seasonality.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT17] Various features of commodity prices are different from stocks — there is no economic principle against commodities autoregressing toward a fair market price or having seasonality, whereas the efficient market hypothesis suggests this is not true for stock market assets. GARCH and many of its generalizations cannot handle seasonality; this might be a case for SARMA with GARCH errors.
+→ 5. Domain / data context
+
+[W25_PROJECT17] The authors should be more careful about language that may imply causation — the claim that government policies can affect the leverage effect requires more evidence given the complexity of the system.
+→ 3. Argumentation / narrative
+
+[W25_PROJECT17] The t degree of freedom parameter tau is described as being in the range [0, 60], but the convergence plots suggest that constraint is not enforced; additionally, tau is often sufficiently large that the t distribution should be very close to normal, which is worth discussion.
+→ 6. Technical / coding error
+
+=== TALLY ===
+Statistical interpretation: 86
+Model improvement direction: 48
+Argumentation / narrative: 68
+Presentation / visualization: 34
+Domain / data context: 18
+Technical / coding error: 40
+Total: 294

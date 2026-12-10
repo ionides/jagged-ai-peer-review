@@ -1,0 +1,1882 @@
+Total AI-only findings (Evan): 620
+
+
+============================================================
+W21
+============================================================
+
+[W21_PROJECT01|A]
+Measurement model: H equals stock instead of flow
+
+[W21_PROJECT01|A]
+No quantitative goodness-of-fit reported
+
+[W21_PROJECT01|A]
+No quantitative comparison to ARIMA benchmark
+
+[W21_PROJECT01|A]
+Covariate multipliers hard-coded, making conclusions circular
+
+[W21_PROJECT01|A]
+Convergence diagnostics absent
+
+[W21_PROJECT01|A]
+No confidence intervals reported for any parameter
+
+[W21_PROJECT01|C]
+Vaccination compartment guard
+
+[W21_PROJECT01|C]
+Reporting rate prior
+
+[W21_PROJECT01|C]
+Weekly seasonality and SARIMA
+
+[W21_PROJECT01|C]
+Np and Nmif not reported
+
+[W21_PROJECT01|C]
+mu_EI fixed or estimated
+
+[W21_PROJECT01|C]
+Accumulator variable naming
+
+[W21_PROJECT01|C]
+Typo: "global searcg" in the "Iterative filtering on a smaller dataset" section should be "global search."
+
+[W21_PROJECT01|C]
+Figure 12 and 16 labeling
+
+[W21_PROJECT02|A]
+Inconsistent measurement model in SEIR (dmeas/rmeas mismatch)
+
+[W21_PROJECT02|A]
+Phantom parameter tau in SEIR
+
+[W21_PROJECT02|A]
+E compartment absent from SECSDR statenames and rinit
+
+[W21_PROJECT02|A]
+SEIQR population size N=32,000,000 inconsistent with US scale
+
+[W21_PROJECT02|A]
+SEIQR and SECSDR measurement models use rho as noise parameter, not reporting rate
+
+[W21_PROJECT02|A]
+No non-mechanistic benchmark
+
+[W21_PROJECT02|A]
+Numerically absurd log-likelihood values in SEIQR convergence diagnostics
+
+[W21_PROJECT02|A]
+No profile likelihoods or confidence intervals
+
+[W21_PROJECT02|C]
+Np and Nmif not reported for any model
+
+[W21_PROJECT02|C]
+N=328,000,000 hard-coded in SECSDR rinit but inconsistent with no E tracking
+
+[W21_PROJECT02|C]
+No EDA or preliminary time-series analysis
+
+[W21_PROJECT02|C]
+Reference list is minimal
+
+[W21_PROJECT03|A]
+No non-mechanistic benchmark comparison
+
+[W21_PROJECT03|A]
+Forecast simulation uses starting-guess parameters, not MLE
+
+[W21_PROJECT03|A]
+Accumulator H tracks recoveries rather than new infections
+
+[W21_PROJECT03|C]
+Profile likelihood for sigma: CI cutoff suppressed, too sparse
+
+[W21_PROJECT03|C]
+Measurement model uses Binomial; overdispersion not considered
+
+[W21_PROJECT03|C]
+EDA is limited; no ACF or log-scale examination
+
+[W21_PROJECT03|C]
+Computational settings hidden from rendered output
+
+[W21_PROJECT03|C]
+Minor writing errors
+
+[W21_PROJECT04|A]
+Missing convergence diagnostics
+
+[W21_PROJECT04|A]
+No ARMA/ARIMA benchmark
+
+[W21_PROJECT04|C]
+Likelihood comparison incomplete (AIC absent; MC SE unreported for MLE)
+
+[W21_PROJECT04|C]
+Normal measurement model not evaluated against fat-tailed alternatives
+
+[W21_PROJECT04|C]
+No economic interpretation of fitted volatility path
+
+[W21_PROJECT04|C]
+HP filter lambda = 100 not standard for monthly data
+
+[W21_PROJECT04|C]
+No sessionInfo or package versions
+
+[W21_PROJECT04|C]
+Title typo
+
+[W21_PROJECT05|A]
+No non-mechanistic benchmark comparison.
+
+[W21_PROJECT05|A]
+No global search; convergence is not demonstrated.
+
+[W21_PROJECT05|A]
+The 0.7 contact-rate multiplier in Model 3 is hard-coded, not estimated.
+
+[W21_PROJECT05|A]
+Wrong likelihood object printed for Model 3.
+
+[W21_PROJECT05|A]
+No profile likelihoods or confidence intervals for any parameter.
+
+[W21_PROJECT05|C]
+Sign convention confusion in log-likelihood comparison.
+
+[W21_PROJECT05|C]
+NaN log-likelihoods attributed to model misspecification rather than particle degeneracy.
+
+[W21_PROJECT05|C]
+No software version information or sessionInfo().
+
+[W21_PROJECT05|C]
+Deprecated R idioms in data processing code.
+
+[W21_PROJECT06|A]
+MLE parameter estimates not reported
+
+[W21_PROJECT06|A]
+No profile likelihoods or confidence intervals
+
+[W21_PROJECT06|A]
+Fixed leverage model not compared to stochastic leverage model
+
+[W21_PROJECT06|A]
+GARCH AIC table shows signs of numerical instability
+
+[W21_PROJECT06|C]
+ARMA residual ACF. The residual ACF shows significant correlations at multiple lags.
+
+[W21_PROJECT06|C]
+ESS not monitored. The effective sample size (ESS) during particle filtering is never reported.
+
+[W21_PROJECT06|C]
+Gaussian measurement model.
+
+[W21_PROJECT06|C]
+Typographical errors.
+
+[W21_PROJECT07|A]
+Debug-scale computations throughout.
+
+[W21_PROJECT07|A]
+No benchmark comparison against non-mechanistic model.
+
+[W21_PROJECT07|A]
+No convergence diagnostics.
+
+[W21_PROJECT07|C]
+Measurement model parameterization.
+
+[W21_PROJECT07|C]
+rho and N excluded from rw.sd.
+
+[W21_PROJECT07|C]
+Spectral analysis subsets to last 43 days without justification.
+
+[W21_PROJECT07|C]
+ESS not monitored. Particle filter effective sample size (ESS) is not tracked during filtering.
+
+[W21_PROJECT07|C]
+Best log-likelihood not stated in prose.
+
+[W21_PROJECT08|A]
+"Poor man's profile" CIs are statistically invalid
+
+[W21_PROJECT08|A]
+Heston model: implausible boundary estimate for rho with no identifiability analysis
+
+[W21_PROJECT08|A]
+Heston model: undocumented log-variance reparameterization
+
+[W21_PROJECT08|A]
+t-HMM: factual inconsistency between text and code
+
+[W21_PROJECT08|C]
+Global search for Gaussian HMM uses Np=200 for evaluation
+
+[W21_PROJECT08|C]
+AR(1) HMM convergence: identifiability of (a_k, b_k) not diagnosed
+
+[W21_PROJECT08|C]
+Measurement model for aggregated percentile data not discussed
+
+[W21_PROJECT08|C]
+Heston conclusion overstates the evidence
+
+[W21_PROJECT08|C]
+sigma_nu in Heston global search box is dead code
+
+[W21_PROJECT08|C]
+Filter diagnostic for AR(1) HMM is from mif2 last iteration, not final MLE
+
+[W21_PROJECT09|A]
+Inference methodology
+
+[W21_PROJECT09|A]
+Pomp model — abandoned without diagnostic evidence
+
+[W21_PROJECT09|A]
+No quantitative comparison between mechanistic and statistical models
+
+[W21_PROJECT09|A]
+Double-differencing skewed count data without transformation
+
+[W21_PROJECT09|C]
+Ljung-Box contradiction
+
+[W21_PROJECT09|C]
+ACF mischaracterization
+
+[W21_PROJECT09|C]
+mu_IR sensitivity
+
+[W21_PROJECT09|C]
+Initial conditions unspecified
+
+[W21_PROJECT09|C]
+S(t) vs. observed cumulative cases discrepancy
+
+[W21_PROJECT09|C]
+ARIMA notation
+
+[W21_PROJECT09|C]
+No population-level dynamics from vaccination
+
+[W21_PROJECT09|C]
+Reproducibility of the deterministic SIR
+
+[W21_PROJECT09|C]
+Writing quality
+
+[W21_PROJECT10|A]
+Measurement model specification failures causing -Inf likelihoods
+
+[W21_PROJECT10|A]
+Model 3: vaccination draws from infectious compartment (I), not susceptible (S)
+
+[W21_PROJECT10|A]
+No benchmark comparison
+
+[W21_PROJECT10|C]
+LRT degrees of freedom misstated
+
+[W21_PROJECT10|C]
+mu_EI and mu_IR unit confusion
+
+[W21_PROJECT10|C]
+Duplicate text in Introduction and Section 2.1
+
+[W21_PROJECT10|C]
+Missing figure captions
+
+[W21_PROJECT10|C]
+Set RNG seeds consistently
+
+[W21_PROJECT11|A]
+H initialisation error corrupts the measurement model
+
+[W21_PROJECT11|A]
+Log-likelihood optimum based on single unreplicated pfilter evaluation
+
+[W21_PROJECT11|A]
+No quantitative benchmark comparison between ARMA and SEIR
+
+[W21_PROJECT11|A]
+rho fixed at 0.1 without estimation or profile likelihood
+
+[W21_PROJECT11|A]
+No profile likelihoods or confidence intervals for any free SEIR parameter
+
+[W21_PROJECT11|C]
+Population conservation violated at initialisation
+
+[W21_PROJECT11|C]
+eta not included in logit parameter transformation
+
+[W21_PROJECT11|C]
+HP filter lambda = 100 inappropriate for daily data
+
+[W21_PROJECT11|C]
+Weekly periodicity in ARMA residuals not addressed
+
+[W21_PROJECT11|C]
+Confusing presentation: ARMA(1,1) output shown in ARMA(2,2) section
+
+[W21_PROJECT12|A]
+No profile likelihoods or confidence intervals.
+
+[W21_PROJECT12|C]
+No ESS monitoring. Effective sample size during particle filtering is not reported.
+
+[W21_PROJECT12|C]
+Simulated data pfilter result not reported.
+
+[W21_PROJECT12|C]
+1 (revised) — AIC comparison across model classes lacks qualification.
+
+[W21_PROJECT12|C]
+Normal measurement model for heavy-tailed returns.
+
+[W21_PROJECT12|C]
+Conclusion overstates model adequacy.
+
+[W21_PROJECT12|C]
+Extreme sigma_eta values in pairs plot.
+
+[W21_PROJECT12|C]
+Naming error. The conclusion and final paragraph refer to "Nasdaq-500" three times; the index is the Nasdaq-100. Correct throughout.
+
+[W21_PROJECT12|C]
+ACF figure ambiguity.
+
+[W21_PROJECT13|A]
+Measurement model accumulates recoveries, not cases
+
+[W21_PROJECT13|A]
+Insufficient global search for a 15-dimensional parameter space
+
+[W21_PROJECT13|A]
+ARIMA-POMP likelihood comparison requires qualification
+
+[W21_PROJECT13|A]
+Mathematical description inconsistent with code for I-compartment transitions
+
+[W21_PROJECT13|C]
+Notation inconsistency for E-to-A/P rate
+
+[W21_PROJECT13|C]
+Placeholder text in intervention assumptions
+
+[W21_PROJECT13|C]
+ESS dips at times ~75 and ~330 not discussed
+
+[W21_PROJECT13|C]
+Measurement model produces potential negative case counts
+
+[W21_PROJECT13|C]
+ARIMA residuals show non-normality and possible seasonality
+
+[W21_PROJECT13|C]
+Missing session info and software versions
+
+[W21_PROJECT13|C]
+Typos and incomplete references
+
+[W21_PROJECT14|A]
+No non-mechanistic benchmark comparison.
+
+[W21_PROJECT14|A]
+No particle filter diagnostics.
+
+[W21_PROJECT14|A]
+Goodness of fit shown by unconditioned forward simulation only.
+
+[W21_PROJECT14|A]
+Initial conditions fixed without justification.
+
+[W21_PROJECT14|C]
+rho parameterization and reporting-rate interpretation.
+
+[W21_PROJECT14|C]
+b1/eta identifiability uncharacterized.
+
+[W21_PROJECT14|C]
+Seasonality assumption not verified in EDA.
+
+[W21_PROJECT14|C]
+Conclusion overclaiming.
+
+[W21_PROJECT15|A]
+Profile likelihood for rho is too sparse to support the reported CI.
+
+[W21_PROJECT15|A]
+No convergence diagnostics for the global search.
+
+[W21_PROJECT15|C]
+ARMA benchmark comparison
+
+[W21_PROJECT15|C]
+Sensitivity of fixed mu_EI and mu_IR.
+
+[W21_PROJECT15|C]
+Fixed initial conditions E_0=100, I_0=200 without sensitivity.
+
+[W21_PROJECT15|C]
+Run-level parameters not reported.
+
+[W21_PROJECT15|C]
+ESS not reported. Effective sample size from the particle filter is not monitored.
+
+[W21_PROJECT15|C]
+Truncated normal measurement model lacks justification.
+
+[W21_PROJECT15|C]
+No profiles for beta parameters.
+
+[W21_PROJECT15|C]
+Forward simulation vs.
+
+[W21_PROJECT15|C]
+Pathological divergence in local search traces.
+
+[W21_PROJECT16|A]
+Log-likelihood comparison between GARCH and POMP is not validated
+
+[W21_PROJECT16|A]
+Profile likelihood for phi likely does not correctly fix phi
+
+[W21_PROJECT16|C]
+pfilter in Section 4.1 evaluates simulated data, not real SSE data
+
+[W21_PROJECT16|C]
+ACF conclusion overstated
+
+[W21_PROJECT16|C]
+Missing phi value in text
+
+[W21_PROJECT16|C]
+GARCH equation omits alpha_0 (omega)
+
+[W21_PROJECT16|C]
+No ESS monitoring
+
+[W21_PROJECT16|C]
+Underdeveloped — sigma_nu box constraint
+
+
+============================================================
+W22
+============================================================
+
+[W22_PROJECT01|A]
+Best benchmark model not used; AIC difference misread.
+
+[W22_PROJECT01|A]
+Differencing of an already-stationary series, without justification.
+
+[W22_PROJECT01|A]
+sigma_nu at or near zero (parameter boundary).
+
+[W22_PROJECT01|A]
+No profile likelihoods or confidence intervals for any parameter.
+
+[W22_PROJECT01|C]
+GARCH model name, equation, and code are inconsistent.
+
+[W22_PROJECT01|C]
+Filtering step on simulated data is not clearly labeled.
+
+[W22_PROJECT01|C]
+ESS not monitored during particle filtering.
+
+[W22_PROJECT01|C]
+Title typo: "Pandamic" should be "Pandemic."
+
+[W22_PROJECT01|C]
+No sensitivity analysis for the box search bounds on G_0 and H_0.
+
+[W22_PROJECT02|A]
+Profile likelihood methodology is nonstandard — nuisance parameters not optimized at each fixed beta
+
+[W22_PROJECT02|A]
+No replicated particle filter evaluation — all likelihood values come from mif2 internal output
+
+[W22_PROJECT02|A]
+Measurement model distribution never specified
+
+[W22_PROJECT02|A]
+Funeral exposure term likely violates conservation of susceptibles
+
+[W22_PROJECT02|C]
+mu_EI parameter values are biologically implausible
+
+[W22_PROJECT02|C]
+Population N for Sierra Leone is inconsistent between text and trace plot
+
+[W22_PROJECT02|C]
+Death rate fixed at 50% without citation or justification
+
+[W22_PROJECT02|C]
+Particle count (Np) and iteration count (Nmif) not reported in text
+
+[W22_PROJECT03|A]
+The stated conclusion that the ARIMA model outperforms the POMP model is entirely ungrounded.
+
+[W22_PROJECT03|A]
+The POMP measurement model (dmeas) is fundamentally broken in two ways.
+
+[W22_PROJECT03|A]
+No convergence diagnostics are shown for the mif2 runs.
+
+[W22_PROJECT03|A]
+No parameter estimates from the POMP fit are reported.
+
+[W22_PROJECT03|C]
+Transformation pipeline documentation
+
+[W22_PROJECT03|C]
+AR root near unit circle
+
+[W22_PROJECT03|C]
+R² not appropriate for ARIMA
+
+[W22_PROJECT03|C]
+Periodogram spike at f ≈ 0.5 not explained
+
+[W22_PROJECT03|C]
+N fixed at 41.5 million without justification
+
+[W22_PROJECT03|C]
+Residual ACF described as white noise prematurely
+
+[W22_PROJECT03|C]
+Presentation — supplement formatting
+
+[W22_PROJECT03|C]
+Unacknowledged strength — forward simulation
+
+[W22_PROJECT04|A]
+Code bug: dN_RS drawn from I instead of R
+
+[W22_PROJECT04|A]
+mif2 log-likelihood not confirmed by replicated pfilter
+
+[W22_PROJECT04|A]
+Global search under-sampled (~5–10 points)
+
+[W22_PROJECT04|A]
+Initial conditions E, I, P hard-coded without justification
+
+[W22_PROJECT04|C]
+mu_RS biological plausibility
+
+[W22_PROJECT04|C]
+Gaussian measurement model allows negative counts
+
+[W22_PROJECT04|C]
+SARIMA residuals show heteroscedasticity; log-transform not considered
+
+[W22_PROJECT04|C]
+Seasonal differencing order D not stated
+
+[W22_PROJECT04|C]
+Forward simulation vs. filtering distribution
+
+[W22_PROJECT05|A]
+Stated scientific goal not achieved
+
+[W22_PROJECT05|A]
+Compartment equation errors
+
+[W22_PROJECT05|A]
+Global search underperforms local search without explanation
+
+[W22_PROJECT05|C]
+Non-standard measurement model
+
+[W22_PROJECT05|C]
+AIC table non-monotonicity not discussed
+
+[W22_PROJECT05|C]
+Piecewise beta notation inconsistency
+
+[W22_PROJECT05|C]
+Notation/typographic errors
+
+[W22_PROJECT06|A]
+Unidentified eta profile; CI is statistically invalid (identifiability)
+
+[W22_PROJECT06|A]
+No particle filter diagnostics (diagnostics)
+
+[W22_PROJECT06|C]
+rho profile optimization quality (identifiability)
+
+[W22_PROJECT06|C]
+rho parametrization in dnbinom not explained (measurement)
+
+[W22_PROJECT06|C]
+Vaccine timeline factual error (interpretation)
+
+[W22_PROJECT06|C]
+Inconsistency between text and Table 4 eta CI values (presentation)
+
+[W22_PROJECT06|C]
+rho double-duty as reporting rate and dispersion (measurement)
+
+[W22_PROJECT06|C]
+Short data window limits seasonal parameter reliability (model-spec)
+
+[W22_PROJECT07|A]
+Baseline pfilter run on simulated data, not actual returns
+
+[W22_PROJECT07|A]
+Tesla prediction figure uses Ford volatility bands (code bug)
+
+[W22_PROJECT07|A]
+No profile likelihoods or confidence intervals
+
+[W22_PROJECT07|C]
+R_n formula typeset as 1
+
+[W22_PROJECT07|C]
+Global search initializes from local search object
+
+[W22_PROJECT07|C]
+Ford uses 1000 particles vs Tesla's 2000 at run_level=3
+
+[W22_PROJECT08|A]
+Measurement model mismatch: H tracks recoveries, data is new daily confirmed cases
+
+[W22_PROJECT08|A]
+ARIMA and POMP log-likelihoods are not directly comparable
+
+[W22_PROJECT08|C]
+Beta variant seed is hard-coded without sensitivity analysis
+
+[W22_PROJECT08|C]
+ESS collapse early in filtering is not addressed
+
+[W22_PROJECT08|C]
+Simulation envelope far exceeds observed data range
+
+[W22_PROJECT09|A]
+Implausible Reporting Rate (rho ~ 0.97)
+
+[W22_PROJECT09|A]
+H Accumulator Semantics Questionable
+
+[W22_PROJECT09|C]
+Large Initial pfilter Monte Carlo SE Not Discussed
+
+[W22_PROJECT09|C]
+Gaussian Measurement Model and Negative Count Clamping
+
+[W22_PROJECT09|C]
+SARIMA Likelihood Scale Note
+
+[W22_PROJECT09|C]
+mu_IR Fixed Without Citation
+
+[W22_PROJECT09|C]
+Extreme Simulation Variance in Figure 8
+
+[W22_PROJECT10|A]
+ARMA model selection is internally inconsistent
+
+[W22_PROJECT10|A]
+MA roots nearly on the unit circle indicate near non-invertibility
+
+[W22_PROJECT10|A]
+SEAPIRD fit on 7-day smoothed data invalidates the central comparison
+
+[W22_PROJECT10|A]
+SIR local search MC standard error of 6.98 log-likelihood units is too large
+
+[W22_PROJECT10|A]
+SEAPIRD parameters severely non-identifiable; between-search discrepancies not addressed
+
+[W22_PROJECT10|A]
+No profile likelihoods or confidence intervals for any parameter
+
+[W22_PROJECT10|C]
+Np and Nmif not reported in text
+
+[W22_PROJECT10|C]
+7-day periodicity identified but not incorporated into POMP models
+
+[W22_PROJECT10|C]
+ARMA residual diagnostics suggest distributional mismatch not analyzed
+
+[W22_PROJECT11|A]
+Biologically implausible parameter estimates
+
+[W22_PROJECT11|A]
+No proper profile likelihood or confidence intervals
+
+[W22_PROJECT11|A]
+Global search maximum 77 log-likelihood units below local search maximum
+
+[W22_PROJECT11|A]
+Single forward simulation draw; no quantitative goodness-of-fit
+
+[W22_PROJECT11|A]
+Initial conditions fixed in global search without justification
+
+[W22_PROJECT11|C]
+Negative iota allowed in optimization
+
+[W22_PROJECT11|C]
+run_level used for reported results not stated in text
+
+[W22_PROJECT11|C]
+Measurement model choice (normal approximation) not justified
+
+[W22_PROJECT11|C]
+Vaccine effectiveness (0.92) hardcoded confounds with estimated vr
+
+[W22_PROJECT12|A]
+Measurement model inconsistency between dmeas and rmeas
+
+[W22_PROJECT12|A]
+No profile likelihoods or confidence intervals
+
+[W22_PROJECT12|A]
+Fixed mu_EI and mu_IR without sensitivity analysis
+
+[W22_PROJECT12|C]
+Potential under-convergence in global search
+
+[W22_PROJECT12|C]
+ESS collapse at end of time series
+
+[W22_PROJECT12|C]
+Hard-coded regime change at t = 33
+
+[W22_PROJECT12|C]
+rho at boundary signals potential misspecification
+
+[W22_PROJECT13|A]
+No non-mechanistic benchmark comparison
+
+[W22_PROJECT13|A]
+Texas profile likelihood is too noisy to support a reliable CI
+
+[W22_PROJECT13|A]
+Policy interpretation unsupported by current analysis
+
+[W22_PROJECT13|C]
+loglik.se column values unclear
+
+[W22_PROJECT13|C]
+Run-level parameters not documented
+
+[W22_PROJECT13|C]
+ESS monitoring and conditional log-likelihood plots absent
+
+[W22_PROJECT13|C]
+Normal measurement model for count data
+
+[W22_PROJECT14|A]
+No Profile Likelihoods or Confidence Intervals
+
+[W22_PROJECT14|A]
+V_0 Non-Convergence in Heston Model
+
+[W22_PROJECT14|C]
+Cross-Model Likelihood Comparison
+
+[W22_PROJECT14|C]
+ARMA Model Selection
+
+[W22_PROJECT14|C]
+Reproducibility
+
+[W22_PROJECT14|C]
+Typographical errors
+
+[W22_PROJECT14|C]
+Citation quality
+
+[W22_PROJECT15|A]
+Likelihoods not properly evaluated via replicated pfilter
+
+[W22_PROJECT15|A]
+Profile likelihood for Delta β is internally inconsistent
+
+[W22_PROJECT15|A]
+Observation model not specified
+
+[W22_PROJECT15|A]
+Biologically implausible recovery rate for Delta
+
+[W22_PROJECT15|C]
+ESS not monitored. No effective sample size (ESS) diagnostic is reported for either dataset.
+
+[W22_PROJECT15|C]
+Number of particles and global search iterations not reported.
+
+[W22_PROJECT15|C]
+Forward simulation envelopes not distinguished from filtering distribution.
+
+[W22_PROJECT15|C]
+Reporting rate interpretation.
+
+[W22_PROJECT15|C]
+Notation and terminology.
+
+[W22_PROJECT16|A]
+Process model error in dN_SyD
+
+[W22_PROJECT16|A]
+Profile likelihood range excludes the MLE
+
+[W22_PROJECT16|A]
+Sequential binomial draws from shared compartment
+
+[W22_PROJECT16|C]
+Cap parameter unspecified
+
+[W22_PROJECT16|C]
+Spread in converged global search runs suggests flat likelihood
+
+[W22_PROJECT16|C]
+dN_SyH appears twice in SIR-CDR equations
+
+[W22_PROJECT16|C]
+ESS trace not shown for SIR-D
+
+[W22_PROJECT17|A]
+Measurement model accumulates recoveries, not infections.
+
+[W22_PROJECT17|A]
+SARIMA model selection contradicts the reported AIC table.
+
+[W22_PROJECT17|A]
+No profile likelihood; identifiability not assessed.
+
+[W22_PROJECT17|A]
+Incomplete convergence, strong conclusions drawn without qualification.
+
+[W22_PROJECT17|C]
+Np=100 for global search likelihood evaluation.
+
+[W22_PROJECT17|C]
+Nm/Nreps values not stated.
+
+[W22_PROJECT17|C]
+Simulation trajectories substantially overshoot observed data.
+
+[W22_PROJECT17|C]
+Figure caption numbering errors.
+
+[W22_PROJECT17|C]
+Normal measurement model can produce negative counts.
+
+[W22_PROJECT18|A]
+POMP does not have the lowest AIC — the stated conclusion is factually incorrect.
+
+[W22_PROJECT18|A]
+Profile likelihood over phi is degenerate and cannot support CI claims.
+
+[W22_PROJECT18|A]
+Global search best estimate sigma_nu = 3.59 is implausible and uninvestigated.
+
+[W22_PROJECT18|A]
+No confidence intervals reported for any POMP parameter.
+
+[W22_PROJECT18|A]
+Log-likelihood scale convention for GARCH is unclear, making cross-model comparison unreliable.
+
+[W22_PROJECT18|C]
+Local IF2 search does not achieve convergence for all parameters.
+
+[W22_PROJECT18|C]
+Section 5.1 header references SSE Composite Index rather than crude oil.
+
+[W22_PROJECT18|C]
+Gaussian measurement noise assumption is not acknowledged as a limitation for financial data.
+
+[W22_PROJECT18|C]
+Np, Nmif, and number of IF2 replicates are not reported in the manuscript.
+
+[W22_PROJECT19|A]
+The log-likelihood comparison between ARIMA(4,1,4) (-618.74) and the SEIR model (-861.13) is presented as a direct model comparison, but no discussion is provided of whether the two likelihood values are on a comparable scale.
+
+[W22_PROJECT19|A]
+The profile likelihood for tau has only two points above the chi-squared threshold (as the authors themselves acknowledge), making the reported 95% CI [0.669, 0.706] statistically meaningless.
+
+[W22_PROJECT19|A]
+Beta2 is severely unstable across runs
+
+[W22_PROJECT19|A]
+The particle count (NP), number of IF2 iterations in local search (NMIF_S), and number of iterations in global search (NMIF_L) are referenced throughout the code as variables but never defined or reported anywhere in the manuscript.
+
+[W22_PROJECT19|A]
+No standard POMP diagnostics are presented for any filter run
+
+[W22_PROJECT19|A]
+mu_EI = 0.1 (incubation period 10 days) and mu_IR = 0.08 (recovery period ~12.5 days) are fixed throughout all searches with no sensitivity analysis.
+
+[W22_PROJECT19|C]
+The biological interpretation that "the Omicron variant isn't as contagious as expected" (conclusion section) is based on the global search finding beta2 < beta1.
+
+[W22_PROJECT19|C]
+The dominant spectrum frequency 0.011 (period ~90 days) is described as a "90-day cycle," but with only 121 data points this peak almost certainly reflects the single-wave epidemic trend rather than a genuine periodic phenomenon.
+
+[W22_PROJECT19|C]
+All figures lack captions, making the manuscript difficult to navigate without closely following the code chunks.
+
+[W22_PROJECT19|C]
+ARIMA(4,1,4) has near-canceling AR and MA inverse roots (noted by the authors), suggesting potential over-parameterization.
+
+[W22_PROJECT20|A]
+Mathematical description uses cos, code uses sin.
+
+[W22_PROJECT20|A]
+b-profile trace plot has a copy-paste error.
+
+[W22_PROJECT20|C]
+Reporting rate rho fixed without sensitivity analysis.
+
+[W22_PROJECT20|C]
+Best-fit mu_IR = 7/week implies ~1-day recovery.
+
+[W22_PROJECT20|C]
+dmeasure likelihood guard lik=0 is numerically incorrect.
+
+[W22_PROJECT20|C]
+Np=1000 at run_level=3 is low for final results.
+
+[W22_PROJECT20|C]
+AIC table headers garbled.
+
+[W22_PROJECT21|A]
+The measurement model is degenerate and internally inconsistent.
+
+[W22_PROJECT21|A]
+The Omicron model initializes the vaccinated compartment as V = round(N*(0.5945-0.5935)) = N*0.001 ≈ 300,000.
+
+[W22_PROJECT21|A]
+No profile likelihoods or confidence intervals are computed for any parameter across all three model segments.
+
+[W22_PROJECT21|A]
+The ARMA(4,4) (log-lik = -9760.91) is presented as a benchmark but no quantitative comparison to the POMP models is made.
+
+[W22_PROJECT21|A]
+Several estimated parameters are biologically implausible and this is not discussed.
+
+[W22_PROJECT21|C]
+No filtering diagnostics (conditional log-likelihood per time step, ESS over time) are shown for any segment.
+
+[W22_PROJECT22|A]
+No profile likelihoods or confidence intervals for any parameter.
+
+[W22_PROJECT22|A]
+No non-mechanistic benchmark comparison.
+
+[W22_PROJECT22|A]
+Convergence incomplete; key comparative claim within Monte Carlo noise.
+
+[W22_PROJECT22|C]
+AIC values not numerically reported for POMP models.
+
+[W22_PROJECT22|C]
+logLik SE not discussed relative to model comparison differences.
+
+[W22_PROJECT22|C]
+GARCH vs. POMP log-likelihood comparison not explicitly verified.
+
+[W22_PROJECT22|C]
+Train/test split defined but never used.
+
+[W22_PROJECT22|C]
+Conditional log-likelihood diagnostic not computed.
+
+[W22_PROJECT22|C]
+Force-negative model has arbitrary fixed G_0 = -0.05 without justification.
+
+[W22_PROJECT23|A]
+SEIQR force of infection missing division by N
+
+[W22_PROJECT23|A]
+SEIR uses weekly Euler step on daily data
+
+[W22_PROJECT23|A]
+No profile likelihoods or confidence intervals
+
+[W22_PROJECT23|A]
+SEIQR declared best model despite non-converged mif2
+
+[W22_PROJECT23|C]
+SEIR pairs plot uses SIR likelihood data (code bug)
+
+[W22_PROJECT23|C]
+mu_IR = 0.006 in SIR MLE is biologically implausible
+
+[W22_PROJECT23|C]
+No model diagnostics (conditional log-likelihoods, ESS)
+
+
+============================================================
+W24
+============================================================
+
+[W24_PROJECT01|A]
+Code-math mismatch in S→P transition rate
+
+[W24_PROJECT01|A]
+No IF2 convergence trace plots
+
+[W24_PROJECT01|C]
+logmeanexp and pfilter documentation
+
+[W24_PROJECT01|C]
+AIC comparability
+
+[W24_PROJECT01|C]
+ESS not reported
+
+[W24_PROJECT01|C]
+Figure numbering: Two figures are labeled "Figure 2" and two are labeled "Figure 7." Please renumber sequentially.
+
+[W24_PROJECT01|C]
+Typographical error in transition equation: The S→P transition equation uses + instead of = (line 158). Please correct.
+
+[W24_PROJECT01|C]
+Probes choice
+
+[W24_PROJECT01|C]
+ρ interpretation
+
+[W24_PROJECT02|A]
+Point 24.02.3 — No profile likelihoods or confidence intervals
+
+[W24_PROJECT02|C]
+Point 24.02.6 — Measurement model noise structure and logRho scale
+
+[W24_PROJECT02|C]
+Point 24.02.7 — Inconsistent notation
+
+[W24_PROJECT02|C]
+Point 24.02.8 — Figure caption error
+
+[W24_PROJECT02|C]
+Point 24.02.11 — ARIMA residuals not validated
+
+[W24_PROJECT02|C]
+Point 24.02.13 — No parameter estimate table
+
+[W24_PROJECT02|C]
+Point 24.02.15 — AIC table inconsistency
+
+[W24_PROJECT03|A]
+Best MLE never identified; global search results are inconsistent and unexplained
+
+[W24_PROJECT03|A]
+Profile CI for ρ is logically invalid; epidemiological conclusion unsupported
+
+[W24_PROJECT03|A]
+No convergence diagnostics for global searches
+
+[W24_PROJECT03|A]
+No quantitative benchmark comparison between ARIMA and SEIR
+
+[W24_PROJECT03|C]
+Simulation figures (fig_011, fig_016) show results from global search 1 (loglik = −3531.9) rather than the actual best parameters from global search 3 (loglik = −1083.8)
+
+[W24_PROJECT03|C]
+Key references (ARMA, SIR/SEIR, ACF/PACF, Spectrum Analysis, Seasonality) are Wikipedia articles
+
+[W24_PROJECT03|C]
+µ_EI and µ_IR are fixed throughout all analyses and their sensitivity is never assessed
+
+[W24_PROJECT03|C]
+The rmeas and dmeas measurement model is a truncated normal, which is the standard pomp tutorial approach.
+
+[W24_PROJECT03|C]
+The paper uses Ljung-Box test output for SARIMA residual diagnostics, reporting p = 0.024.
+
+[W24_PROJECT04|A]
+ARIMA fitted to raw (non-transformed) highly skewed counts
+
+[W24_PROJECT04|C]
+b1/b2 time-varying beta inconsistency.
+
+[W24_PROJECT04|C]
+Initial conditions not reported.
+
+[W24_PROJECT04|C]
+Reference [6] cites ChatGPT.
+
+[W24_PROJECT04|C]
+fig_009 vs fig_011 unexplained difference.
+
+[W24_PROJECT04|C]
+Redundant notation. mu_SI is defined as "beta * I(t)" in the parameter description but does not appear in the transition equations, which use beta directly.
+
+[W24_PROJECT04|C]
+Number of particles and mif2 iterations not reported.
+
+[W24_PROJECT05|A]
+Possible wrong seasonal period in SARIMA
+
+[W24_PROJECT05|A]
+Global search likelihoods likely from mif2, not replicated pfilter
+
+[W24_PROJECT05|A]
+Parameters mu_IR and mu_RS are not identified
+
+[W24_PROJECT05|A]
+Profile likelihoods absent; no parameter confidence intervals
+
+[W24_PROJECT05|C]
+Short estimated immune period.
+
+[W24_PROJECT05|C]
+Unused parameter eta in initial code.
+
+[W24_PROJECT05|C]
+loglik.se not reported.
+
+[W24_PROJECT05|C]
+Fixed parameter values not documented.
+
+[W24_PROJECT05|C]
+Result RDS/CSV files not archived.
+
+[W24_PROJECT05|C]
+No per-chain convergence traces for global searches.
+
+[W24_PROJECT06|A]
+Non-convergence of mu_h and H_0 invalidates POMP likelihood as a final estimate
+
+[W24_PROJECT06|A]
+sigma_eta is severely non-identifiable in the global search
+
+[W24_PROJECT06|A]
+No profile likelihoods or confidence intervals
+
+[W24_PROJECT06|C]
+No forward simulation from fitted POMP model
+
+[W24_PROJECT06|C]
+Code export typo in global search
+
+[W24_PROJECT07|A]
+No profile likelihood; parameter identifiability not quantified
+
+[W24_PROJECT07|A]
+run_level=3 uses only 1000 particles (same as run_level=2); convergence incomplete
+
+[W24_PROJECT07|C]
+Initial conditions G_0=H_0=0 not justified
+
+[W24_PROJECT07|C]
+Ljung-Box used as model selection criterion
+
+[W24_PROJECT07|C]
+Live Yahoo Finance download creates reproducibility risk
+
+[W24_PROJECT07|C]
+ACF "Lag 0.07" notation confuses fractional and integer lags
+
+[W24_PROJECT08|A]
+Critical bug in the reinfection (R → S) Csnippet.
+
+[W24_PROJECT08|A]
+The SVEIPR model's best log-likelihood (−1377 global, −1397 local) is approximately 183 log-likelihood units worse than the SEIR model (−1194).
+
+[W24_PROJECT08|A]
+Seven parameters in the SVEIPR global search are fixed at values (Beta = 1.01, mu_PR = 0.93, mu_IR = 0.98, mu_RS = 0.5, alpha = 0.4, N = 2269675, mu_SV = 0.5) without scientific justification.
+
+[W24_PROJECT08|A]
+The paper reports "poor man's profile likelihood confidence intervals" for gamma and eta but does not state the log-likelihood threshold used, the number of points in the range, or whether the reported intervals correspond to a statistically meaningful cutoff.
+
+[W24_PROJECT08|A]
+The SVEIPR measurement model uses a Gaussian approximation with variance formula sqrt((tau*H)^2 + rho*H), evaluated via a continuity-corrected normal CDF.
+
+[W24_PROJECT08|A]
+The data processing pipeline conflates two distinct operations.
+
+[W24_PROJECT08|A]
+The SEIR local search best parameter set has mu_IR = 5.33 per week, corresponding to an average infectious period of 1/5.33 weeks ≈ 1.3 days.
+
+[W24_PROJECT08|C]
+The SEIR local search convergence is described as "successful" but Figure 9 shows that many chains (approximately half) collapse to very low log-likelihoods after ~iteration 20, with only a subset converging near the reported maximum of -1196.
+
+[W24_PROJECT08|C]
+The ARIMA log-likelihood (−1455.81) and the SEIR log-likelihood (−1194) are computed on different transformations of the data (differenced vs.
+
+[W24_PROJECT08|C]
+The run_level variable controls Np, Nmif, and nseq throughout the code, but it is never defined or documented in the rendered output.
+
+[W24_PROJECT08|C]
+The SVEIPR model initializes E=1000, I=500, P=500 at week 1 (January 22, 2020).
+
+[W24_PROJECT09|A]
+Monte Carlo variability and mif2 likelihood interpretation
+
+[W24_PROJECT09|A]
+Profile likelihood too sparse for reliable CI
+
+[W24_PROJECT09|A]
+Likelihood comparability between GARCH and POMP not fully justified
+
+[W24_PROJECT09|C]
+Notation inconsistency
+
+[W24_PROJECT09|C]
+Ljung-Box test for model selection
+
+[W24_PROJECT09|C]
+ESS not monitored
+
+[W24_PROJECT09|C]
+No summary comparison table
+
+[W24_PROJECT09|C]
+Run level parameters
+
+[W24_PROJECT09|C]
+sigma_w^2 structural constraint
+
+[W24_PROJECT09|C]
+Strogatz citation
+
+[W24_PROJECT09|C]
+Proofreading
+
+[W24_PROJECT10|A]
+Code bug: dN_RS drawn from wrong compartment
+
+[W24_PROJECT10|A]
+Profile likelihood for mu_SV is not a valid profile
+
+[W24_PROJECT10|A]
+Loglik discrepancy between profile and global search is unexplained
+
+[W24_PROJECT10|A]
+mu_RS is effectively not estimated
+
+[W24_PROJECT10|A]
+H accumulator reset not confirmed
+
+[W24_PROJECT10|C]
+ACF argument for POMP is logically inverted
+
+[W24_PROJECT10|C]
+V compartment is absorbing — vaccine waning not modeled
+
+[W24_PROJECT10|C]
+ESS not monitored during filtering
+
+[W24_PROJECT11|A]
+M1 (ID: 24.11.7/24.11.8/24.11.4) — POMP model is not identified along key parameters
+
+[W24_PROJECT11|A]
+M2 (ID: 24.11.9) — No profile likelihoods or confidence intervals
+
+[W24_PROJECT11|C]
+m1 (ID: 24.11.6) — ADF test result is misinterpreted
+
+[W24_PROJECT11|C]
+m2 (ID: 24.11.3) — ARMA(2,2) has better AIC than selected ARMA(0,0) but is not discussed
+
+[W24_PROJECT11|C]
+m5 (ID: 24.11.10) — Typographical error in k-period log-return equation
+
+[W24_PROJECT11|C]
+m6 (ID: NEW.3) — Forecasting stated as a goal but not attempted
+
+[W24_PROJECT12|A]
+Major 1 (24.12.1) — Profile likelihood is too sparse to support the reported confidence interval
+
+[W24_PROJECT12|A]
+Major 2 (24.12.3) — Non-convergence is pervasive but described as "not a problematic result"
+
+[W24_PROJECT12|C]
+Minor 1 (24.12.4) The measurement model in Section 4.1 uses variable H in the equation for Y_n without defining H at that point.
+
+[W24_PROJECT12|C]
+Minor 2 (24.12.2) The procedure for obtaining final log-likelihood estimates is not stated explicitly.
+
+[W24_PROJECT12|C]
+Minor 3 (24.12.5) Figure 4.12 shows ESS collapse and extreme conditional log-likelihood spikes at the two major peak periods (approximately weeks 40–55 and 95–110).
+
+[W24_PROJECT12|C]
+Minor 4 (24.12.16) The estimated mu_RS near zero (implying approximately 20-year waning immunity) is correctly questioned, but the paper attributes this to a possible model inadequacy rather than non-identifiability.
+
+[W24_PROJECT12|C]
+Minor 5 (24.12.M1) The initial compartment allocations for E(1), I(1), and R(1) are not stated.
+
+[W24_PROJECT12|C]
+Minor 6 (24.12.6) In Section 3.2, the statement "adding a parameter cannot decrease the maximized log-likelihood, so we should not see the AIC increase by more than 2 units" slightly misframes the relationship.
+
+[W24_PROJECT12|C]
+Minor 7 (24.12.7) The importation parameter iota is described as representing "individuals moving from susceptible to infectious" when it actually acts as a constant additional infectious pressure term inside the force-of-infection expression — as (I + iota) — rather than a literal population flow.
+
+[W24_PROJECT13|A]
+Transmission force driven by quarantined, not infectious, individuals.
+
+[W24_PROJECT13|A]
+Undisclosed hard-coded perturbation at t=125.
+
+[W24_PROJECT13|C]
+Fixed parameters without justification.
+
+[W24_PROJECT13|C]
+Code inconsistency between R prototype and Csnippet.
+
+[W24_PROJECT13|C]
+Severe Monte Carlo variability for some parameter sets.
+
+[W24_PROJECT13|C]
+No ESS diagnostics.
+
+[W24_PROJECT13|C]
+rho search range constraint not justified.
+
+[W24_PROJECT13|C]
+Biologically inconsistent initial conditions.
+
+[W24_PROJECT14|A]
+Simulations inconsistent with data by two orders of magnitude
+
+[W24_PROJECT14|A]
+No quantitative benchmark comparison
+
+[W24_PROJECT14|A]
+Fixed population N = 333,000,000 (2023 value) for 1953–2020 data
+
+[W24_PROJECT14|A]
+Biologically implausible parameter values unchecked
+
+[W24_PROJECT14|C]
+ARIMA model selection: lowest-AIC model not chosen
+
+[W24_PROJECT14|C]
+ESS near-zero around 1975–1985 not discussed
+
+[W24_PROJECT14|C]
+No residual diagnostics shown for selected ARIMA model
+
+[W24_PROJECT14|C]
+Reproducibility
+
+[W24_PROJECT15|A]
+Profile likelihood for ρ_CH has maximum outside the evaluated range
+
+[W24_PROJECT15|A]
+No replicated pfilter evaluations; log-likelihoods presented as exact
+
+[W24_PROJECT15|A]
+IF2 non-convergence for mu_RS and rho_CH
+
+[W24_PROJECT15|A]
+Global search reveals extreme parameter dispersion
+
+[W24_PROJECT15|C]
+R₀ = 2.6 reported without confidence interval or identifiability check
+
+[W24_PROJECT15|C]
+Best-fit parameter vector from global search not shown
+
+[W24_PROJECT15|C]
+Same parameter η₂ used for initial E and I without sensitivity
+
+[W24_PROJECT15|C]
+The "4× multiplier" for total human cases is an external fixed assumption
+
+[W24_PROJECT16|A]
+Measurement model not stated in the paper.
+
+[W24_PROJECT16|A]
+mif2 convergence trace plots absent.
+
+[W24_PROJECT16|C]
+Negative spike in conditional log-likelihood (fig_011, ~week 35) not discussed.
+
+[W24_PROJECT16|C]
+Multiple notation and presentation issues.
+
+[W24_PROJECT16|C]
+Pairs plot (fig_013) is very low resolution and nearly illegible.
+
+
+============================================================
+W25
+============================================================
+
+[W25_PROJECT01|A]
+H accumulator likely zeroed before dmeas evaluation.
+
+[W25_PROJECT01|A]
+Profile likelihood for rho is truncated at its lower boundary.
+
+[W25_PROJECT01|A]
+gamma is biologically implausible and the model is identifiability-entangled.
+
+[W25_PROJECT01|C]
+Log-likelihood standard errors vary substantially across searches; evaluation protocol not documented.
+
+[W25_PROJECT01|C]
+"Posterior predictive check" terminology is incorrect.
+
+[W25_PROJECT01|C]
+Number of mif2 starting points for main model global searches not reported.
+
+[W25_PROJECT02|A]
+Likelihood ratio test does not account for Monte Carlo variability.
+
+[W25_PROJECT02|A]
+Wilks' approximation is invalid because sigma = 0 is a boundary constraint.
+
+[W25_PROJECT02|A]
+Poor man's profile is not a proper profile likelihood; no confidence intervals are provided for any parameter.
+
+[W25_PROJECT02|C]
+Computational settings (Np, Nmif, number of random starts) not reported in the main text.
+
+[W25_PROJECT02|C]
+Parameter transformation log-transforms mu, implicitly constraining mu > 0 (expected runs > 1 per game).
+
+[W25_PROJECT02|C]
+Fixed initial condition X_0 = 0 without sensitivity analysis.
+
+[W25_PROJECT02|C]
+Figure 2 (model simulations vs. observed) is difficult to read because many blue simulated traces obscure the observed series.
+
+[W25_PROJECT02|C]
+The dramatic dip in conditional log-likelihoods near Game 90 (Figure 3, bottom panel) is not discussed.
+
+[W25_PROJECT02|C]
+phi converges to approximately -1 during the local search (Figure 4), which is not adequately explained scientifically.
+
+[W25_PROJECT02|C]
+The covariate Z_n uses season-level pitching statistics that include games played after game n, introducing a small look-ahead bias.
+
+[W25_PROJECT03|A]
+Log-likelihood comparison is across incompatible scales
+
+[W25_PROJECT03|A]
+No particle filter diagnostics
+
+[W25_PROJECT03|A]
+No profile likelihood for transition rate parameters
+
+[W25_PROJECT03|C]
+Initial condition parameters effectively fixed during mif2
+
+[W25_PROJECT03|C]
+Single pfilter per mif2 run used for selecting the best local result
+
+[W25_PROJECT03|C]
+Reporting rate rho not compared to independent estimates
+
+[W25_PROJECT03|C]
+Pair plots with 10 points support limited identifiability conclusions
+
+[W25_PROJECT04|A]
+AIC comparison between ARIMA and SEIRS requires qualification.
+
+[W25_PROJECT04|A]
+Phase boundary overlap makes the model specification ill-defined as written.
+
+[W25_PROJECT04|A]
+Global search convergence diagnostics absent.
+
+[W25_PROJECT04|A]
+ESS not shown for final fitted parameter estimates.
+
+[W25_PROJECT04|A]
+Final log-likelihood values should be explicitly confirmed as replicated pfilter estimates.
+
+[W25_PROJECT04|A]
+mu_RS fixed without sensitivity analysis.
+
+[W25_PROJECT04|A]
+Near-zero b3 in Model 1 contradicts mechanistic attribution of the third wave.
+
+[W25_PROJECT04|C]
+Profile likelihoods missing for b3, rho_3 (Model 2), and mu_EI.
+
+[W25_PROJECT04|C]
+NegBinom parameterization should be clarified.
+
+[W25_PROJECT04|C]
+Initial compartment allocations E0, I0, R0 not stated.
+
+[W25_PROJECT04|C]
+Global search range for b3 in Model 1 appears inconsistent with the best result.
+
+[W25_PROJECT05|A]
+sigma_M declared but never used; measurement model is pure Poisson. Severity
+
+[W25_PROJECT05|A]
+Cumulative case tracking inconsistent with measurement model. Severity
+
+[W25_PROJECT05|A]
+Convergence not demonstrated; cannot distinguish identifiability from computation. Severity
+
+[W25_PROJECT05|A]
+No profile likelihoods or confidence intervals. Severity
+
+[W25_PROJECT05|A]
+Biologically implausible parameter estimates not discussed. Severity
+
+[W25_PROJECT05|A]
+N_0 = 100,000 far below Florida's actual population. Severity
+
+[W25_PROJECT05|C]
+Initial r = 0.135 is implausible as monthly birth rate. Severity
+
+[W25_PROJECT05|C]
+ESS not monitored. Severity
+
+[W25_PROJECT05|C]
+Forward simulations presented as fit assessment. Severity
+
+[W25_PROJECT05|C]
+Immigration model improvement is marginal by AIC. Severity
+
+[W25_PROJECT05|C]
+Notation error in SARIMA equation. Severity
+
+[W25_PROJECT05|C]
+Periodogram x-axis label incorrect. Severity
+
+[W25_PROJECT06|A]
+Profile likelihood for rho is not a valid profile; CI threshold is incorrect
+
+[W25_PROJECT06|A]
+amp parameter does not converge in local search; not acknowledged
+
+[W25_PROJECT06|A]
+Fitted latent period is biologically implausible for chickenpox
+
+[W25_PROJECT06|A]
+Lambda importation term described mathematically but absent from code
+
+[W25_PROJECT06|C]
+No seasonal ARMA component despite strong 52-week periodicity.
+
+[W25_PROJECT06|C]
+ARMA residual ACF x-axis is in normalized units, not lags in weeks.
+
+[W25_PROJECT06|C]
+Model is SEIRS but called SEIR throughout.
+
+[W25_PROJECT06|C]
+loglik.se filter threshold of 10 is too loose.
+
+[W25_PROJECT07|A]
+Pandemic switch at week 29 is unjustified and untested
+
+[W25_PROJECT07|A]
+No profile likelihoods or confidence intervals for any parameter
+
+[W25_PROJECT07|C]
+SEIR k fixed at 10 throughout both local and global searches
+
+[W25_PROJECT07|C]
+R0 derivation not connected to fitted parameters
+
+[W25_PROJECT07|C]
+The SIRS model uses sin(2π(t+d)/52) while the SEIR uses cos(2π(t−φ)/T) for seasonal forcing.
+
+[W25_PROJECT07|C]
+The SMA root in the SARIMA fit is |z| = 1.266, relatively close to the unit circle; borderline invertibility is worth noting.
+
+[W25_PROJECT07|C]
+Typos in the manuscript
+
+[W25_PROJECT07|C]
+Reference [2] cites ChatGPT for AIC table functions. The generated functions should be included in full in the appendix to allow verification.
+
+[W25_PROJECT08|A]
+No profile likelihoods computed
+
+[W25_PROJECT08|A]
+ARIMA model order inconsistency for SPY
+
+[W25_PROJECT08|A]
+Convergence multimodality not resolved
+
+[W25_PROJECT08|A]
+sigma_nu notation inconsistency in measurement model
+
+[W25_PROJECT08|C]
+mu_h estimates not back-transformed
+
+[W25_PROJECT08|C]
+Holdout set defined but not evaluated
+
+[W25_PROJECT08|C]
+Log-returns may not be demeaned before POMP fitting
+
+[W25_PROJECT08|C]
+The beta confidence interval formula in Section 7.4 assumes no ARCH effects; label as approximate given the explicit evidence of GARCH behavior found earlier in the paper.
+
+[W25_PROJECT09|A]
+Sigma is never optimized — it is fixed at 5.00 throughout all local and global searches.
+
+[W25_PROJECT09|A]
+The Model Att global search table is numerically identical to the Model 1 result, indicating it was not actually run as a separate optimization.
+
+[W25_PROJECT09|A]
+Base ELO prediction accuracy is reported as 57.93% in the text but 66.46% in the comparison table.
+
+[W25_PROJECT09|A]
+Inside rproc, a simulated game outcome (sim_win) is drawn from the current win probability and used immediately to update team_strength within the same process step.
+
+[W25_PROJECT09|A]
+No confidence intervals or profile likelihoods are computed for any parameter.
+
+[W25_PROJECT09|A]
+Local and global searches use only 20 mif2 iterations.
+
+[W25_PROJECT09|C]
+p_win stored as state variable without justification.
+
+[W25_PROJECT09|C]
+OPP equation has a stray plus sign: Line 312 reads + - alpha(OPP_n - 1500).
+
+[W25_PROJECT09|C]
+ELO update equation (line ~67) writes TS = TS ± K·E_S but the standard ELO formula updates by K*(1 - E_S) for a win.
+
+[W25_PROJECT09|C]
+Model 2's partrans does not appear to include log = c("alpha") in the visible model specification code, unlike Model 1.
+
+[W25_PROJECT09|C]
+No set.seed() calls visible. Results are not exactly reproducible.
+
+[W25_PROJECT09|C]
+Software versions not reported. State R version and pomp version.
+
+[W25_PROJECT09|C]
+Figure captions are absent.
+
+[W25_PROJECT09|C]
+Prose errors
+
+[W25_PROJECT09|C]
+Text says the model was tested on 164 games spanning two seasons.
+
+[W25_PROJECT10|A]
+No profile likelihood or confidence interval for the noise coefficient b.
+
+[W25_PROJECT10|A]
+Benchmark comparison is between incommensurable likelihoods.
+
+[W25_PROJECT10|A]
+Global search discrepancy is unexplained and undermines the reported MLE.
+
+[W25_PROJECT10|A]
+Ecological fallacy risk from population-level pooling.
+
+[W25_PROJECT10|C]
+No ESS monitoring; near-zero sigma_proc suggests potential filter degeneracy.
+
+[W25_PROJECT10|C]
+No simulation-based model check at MLE.
+
+[W25_PROJECT10|C]
+X_0 treated asymmetrically between local and global searches.
+
+[W25_PROJECT10|C]
+AIC table caption is mislabeled.
+
+[W25_PROJECT11|A]
+Profile likelihood over phi too sparse to support reported CI
+
+[W25_PROJECT11|A]
+sigma_eta near-non-identifiability not diagnosed
+
+[W25_PROJECT11|A]
+mu_h also shows extreme variability across runs
+
+[W25_PROJECT11|C]
+Cross-family log-likelihood comparison should note initialization assumptions
+
+[W25_PROJECT11|C]
+Date anomaly in GARCH residual output
+
+[W25_PROJECT11|C]
+Profile CI cutoff not stated
+
+[W25_PROJECT11|C]
+No forward simulation from fitted POMP model
+
+[W25_PROJECT11|C]
+No RNG seeds set
+
+[W25_PROJECT11|C]
+MC variability context for log-likelihood differences
+
+[W25_PROJECT12|A]
+Physically impossible Heston parameter estimates.
+
+[W25_PROJECT12|A]
+GARCH specification mislabeled in final comparison.
+
+[W25_PROJECT12|A]
+kappa profile does not identify a lower confidence bound.
+
+[W25_PROJECT12|A]
+sigma_2 profile is numerically unstable.
+
+[W25_PROJECT12|A]
+Logit inversion error and RS model regime non-persistence.
+
+[W25_PROJECT12|A]
+ESS not monitored or reported.
+
+[W25_PROJECT12|A]
+No confidence intervals for any parameter.
+
+[W25_PROJECT12|A]
+Predictive accuracy promised but not delivered.
+
+[W25_PROJECT12|C]
+Heston convergence claimed but reached an invalid region.
+
+[W25_PROJECT12|C]
+Logmeanexp and pfilter replication count unspecified.
+
+[W25_PROJECT12|C]
+ARMA order inconsistency in text.
+
+[W25_PROJECT12|C]
+Notation and presentation.
+
+[W25_PROJECT13|A]
+Point 25.13.4 — Transit depth δ1 = 0.47 is physically implausible
+
+[W25_PROJECT13|A]
+Point 25.13.1 — Particle filter role in DEoptim optimization is undocumented
+
+[W25_PROJECT13|A]
+Point 25.13.7 — Phase-folded light curve shows no transit signal
+
+[W25_PROJECT13|C]
+Point — p1 parameter inconsistency
+
+[W25_PROJECT13|C]
+Software versions (R, pomp, DEoptim), RNG seeds, and exact computational setup are not reported.
+
+[W25_PROJECT14|A]
+Single pfilter used for final model comparison
+
+[W25_PROJECT14|A]
+SIRS measurement model inconsistency (Poisson vs. Negative Binomial)
+
+[W25_PROJECT14|A]
+SIRS parameters biologically implausible; misspecification not diagnosed
+
+[W25_PROJECT14|A]
+Profile likelihood for rho collapses to degenerate CI
+
+[W25_PROJECT14|A]
+SIR reporting rate (rho ≈ 0.99) implausible; not diagnosed
+
+[W25_PROJECT14|A]
+SIRS pandemic branch never activated (b parameter unidentified)
+
+[W25_PROJECT14|C]
+Low pfilter replicates in SIR global search
+
+[W25_PROJECT14|C]
+ARIMA model order ambiguity
+
+[W25_PROJECT14|C]
+ChatGPT citations for methodological decisions
+
+[W25_PROJECT14|C]
+Conclusion log-likelihood value inconsistency
+
+[W25_PROJECT14|C]
+Figure captions
+
+[W25_PROJECT14|C]
+Spectral period vs. model period
+
+[W25_PROJECT15|A]
+SSV process equation inconsistency between code and model (Severity: Major)
+
+[W25_PROJECT15|A]
+No profile likelihoods or confidence intervals for any model (Severity: Major)
+
+[W25_PROJECT15|A]
+Gamma_fng sign instability between local and global search (Severity: Major)
+
+[W25_PROJECT15|A]
+Gamma interpretation conflates changes with levels (Severity: Major)
+
+[W25_PROJECT15|C]
+ACF used without formal test to justify differencing
+
+[W25_PROJECT15|C]
+Degrees of freedom for t-distribution selected informally
+
+[W25_PROJECT15|C]
+Inconsistent reported likelihood for SSV normal model
+
+[W25_PROJECT15|C]
+sigma_nu converges near zero in modified Breto models
+
+[W25_PROJECT15|C]
+No reproducibility archive
+
+[W25_PROJECT15|C]
+Typos and text errors
+
+[W25_PROJECT16|A]
+The ARCH vs. POMP log-likelihood comparison is not valid as presented.
+
+[W25_PROJECT16|A]
+No profile likelihoods are computed; identifiability claims are drawn from pair-plot scatter alone.
+
+[W25_PROJECT16|A]
+In the SEIR local search (fig_013), the mu_EI trace spikes from approximately 5–10 to over 150 within the first 10 iterations for some chains, then collapses to near-zero by iteration 50.
+
+[W25_PROJECT16|C]
+The SEIR global search finds base_beta = 8.76 and outbreak_beta = 8.72 — values that are nearly identical.
+
+[W25_PROJECT16|C]
+The AIC table shows an unusually low value at ARMA(2,3) = 2739.09, approximately 14 AIC units below its nearest neighbors.
+
+[W25_PROJECT16|C]
+The paper states that first differencing is applied to "remove trends and center the series." However, the original series shows relatively flat behavior from 2017–2023 with a single 2024 outbreak — this does not straightforwardly meet the criteria for an I(1) process.
+
+[W25_PROJECT16|C]
+The Np (number of particles) and Nmif (number of mif2 iterations) are visible from output tibbles and figure x-axes (Nmif = 50 is visible in trace plots) but are never stated explicitly in the text.
+
+[W25_PROJECT16|C]
+Several typographical errors appear in the manuscript: "chacterized," "orignally," "pandemic-ero reporting issues," "Futhermore."
+
+[W25_PROJECT17|A]
+mif2 internal log-likelihood likely used in AIC table
+
+[W25_PROJECT17|A]
+Hard-coded regime windows confound the leverage hypothesis test
+
+[W25_PROJECT17|A]
+No profile likelihoods for any model parameter
+
+[W25_PROJECT17|C]
+GARCH vs. SV likelihood scale: verification recommended
+
+[W25_PROJECT17|C]
+No simulation-based POMP model diagnostics
+
+[W25_PROJECT17|C]
+Initial conditions G_0 = H_0 = 0 unjustified
+

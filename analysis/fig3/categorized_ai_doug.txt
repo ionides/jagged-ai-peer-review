@@ -1,0 +1,2879 @@
+Theme definitions:
+1. Statistical interpretation — misreading or mischaracterizing statistical results
+2. Model improvement direction — what structural change would actually fix the problem
+3. Argumentation / narrative — coherence, motivation, logical consistency of the write-up
+4. Presentation / visualization — figures, tables, captions, formatting, numbers
+5. Domain / data context — subject-matter knowledge, data provenance, real-world meaning
+6. Technical / coding error — code or computation that does not do what the stated method says
+
+============================================================
+W21
+============================================================
+
+[W21_PROJECT01|A] Accumulator Variable Tracks Current Stock Rather Than Incident Flow
+→ 6. Technical / coding error
+
+[W21_PROJECT01|A] No Profile Likelihoods or Confidence Intervals Reported
+→ 1. Statistical interpretation
+
+[W21_PROJECT01|A] No Convergence Diagnostics Presented
+→ 1. Statistical interpretation
+
+[W21_PROJECT01|A] ARIMA Comparison Not Used as a Quantitative Benchmark Against the POMP Model
+→ 1. Statistical interpretation
+
+[W21_PROJECT01|A] guesses Object Not Defined in Rendered Code
+→ 6. Technical / coding error
+
+[W21_PROJECT01|A] 500 Log-likelihood Evaluations from Only 500 IF2 Chains Is Computationally Unsound
+→ 6. Technical / coding error
+
+[W21_PROJECT01|A] Vaccination Model Subtracts Immunized People from S Without Bounding
+→ 6. Technical / coding error
+
+[W21_PROJECT01|A] No Quantitative Goodness-of-Fit Reported
+→ 1. Statistical interpretation
+
+[W21_PROJECT01|C] Covariate Multipliers Fixed by Hand Rather Than Estimated
+→ 2. Model improvement direction
+
+[W21_PROJECT01|C] Initial Condition for H Set to Zero but H Is Immediately Overwritten
+→ 6. Technical / coding error
+
+[W21_PROJECT01|C] Data Filtering Cutoff Inconsistency
+→ 6. Technical / coding error
+
+[W21_PROJECT01|C] Smoothing of Vaccination Data Before Use as Covariate
+→ 5. Domain / data context
+
+[W21_PROJECT01|C] No Forecast or Future Prediction Generated
+→ 2. Model improvement direction
+
+[W21_PROJECT01|C] ARIMA Log-transformation and Smoothing Are Inconsistent With POMP Data
+→ 1. Statistical interpretation
+
+[W21_PROJECT02|A] Negligible rw.sd renders IF2 optimization inoperative for SECSDR and SEIQR
+→ 6. Technical / coding error
+
+[W21_PROJECT02|A] SEIR dmeasure uses variance equal to mean-squared rather than mean (Poisson-like)
+→ 6. Technical / coding error
+
+[W21_PROJECT02|A] SEIQR model uses wrong population size (N = 32,000,000 instead of 328,000,000)
+→ 6. Technical / coding error
+
+[W21_PROJECT02|A] No benchmark comparison against a non-mechanistic model
+→ 2. Model improvement direction
+
+[W21_PROJECT02|A] No profile likelihoods; parameter identifiability not assessed
+→ 1. Statistical interpretation
+
+[W21_PROJECT02|A] No quantitative goodness-of-fit or model comparison
+→ 1. Statistical interpretation
+
+[W21_PROJECT02|A] SECSDR rprocess uses sequential binomial draws on dependent populations without accounting for depletion
+→ 6. Technical / coding error
+
+[W21_PROJECT02|A] Global search for SEIQR runs at run_level = 2 but SECSDR at run_level = 1
+→ 6. Technical / coding error
+
+[W21_PROJECT02|A] No model diagnostics (conditional log-likelihoods, ESS, filtering distribution)
+→ 1. Statistical interpretation
+
+[W21_PROJECT02|A] SECSDR rinit does not include E compartment; S = 328,000,000 is hardcoded but not verified
+→ 6. Technical / coding error
+
+[W21_PROJECT02|C] The introduction contains an ungrammatical URL embedded in running text ({https://www.who.int/...}) rather than formatted as a hyperlink or footnote.
+→ 4. Presentation / visualization
+
+[W21_PROJECT02|C] The tau parameter appears in paramnames and partrans for the SEIR model but does not appear in any Csnippet (seir_step, dmeas, or rmeas).
+→ 6. Technical / coding error
+
+[W21_PROJECT02|C] The SEIR global search (Section 3.3) calls mf1 %>% mif2(params=c(unlist(guess), fixed_params)) where mf1 <- mifs_local[[1]].
+→ 6. Technical / coding error
+
+[W21_PROJECT02|C] The SEIQR model uses the quarantined (Q) compartment as the mean of the observation distribution (lik = dnorm(Infected, Q, rho*Q + 1e-10, give_log)), treating Q as the daily diagnosed count.
+→ 6. Technical / coding error
+
+[W21_PROJECT02|C] Simulated results for SECSDR and SEIQR (Sections 4.3, 5.4) use para = coef(mifs_global[order(liks_global[,1], decreasing=T)[2]]) — this selects the second-best rather than the best parameter set.
+→ 6. Technical / coding error
+
+[W21_PROJECT02|C] The conclusion (Section 6) discusses future work involving temporal phase decomposition (dividing the 400 days into phases), but no exploratory or preliminary analysis of this decomposition is presented.
+→ 3. Argumentation / narrative
+
+[W21_PROJECT02|C] The reference list (Section 7) cites two other student projects as references [2] and [3] for the SEIQR and SECSDR model structures, respectively, but no formal citation to any peer-reviewed epidemiological or statistical methods paper is included.
+→ 4. Presentation / visualization
+
+[W21_PROJECT02|C] The SEIR local search traces plot (Section 3.2) includes tau in the trace panels even though tau does not appear in any rw.sd argument and is not being updated by IF2.
+→ 4. Presentation / visualization
+
+[W21_PROJECT03|A] Accumulator variable H tracks recoveries, not new infections (all three models)
+→ 6. Technical / coding error
+
+[W21_PROJECT03|A] Global search initialized from previous mif2 result, not the base pomp object
+→ 6. Technical / coding error
+
+[W21_PROJECT03|A] Prediction step uses initial manual parameter guess, not the MLE
+→ 6. Technical / coding error
+
+[W21_PROJECT03|A] No non-mechanistic benchmark comparison
+→ 2. Model improvement direction
+
+[W21_PROJECT03|A] Profile likelihood for sigma allows the profiled parameter to drift (rw.sd error)
+→ 6. Technical / coding error
+
+[W21_PROJECT03|A] SIRV model 1: incorrect force of infection on vaccinated compartment
+→ 6. Technical / coding error
+
+[W21_PROJECT03|A] Forecast is not conditioned on the filtering distribution
+→ 6. Technical / coding error
+
+[W21_PROJECT03|C] Log-likelihood single-evaluation in local search
+→ 6. Technical / coding error
+
+[W21_PROJECT03|C] Possible negative initial compartment R
+→ 6. Technical / coding error
+
+[W21_PROJECT03|C] No effective sample size diagnostics
+→ 1. Statistical interpretation
+
+[W21_PROJECT03|C] No corroboration with scientific knowledge
+→ 5. Domain / data context
+
+[W21_PROJECT03|C] Goodness-of-fit is assessed only visually
+→ 1. Statistical interpretation
+
+[W21_PROJECT03|C] Population scaling unit inconsistency
+→ 6. Technical / coding error
+
+[W21_PROJECT03|C] Typo in conclusion: "EXISTING!" at the end of the forecast section (line 600) is a draft artifact that should be removed.
+→ 4. Presentation / visualization
+
+[W21_PROJECT03|C] References
+→ 4. Presentation / visualization
+
+[W21_PROJECT04|A] Simulated-Data Particle Filter Reported as Real-Data Benchmark
+→ 6. Technical / coding error
+
+[W21_PROJECT04|A] No Convergence Diagnostics for IF2 (Iterated Filtering Trace Plots Absent)
+→ 4. Presentation / visualization
+
+[W21_PROJECT04|A] No Profile Likelihoods or Parameter Uncertainty Quantification
+→ 1. Statistical interpretation
+
+[W21_PROJECT04|A] Global Search Initialized from Previous mif2 Result (Anti-Pattern)
+→ 6. Technical / coding error
+
+[W21_PROJECT04|A] No Model Diagnostics (No Simulation-Based Fit Assessment)
+→ 1. Statistical interpretation
+
+[W21_PROJECT04|A] No Non-Mechanistic Benchmark Comparison for the POMP Model
+→ 2. Model improvement direction
+
+[W21_PROJECT04|C] Pairs Plot Filter Threshold Too Wide in Local Search
+→ 1. Statistical interpretation
+
+[W21_PROJECT04|C] Data Download Fragility and Reproducibility Risk
+→ 6. Technical / coding error
+
+[W21_PROJECT04|C] Missing Sensitivity Analysis of the Loess Bandwidth
+→ 1. Statistical interpretation
+
+[W21_PROJECT04|C] HP Filter Lambda Selection Not Justified
+→ 1. Statistical interpretation
+
+[W21_PROJECT04|C] Title Typo
+→ 4. Presentation / visualization
+
+[W21_PROJECT05|A] Accumulator variable H tracks recoveries, not new infections — fundamental measurement model mismatch
+→ 6. Technical / coding error
+
+[W21_PROJECT05|A] Third model displays the wrong likelihood — SIR1 value shown for SIR2
+→ 6. Technical / coding error
+
+[W21_PROJECT05|A] No global search — convergence conclusions are premature
+→ 3. Argumentation / narrative
+
+[W21_PROJECT05|A] Hardcoded 0.7 contact-rate reduction factor is not estimated
+→ 6. Technical / coding error
+
+[W21_PROJECT05|A] No non-mechanistic benchmark comparison
+→ 2. Model improvement direction
+
+[W21_PROJECT05|A] No profile likelihoods or confidence intervals
+→ 1. Statistical interpretation
+
+[W21_PROJECT05|A] Large log-likelihood standard errors indicate particle filter degeneracy
+→ 1. Statistical interpretation
+
+[W21_PROJECT05|C] Log-likelihood direction inverted in SEIR conclusion
+→ 1. Statistical interpretation
+
+[W21_PROJECT05|C] SEIR pomp object inherits incomplete partrans from fluSIR
+→ 6. Technical / coding error
+
+[W21_PROJECT05|C] Population N fixed without biological justification or sensitivity assessment
+→ 5. Domain / data context
+
+[W21_PROJECT05|C] Week-22 COVID-19 breakpoint is chosen by inspection, not justified externally
+→ 3. Argumentation / narrative
+
+[W21_PROJECT05|C] No model diagnostics beyond visual simulation overlay
+→ 1. Statistical interpretation
+
+[W21_PROJECT05|C] Only 50 IF2 iterations with Np=2000 — computational effort not assessed
+→ 6. Technical / coding error
+
+[W21_PROJECT05|C] Research question mismatches the analysis performed
+→ 3. Argumentation / narrative
+
+[W21_PROJECT06|A] Global IF2 Search Initialized from Previous mif2 Result (Anti-Pattern)
+→ 6. Technical / coding error
+
+[W21_PROJECT06|A] No Benchmark Comparison Against a Non-Mechanistic Model at the Correct Level
+→ 2. Model improvement direction
+
+[W21_PROJECT06|A] No Profile Likelihoods for Key Parameters
+→ 1. Statistical interpretation
+
+[W21_PROJECT06|A] Quantitative Model Adequacy Assessment Is Incomplete
+→ 1. Statistical interpretation
+
+[W21_PROJECT06|C] Pairs Plot Subset Criterion Differs Between Local and Global Searches
+→ 4. Presentation / visualization
+
+[W21_PROJECT06|C] Conclusion Incorrectly Claims "POMP Model is a Good Fit Because Log-Likelihood Converges Quickly"
+→ 1. Statistical interpretation
+
+[W21_PROJECT06|C] Missing rw.sd Justification
+→ 3. Argumentation / narrative
+
+[W21_PROJECT06|C] Stationarity of Log-Returns Not Formally Tested
+→ 1. Statistical interpretation
+
+[W21_PROJECT06|C] Model Equation Notation Error
+→ 4. Presentation / visualization
+
+[W21_PROJECT07|A] No non-mechanistic benchmark comparison
+→ 2. Model improvement direction
+
+[W21_PROJECT07|A] Severely inadequate computational effort (run_level=1)
+→ 6. Technical / coding error
+
+[W21_PROJECT07|A] Misspecified negative binomial measurement model
+→ 6. Technical / coding error
+
+[W21_PROJECT07|A] rho excluded from rw.sd in global search without justification
+→ 6. Technical / coding error
+
+[W21_PROJECT07|A] Initial conditions H=5 not reset by accumvars mechanism
+→ 6. Technical / coding error
+
+[W21_PROJECT07|C] Benchmark pfilter uses manual simulation parameters, not MLE
+→ 6. Technical / coding error
+
+[W21_PROJECT07|C] Profile for eta is never plotted despite guesses2 being constructed for it
+→ 4. Presentation / visualization
+
+[W21_PROJECT07|C] Global search Nmif argument passed incorrectly
+→ 6. Technical / coding error
+
+[W21_PROJECT07|C] Quantitative goodness-of-fit assessment is purely visual
+→ 1. Statistical interpretation
+
+[W21_PROJECT07|C] H accumulates dN_SI (new infections) but observations represent search frequency
+→ 5. Domain / data context
+
+[W21_PROJECT07|C] No convergence diagnostics are shown
+→ 1. Statistical interpretation
+
+[W21_PROJECT07|C] Model corroboration with external knowledge is absent
+→ 5. Domain / data context
+
+[W21_PROJECT07|C] Notation inconsistency: beta vs. Beta
+→ 4. Presentation / visualization
+
+[W21_PROJECT08|A] Global Search Anti-Pattern: Prior mif2 Result Passed as First Argument to mif2
+→ 6. Technical / coding error
+
+[W21_PROJECT08|A] Pseudo-Profile Likelihoods: No Constrained IF2 Optimization Was Run
+→ 6. Technical / coding error
+
+[W21_PROJECT08|A] Initial Particle Filter for AR-HMM Evaluated on Simulated Data, Not Real Data
+→ 6. Technical / coding error
+
+[W21_PROJECT08|A] Heston Global Search Box Contains an Undeclared Parameter (sigma_nu)
+→ 6. Technical / coding error
+
+[W21_PROJECT08|A] No Non-Mechanistic Benchmark Comparison
+→ 2. Model improvement direction
+
+[W21_PROJECT08|A] Inadequate Computational Effort for Heston Model (Low Particle Count)
+→ 6. Technical / coding error
+
+[W21_PROJECT08|A] Model Comparison Table Mixes Incompatible Log-Likelihoods
+→ 1. Statistical interpretation
+
+[W21_PROJECT08|A] Pairs Plot Error in Gaussian HMM Code
+→ 6. Technical / coding error
+
+[W21_PROJECT08|C] Parameter eta missing from partrans for t-HMM
+→ 6. Technical / coding error
+
+[W21_PROJECT08|C] Only a single simulation used for MLE validation in t-HMM and Heston
+→ 1. Statistical interpretation
+
+[W21_PROJECT08|C] "Last iteration estimator" for AR-HMM lacks formal statistical justification
+→ 1. Statistical interpretation
+
+[W21_PROJECT08|C] No model diagnostics beyond visual simulation
+→ 1. Statistical interpretation
+
+[W21_PROJECT08|C] Data aggregation choice not validated
+→ 5. Domain / data context
+
+[W21_PROJECT08|C] Missing sessionInfo() and package versions
+→ 4. Presentation / visualization
+
+[W21_PROJECT08|C] Heston model Euler discretization has a non-standard log-volatility parameterization
+→ 6. Technical / coding error
+
+[W21_PROJECT09|A] POMP inference is entirely absent — all mif2/pfilter code is commented out
+→ 6. Technical / coding error
+
+[W21_PROJECT09|A] Severe dmeasure/rmeasure distributional mismatch
+→ 6. Technical / coding error
+
+[W21_PROJECT09|A] No benchmark comparison between mechanistic and non-mechanistic models
+→ 2. Model improvement direction
+
+[W21_PROJECT09|A] No quantitative goodness-of-fit for the mechanistic model
+→ 1. Statistical interpretation
+
+[W21_PROJECT09|A] Parameter identifiability and uncertainty not assessed
+→ 1. Statistical interpretation
+
+[W21_PROJECT09|A] Recovery rate estimated by lagged cross-correlation — ad hoc calibration
+→ 1. Statistical interpretation
+
+[W21_PROJECT09|A] No model diagnostics presented
+→ 1. Statistical interpretation
+
+[W21_PROJECT09|A] Forecast methodology absent
+→ 3. Argumentation / narrative
+
+[W21_PROJECT09|C] ARIMA model order selection uses d=2 throughout the grid search without justification
+→ 1. Statistical interpretation
+
+[W21_PROJECT09|C] The parameter s in dmeasure is not declared and is not a state variable
+→ 6. Technical / coding error
+
+[W21_PROJECT09|C] Initial population fractions produce biologically implausible initialization
+→ 5. Domain / data context
+
+[W21_PROJECT09|C] ACF interpretation is vague and incorrect
+→ 1. Statistical interpretation
+
+[W21_PROJECT09|C] Prose contains several typographical and grammatical errors
+→ 4. Presentation / visualization
+
+[W21_PROJECT10|A] Binomial Measurement Model Applied to Accumulator State H Causes Degenerate Likelihood
+→ 6. Technical / coding error
+
+[W21_PROJECT10|A] Vaccination Subtraction Can Drive S Below Zero (Critical Model Bug)
+→ 6. Technical / coding error
+
+[W21_PROJECT10|A] Model 3 Vaccination Rate Draws From Wrong Compartment
+→ 6. Technical / coding error
+
+[W21_PROJECT10|A] No Benchmark Comparison for the POMP Model
+→ 2. Model improvement direction
+
+[W21_PROJECT10|A] Likelihood Ratio Test Applied to Mismatched Models
+→ 1. Statistical interpretation
+
+[W21_PROJECT10|A] No Parameter Identifiability Assessment
+→ 1. Statistical interpretation
+
+[W21_PROJECT10|A] POMP Models Applied to Only 105 Observations of Rolling-Mean Data
+→ 1. Statistical interpretation
+
+[W21_PROJECT10|A] index State Variable in Model 2 Not Declared in partrans; Linear Vaccination Term Is Unbounded
+→ 6. Technical / coding error
+
+[W21_PROJECT10|C] Data loading from external URLs
+→ 6. Technical / coding error
+
+[W21_PROJECT10|C] mu_IR not declared in partrans
+→ 6. Technical / coding error
+
+[W21_PROJECT10|C] Section 2.1 and Introduction are duplicated
+→ 4. Presentation / visualization
+
+[W21_PROJECT10|C] N population values inconsistent across models
+→ 6. Technical / coding error
+
+[W21_PROJECT10|C] No random seeds for reproducibility in main models
+→ 6. Technical / coding error
+
+[W21_PROJECT10|C] Susceptible population formula double-counts recoveries
+→ 6. Technical / coding error
+
+[W21_PROJECT10|C] No convergence traces or ESS diagnostics
+→ 1. Statistical interpretation
+
+[W21_PROJECT10|C] References use raw URLs rather than formal citations
+→ 4. Presentation / visualization
+
+[W21_PROJECT11|A] Accumulator variable accumulates recoveries, not new reported cases
+→ 6. Technical / coding error
+
+[W21_PROJECT11|A] Smoothed data (7-day rolling average) fed to a binomial measurement model
+→ 6. Technical / coding error
+
+[W21_PROJECT11|A] Global search initialized from previous mif2 result, not from the base pomp object
+→ 6. Technical / coding error
+
+[W21_PROJECT11|A] No quantitative benchmark comparison
+→ 1. Statistical interpretation
+
+[W21_PROJECT11|A] No profile likelihoods; parameter identifiability not assessed
+→ 1. Statistical interpretation
+
+[W21_PROJECT11|A] Insufficient computational effort; Monte Carlo standard errors too large
+→ 6. Technical / coding error
+
+[W21_PROJECT11|A] mu_EI convergence to zero is evidence of model misspecification, not reported as such
+→ 1. Statistical interpretation
+
+[W21_PROJECT11|A] Reporting rate rho fixed without justification or sensitivity analysis
+→ 1. Statistical interpretation
+
+[W21_PROJECT11|C] HP filter lambda choice is not appropriate for daily data
+→ 1. Statistical interpretation
+
+[W21_PROJECT11|C] ARMA fitted to HP-filtered residuals while POMP fitted to smoothed counts: comparison is invalid
+→ 1. Statistical interpretation
+
+[W21_PROJECT11|C] Data loaded from a GitHub URL inside the POMP section, bypassing the local CSV
+→ 6. Technical / coding error
+
+[W21_PROJECT11|C] partrans declares logit for Beta, mu_EI, mu_IR but not for eta
+→ 6. Technical / coding error
+
+[W21_PROJECT11|C] No forecast or policy-relevant prediction from the fitted SEIR model
+→ 2. Model improvement direction
+
+[W21_PROJECT11|C] Initial conditions for E and I are fixed, not estimated; sensitivity not assessed
+→ 1. Statistical interpretation
+
+[W21_PROJECT12|A] Invalid cross-model AIC comparison across different likelihood scales
+→ 1. Statistical interpretation
+
+[W21_PROJECT12|A] AIC computed from median rather than maximum log-likelihood
+→ 6. Technical / coding error
+
+[W21_PROJECT12|A] Global IF2 search is initialized from a previous mif2 result, not from the base pomp object
+→ 6. Technical / coding error
+
+[W21_PROJECT12|A] Simulated-data particle filter result presented as a real-data benchmark
+→ 6. Technical / coding error
+
+[W21_PROJECT12|A] No profile likelihoods or confidence intervals for any parameter
+→ 1. Statistical interpretation
+
+[W21_PROJECT12|A] No non-mechanistic benchmark comparison
+→ 2. Model improvement direction
+
+[W21_PROJECT12|A] Erroneous description of the POMP model as improving over GARCH
+→ 3. Argumentation / narrative
+
+[W21_PROJECT12|C] Inconsistent index name
+→ 4. Presentation / visualization
+
+[W21_PROJECT12|C] Parameter initialization discrepancy
+→ 6. Technical / coding error
+
+[W21_PROJECT12|C] mu_h not transformed in partrans
+→ 6. Technical / coding error
+
+[W21_PROJECT12|C] sim vs. rproc2.filt not explained
+→ 3. Argumentation / narrative
+
+[W21_PROJECT12|C] Global search box constructed from local-search pairs plot alone
+→ 6. Technical / coding error
+
+[W21_PROJECT12|C] No sessionInfo() or package version documentation
+→ 4. Presentation / visualization
+
+[W21_PROJECT12|C] No discussion of financial interpretability of estimated parameters
+→ 5. Domain / data context
+
+[W21_PROJECT13|A] Invalid direct comparison of ARIMA and POMP log-likelihoods
+→ 1. Statistical interpretation
+
+[W21_PROJECT13|A] Accumulator variable H tracks recoveries, not incident cases
+→ 6. Technical / coding error
+
+[W21_PROJECT13|A] Computational inadequacy: only 8 search replicates
+→ 6. Technical / coding error
+
+[W21_PROJECT13|A] Global search box for rho allows values outside (0, 1) on the natural scale
+→ 6. Technical / coding error
+
+[W21_PROJECT13|A] No model diagnostics reported
+→ 1. Statistical interpretation
+
+[W21_PROJECT13|A] Fixed and implausible initial conditions
+→ 1. Statistical interpretation
+
+[W21_PROJECT13|A] Measurement model inconsistency between rmeasure and dmeasure
+→ 6. Technical / coding error
+
+[W21_PROJECT13|C] Typo in file names
+→ 4. Presentation / visualization
+
+[W21_PROJECT13|C] Spectral analysis conclusion
+→ 1. Statistical interpretation
+
+[W21_PROJECT13|C] Model Assumption 1 placeholder text
+→ 3. Argumentation / narrative
+
+[W21_PROJECT13|C] ACF interpretation
+→ 1. Statistical interpretation
+
+[W21_PROJECT13|C] ARIMA model diagnostic
+→ 1. Statistical interpretation
+
+[W21_PROJECT13|C] Forecast methodology absent
+→ 3. Argumentation / narrative
+
+[W21_PROJECT13|C] No uncertainty quantification
+→ 1. Statistical interpretation
+
+[W21_PROJECT13|C] Reproducibility
+→ 4. Presentation / visualization
+
+[W21_PROJECT14|A] Global Search Initialized from Previous mif2 Result, Not Base POMP Object
+→ 6. Technical / coding error
+
+[W21_PROJECT14|A] No Benchmark Comparison Against Non-Mechanistic Model
+→ 2. Model improvement direction
+
+[W21_PROJECT14|A] No Model Diagnostics
+→ 1. Statistical interpretation
+
+[W21_PROJECT14|A] Fixed Initial Conditions Are Unjustified and Potentially Influential
+→ 1. Statistical interpretation
+
+[W21_PROJECT14|A] Profile Likelihood Seeds from Local-Search Box, Limiting Validity
+→ 6. Technical / coding error
+
+[W21_PROJECT14|C] Accumulator Variable Records Recoveries, Not New Infections or Reports
+→ 6. Technical / coding error
+
+[W21_PROJECT14|C] mu_EI and mu_IR Are Fixed at Values That Deserve Justification
+→ 1. Statistical interpretation
+
+[W21_PROJECT14|C] Profile Confidence Interval Extraction Uses Raw rho Values Without Enforcing Profile Maximum = Global Maximum
+→ 6. Technical / coding error
+
+[W21_PROJECT14|C] Computational Intensity Set to run_level = 2, Below Production Quality
+→ 6. Technical / coding error
+
+[W21_PROJECT14|C] Global Search Box for rho Extends to 0.9 But Profile Only Covers 0.01–0.50
+→ 1. Statistical interpretation
+
+[W21_PROJECT14|C] Conclusion Claims Seasonal Pattern Is Captured Without Quantitative Support
+→ 3. Argumentation / narrative
+
+[W21_PROJECT14|C] No Assessment of R_0 or Other Epidemiologically Interpretable Quantities
+→ 5. Domain / data context
+
+[W21_PROJECT14|C] Pairwise Plots for Local Search Are Based on Only 10 Points
+→ 1. Statistical interpretation
+
+[W21_PROJECT14|C] Paper Uses Single Forward Simulations (nsim = 1) for Fit Assessment
+→ 1. Statistical interpretation
+
+[W21_PROJECT15|A] Global search initializes from a local-search mif2 result, not the base pomp object
+→ 6. Technical / coding error
+
+[W21_PROJECT15|A] Invalid direct log-likelihood comparison between SARMA and SEIR models
+→ 1. Statistical interpretation
+
+[W21_PROJECT15|A] mu_EI and mu_IR fixed without formal identifiability justification
+→ 1. Statistical interpretation
+
+[W21_PROJECT15|A] Profile likelihood for rho relies on only three points above the CI threshold
+→ 1. Statistical interpretation
+
+[W21_PROJECT15|A] Profile rho guess-stratification groups by rho but from all runs, not profile-specific design
+→ 6. Technical / coding error
+
+[W21_PROJECT15|A] No model diagnostic tools applied (ESS, conditional log-likelihoods, filtering distribution)
+→ 1. Statistical interpretation
+
+[W21_PROJECT15|C] Accumulator variable H tracks recoveries (I→R), not new infections
+→ 6. Technical / coding error
+
+[W21_PROJECT15|C] rmeasure uses rnorm without enforcing integer rounding, potentially generating non-integer simulations
+→ 6. Technical / coding error
+
+[W21_PROJECT15|C] Initial conditions E=100, I=200 fixed without estimation or sensitivity analysis
+→ 1. Statistical interpretation
+
+[W21_PROJECT15|C] rho confidence interval uses global-search max as reference, not a separately verified maximum
+→ 1. Statistical interpretation
+
+[W21_PROJECT15|C] Computational effort at run_level=2 may be insufficient for reliable inference
+→ 6. Technical / coding error
+
+[W21_PROJECT15|C] SARMA model selection grid uses correct period=7 but is run with eval=FALSE, hiding the search
+→ 6. Technical / coding error
+
+[W21_PROJECT15|C] No discussion of tau parameter estimates or their epidemiological meaning
+→ 5. Domain / data context
+
+[W21_PROJECT15|C] Model comparison against naive IID negative binomial is correct but trivially easy to beat
+→ 1. Statistical interpretation
+
+[W21_PROJECT15|C] Conclusion overstates model fit quality
+→ 3. Argumentation / narrative
+
+[W21_PROJECT16|A] Incomplete Sentence in Conclusion Section (Placeholder Result)
+→ 4. Presentation / visualization
+
+[W21_PROJECT16|A] No Model Diagnostics Beyond Visual Convergence Traces
+→ 1. Statistical interpretation
+
+[W21_PROJECT16|A] Profile Likelihood Plot: Maximum phi Value Missing, Confidence Interval Not Reported
+→ 4. Presentation / visualization
+
+[W21_PROJECT16|C] Stationarity Claim Without Formal Test
+→ 1. Statistical interpretation
+
+[W21_PROJECT16|C] GARCH AIC Table Starts at p=1, q=1 (No p=0 or q=0 Rows)
+→ 1. Statistical interpretation
+
+[W21_PROJECT16|C] QQ-Plot Explanation is Superficial
+→ 1. Statistical interpretation
+
+[W21_PROJECT16|C] Missing AIC Comparison for POMP
+→ 2. Model improvement direction
+
+[W21_PROJECT16|C] Data Description Inconsistency
+→ 3. Argumentation / narrative
+
+[W21_PROJECT16|C] rw.sd Values Are Identical for All Regular Parameters
+→ 6. Technical / coding error
+
+[W21_PROJECT16|C] No Benchmark Comparison Against ARMA Baseline
+→ 2. Model improvement direction
+
+============================================================
+W22
+============================================================
+
+[W22_PROJECT01|A] Global IF2 search initialized from previous mif2 result, not base pomp object
+→ 6. Technical / coding error
+
+[W22_PROJECT01|A] No profile likelihoods; parameter identifiability unassessed
+→ 1. Statistical interpretation
+
+[W22_PROJECT01|A] Conclusion inverts model ranking on log-likelihood
+→ 1. Statistical interpretation
+
+[W22_PROJECT01|A] No benchmark comparison appropriate for the mechanistic model
+→ 2. Model improvement direction
+
+[W22_PROJECT01|A] Filtering on simulated data rather than original data for the initial particle filter evaluation
+→ 6. Technical / coding error
+
+[W22_PROJECT01|C] ARIMA log-likelihood adjustment is unexplained and non-standard.
+→ 1. Statistical interpretation
+
+[W22_PROJECT01|C] Initial simulation comparison uses log_df (original series) instead of log_df2 (demeaned returns).
+→ 6. Technical / coding error
+
+[W22_PROJECT01|C] No effective sample size (ESS) monitoring.
+→ 1. Statistical interpretation
+
+[W22_PROJECT01|C] Pairs plot uses log-transformed sigma_nu in global search but raw in local search.
+→ 6. Technical / coding error
+
+[W22_PROJECT01|C] Figure numbering gap. Figures are labeled 1-5 in the EDA section, then jump to Figure 7 for the benchmark fitted values. Figure 6 is never defined.
+→ 4. Presentation / visualization
+
+[W22_PROJECT01|C] Computational cost not reported.
+→ 4. Presentation / visualization
+
+[W22_PROJECT02|A] Global Search Anchored to Local mif2 Result Object
+→ 6. Technical / coding error
+
+[W22_PROJECT02|A] Measurement Model: Binomial Without Overdispersion
+→ 2. Model improvement direction
+
+[W22_PROJECT02|A] Accumulator Variable H Accumulates Wrong Flow
+→ 6. Technical / coding error
+
+[W22_PROJECT02|A] Population N for Sierra Leone Contains a Factor-of-10 Error
+→ 6. Technical / coding error
+
+[W22_PROJECT02|A] F_size Fixed Without Justification
+→ 1. Statistical interpretation
+
+[W22_PROJECT02|A] rw.sd Values Are Very Small Relative to Parameter Scales on the Untransformed Scale
+→ 6. Technical / coding error
+
+[W22_PROJECT02|C] dmeas/rmeas Boundary Handling Inconsistency
+→ 6. Technical / coding error
+
+[W22_PROJECT02|C] rm(list=ls()) Inside Document
+→ 6. Technical / coding error
+
+[W22_PROJECT02|C] No Quantitative Goodness-of-Fit Values Reported
+→ 1. Statistical interpretation
+
+[W22_PROJECT02|C] No Model Diagnostics Beyond Simulation Plots and Pairs Plots
+→ 1. Statistical interpretation
+
+[W22_PROJECT02|C] Missing pomp and Package Version Information
+→ 4. Presentation / visualization
+
+[W22_PROJECT02|C] Initial Conditions Are Fixed Without Sensitivity Analysis
+→ 1. Statistical interpretation
+
+[W22_PROJECT03|A] Invalid log-likelihood comparison between ARIMA and POMP models
+→ 1. Statistical interpretation
+
+[W22_PROJECT03|A] dmeasure clips the log-likelihood to zero or −100, violating proper likelihood semantics
+→ 6. Technical / coding error
+
+[W22_PROJECT03|A] dmeasure uses rbinom internally, making it stochastic and invalid as a density
+→ 6. Technical / coding error
+
+[W22_PROJECT03|A] rmeasure and dmeasure use the same distributional family but are semantically inconsistent
+→ 6. Technical / coding error
+
+[W22_PROJECT03|A] The rprocess step function does not update the Subscribers state variable
+→ 6. Technical / coding error
+
+[W22_PROJECT03|A] Subscribers is supplied as a covariate and also declared as a state/observation — circular specification
+→ 6. Technical / coding error
+
+[W22_PROJECT03|A] No convergence diagnostics presented for the POMP analysis
+→ 1. Statistical interpretation
+
+[W22_PROJECT03|A] Global IF2 search initializes from mifs_local[[1]] rather than the base pomp object
+→ 6. Technical / coding error
+
+[W22_PROJECT03|A] No profile likelihoods, confidence intervals, or parameter identifiability assessment
+→ 1. Statistical interpretation
+
+[W22_PROJECT03|A] No benchmark comparison for the POMP model
+→ 2. Model improvement direction
+
+[W22_PROJECT03|C] Typo in title
+→ 4. Presentation / visualization
+
+[W22_PROJECT03|C] N is fixed at 41,500,000 without justification
+→ 5. Domain / data context
+
+[W22_PROJECT03|C] fixed_params is referenced but never defined
+→ 6. Technical / coding error
+
+[W22_PROJECT03|C] rw.sd values in mif2 match starting-parameter values
+→ 6. Technical / coding error
+
+[W22_PROJECT03|C] Model description is incomplete
+→ 3. Argumentation / narrative
+
+[W22_PROJECT03|C] The "R2 = 0.983" reported for the ARIMA model is misleading
+→ 1. Statistical interpretation
+
+[W22_PROJECT03|C] Stationarity is assessed only visually
+→ 1. Statistical interpretation
+
+[W22_PROJECT03|C] AIC table for ARIMA model selection applies grid search to log-differenced data, but the model is called ARIMA(1,1,2)
+→ 1. Statistical interpretation
+
+[W22_PROJECT03|C] PDF renders a local file path in the POMP section
+→ 6. Technical / coding error
+
+[W22_PROJECT04|A] Critical rprocess bug: dN_RS draws from I instead of R
+→ 6. Technical / coding error
+
+[W22_PROJECT04|A] No profile likelihoods; parameter identifiability not assessed
+→ 1. Statistical interpretation
+
+[W22_PROJECT04|A] Multiple key parameters fixed without scientific justification
+→ 1. Statistical interpretation
+
+[W22_PROJECT04|A] Insufficient computational scale; convergence not demonstrated
+→ 6. Technical / coding error
+
+[W22_PROJECT04|A] Accumulator variable H tracks the wrong flow for the observation data
+→ 6. Technical / coding error
+
+[W22_PROJECT04|A] Measurement model: normal approximation with potentially non-positive support
+→ 6. Technical / coding error
+
+[W22_PROJECT04|A] Global search box excludes key parameters without justification; mu_RS fixed at local search value
+→ 6. Technical / coding error
+
+[W22_PROJECT04|C] Intervention indicator has a gap at time 35
+→ 6. Technical / coding error
+
+[W22_PROJECT04|C] No out-of-sample validation or forecast
+→ 2. Model improvement direction
+
+[W22_PROJECT04|C] Initial conditions largely fixed
+→ 1. Statistical interpretation
+
+[W22_PROJECT05|A] No profile likelihood or confidence intervals for any parameter
+→ 1. Statistical interpretation
+
+[W22_PROJECT05|A] The primary research question is never answered
+→ 3. Argumentation / narrative
+
+[W22_PROJECT05|A] Global search uses run-level-dependent particle counts with no reported level
+→ 6. Technical / coding error
+
+[W22_PROJECT05|A] Global search initialization: local search result may be passed to global mif2
+→ 6. Technical / coding error
+
+[W22_PROJECT05|A] No model diagnostics beyond convergence traces
+→ 1. Statistical interpretation
+
+[W22_PROJECT05|C] Compartment model contains a likely typo in E(t) equation
+→ 6. Technical / coding error
+
+[W22_PROJECT05|C] S(0) definition is circular
+→ 6. Technical / coding error
+
+[W22_PROJECT05|C] ARMA-GARCH model failure is treated as evidence of model inadequacy without diagnostic investigation
+→ 3. Argumentation / narrative
+
+[W22_PROJECT05|C] References are formatted inconsistently and contain unprofessional citations
+→ 4. Presentation / visualization
+
+[W22_PROJECT06|A] Global search initialization anti-pattern invalidates the global search
+→ 6. Technical / coding error
+
+[W22_PROJECT06|A] Global search is demonstrably inadequate: profile searches find substantially better solutions
+→ 1. Statistical interpretation
+
+[W22_PROJECT06|A] Accumulator variable H tracks recoveries (I→R) instead of new infections (E→I)
+→ 6. Technical / coding error
+
+[W22_PROJECT06|A] Implausible intrinsic R0: estimated parameters imply R0 ~ 4,872
+→ 5. Domain / data context
+
+[W22_PROJECT06|A] Profile CI for eta is misreported and the profile is poorly converged
+→ 1. Statistical interpretation
+
+[W22_PROJECT06|A] Profile searches use profile-maximum rather than global-maximum as CI reference
+→ 1. Statistical interpretation
+
+[W22_PROJECT06|C] Text-code discrepancy in force-of-infection formula
+→ 6. Technical / coding error
+
+[W22_PROJECT06|C] Incorrect eta initial value calculation
+→ 6. Technical / coding error
+
+[W22_PROJECT06|C] Data loaded from external URL
+→ 6. Technical / coding error
+
+[W22_PROJECT06|C] SE of logLik at reported MLE is large (SD = 2.3)
+→ 1. Statistical interpretation
+
+[W22_PROJECT06|C] Global search box for eta is very narrow
+→ 6. Technical / coding error
+
+[W22_PROJECT06|C] Convergence traces not discussed quantitatively
+→ 1. Statistical interpretation
+
+[W22_PROJECT06|C] No model diagnostics
+→ 1. Statistical interpretation
+
+[W22_PROJECT06|C] Plot comment left in code
+→ 6. Technical / coding error
+
+[W22_PROJECT07|A] Initial particle-filter benchmark evaluated on simulated data, not real data
+→ 6. Technical / coding error
+
+[W22_PROJECT07|A] Tesla global IF2 search incorrectly initialized from previous mif2 result
+→ 6. Technical / coding error
+
+[W22_PROJECT07|A] Non-convergence acknowledged but results interpreted as substantively meaningful
+→ 3. Argumentation / narrative
+
+[W22_PROJECT07|A] No benchmark comparison between the mechanistic POMP model and a non-mechanistic baseline
+→ 2. Model improvement direction
+
+[W22_PROJECT07|A] No profile likelihoods or confidence intervals for any parameter
+→ 1. Statistical interpretation
+
+[W22_PROJECT07|A] Particle count and computational settings are inadequate for the Ford section
+→ 6. Technical / coding error
+
+[W22_PROJECT07|C] Figure caption mismatch in Tesla section
+→ 4. Presentation / visualization
+
+[W22_PROJECT07|C] Wrong-dataset prediction for Tesla GARCH
+→ 6. Technical / coding error
+
+[W22_PROJECT07|C] Tesla model description refers to "Apple"
+→ 4. Presentation / visualization
+
+[W22_PROJECT07|C] ARMA model selection not connected to GARCH
+→ 3. Argumentation / narrative
+
+[W22_PROJECT07|C] mu_h not properly log-transformed in partrans
+→ 6. Technical / coding error
+
+[W22_PROJECT07|C] Reference [2] is cited as Breto (2014) in text but listed as course lecture notes
+→ 4. Presentation / visualization
+
+[W22_PROJECT08|A] Fundamental mismatch between data variable and accumulator variable
+→ 6. Technical / coding error
+
+[W22_PROJECT08|A] Accumulator variable tracks recoveries, not detections
+→ 6. Technical / coding error
+
+[W22_PROJECT08|A] Global search initialized from a previous mif2 result
+→ 6. Technical / coding error
+
+[W22_PROJECT08|A] Global search box excludes the region containing the best-fit parameters
+→ 6. Technical / coding error
+
+[W22_PROJECT08|A] Reported log-likelihood is inconsistent with stored artifacts
+→ 6. Technical / coding error
+
+[W22_PROJECT08|A] Invalid log-likelihood comparison between ARIMA and SEIREIR models
+→ 1. Statistical interpretation
+
+[W22_PROJECT08|A] No profile likelihoods and no parameter confidence intervals
+→ 1. Statistical interpretation
+
+[W22_PROJECT08|C] Local search uses %do% (sequential) instead of %dopar% (parallel)
+→ 6. Technical / coding error
+
+[W22_PROJECT08|C] Global search uses Np=1000, local uses Np=2000
+→ 6. Technical / coding error
+
+[W22_PROJECT08|C] Hard-coded variant emergence at t=125 without justification
+→ 3. Argumentation / narrative
+
+[W22_PROJECT08|C] No model diagnostics reported
+→ 1. Statistical interpretation
+
+[W22_PROJECT08|C] Notation inconsistency in model equations
+→ 4. Presentation / visualization
+
+[W22_PROJECT08|C] No discussion of model extendability or code availability
+→ 3. Argumentation / narrative
+
+[W22_PROJECT09|A] Invalid Direct Log-Likelihood Comparison Between SARIMA and SEIR Models
+→ 1. Statistical interpretation
+
+[W22_PROJECT09|A] Accumulator Variable Accumulates Recoveries Rather Than New Infections
+→ 6. Technical / coding error
+
+[W22_PROJECT09|A] SARIMA Grid Search Period is Consistent with Data Frequency, but Back-Transformation is Mathematically Unjustified
+→ 1. Statistical interpretation
+
+[W22_PROJECT09|A] Negative Binomial Benchmark Is Not Time-Resolved; Comparison Is Superficial
+→ 1. Statistical interpretation
+
+[W22_PROJECT09|C] Fixed mu_IR without sensitivity analysis
+→ 1. Statistical interpretation
+
+[W22_PROJECT09|C] No convergence traces for global search
+→ 4. Presentation / visualization
+
+[W22_PROJECT09|C] Simulation plot shows excessive variance without quantitative assessment
+→ 1. Statistical interpretation
+
+[W22_PROJECT09|C] Duplicate description of Figure 1 text
+→ 4. Presentation / visualization
+
+[W22_PROJECT09|C] covariate_table counts not verified
+→ 6. Technical / coding error
+
+[W22_PROJECT09|C] No reproducibility information
+→ 4. Presentation / visualization
+
+[W22_PROJECT10|A] SEAPIRD rmeasure adds deaths to modeled cases, creating a mismatch between dmeasure and rmeasure
+→ 6. Technical / coding error
+
+[W22_PROJECT10|A] No profile likelihoods: parameter identifiability is unassessed
+→ 1. Statistical interpretation
+
+[W22_PROJECT10|A] Invalid direct log-likelihood comparison between ARMA and POMP models
+→ 1. Statistical interpretation
+
+[W22_PROJECT10|A] Insufficient computational effort for reliable inference
+→ 6. Technical / coding error
+
+[W22_PROJECT10|A] No benchmark comparison for mechanistic models
+→ 2. Model improvement direction
+
+[W22_PROJECT10|A] Accumulator variable in SIR tracks recoveries, not new infections; interpretation should be clarified
+→ 6. Technical / coding error
+
+[W22_PROJECT10|C] Week-7 periodicity not incorporated in POMP models.
+→ 2. Model improvement direction
+
+[W22_PROJECT10|C] SEAPIRD initial conditions set S = N without removing the initially infected.
+→ 6. Technical / coding error
+
+[W22_PROJECT10|C] H initialized to 169 in SIR rinit.
+→ 6. Technical / coding error
+
+[W22_PROJECT10|C] Global SIR search uses global_results_sir[1, ] without sorting by log-likelihood.
+→ 6. Technical / coding error
+
+[W22_PROJECT10|C] Log-likelihood convergence diagnostic is marked eval=FALSE.
+→ 6. Technical / coding error
+
+[W22_PROJECT10|C] No discussion of parameter estimates relative to scientific literature.
+→ 5. Domain / data context
+
+[W22_PROJECT10|C] Pairs plots use unfiltered results including non-finite log-likelihoods.
+→ 6. Technical / coding error
+
+[W22_PROJECT11|A] Population conservation violated in the R compartment update
+→ 6. Technical / coding error
+
+[W22_PROJECT11|A] Global search box severely misaligned with the true MLE
+→ 6. Technical / coding error
+
+[W22_PROJECT11|A] Global search initialized from a previous mif2 result (anti-pattern)
+→ 6. Technical / coding error
+
+[W22_PROJECT11|A] Global search performs worse than local search by 77 log-likelihood units
+→ 1. Statistical interpretation
+
+[W22_PROJECT11|A] Negative iota in the best-fit global parameter set; potential NaN in force of infection
+→ 6. Technical / coding error
+
+[W22_PROJECT11|A] No profile likelihoods computed for any parameter
+→ 1. Statistical interpretation
+
+[W22_PROJECT11|A] Implausible parameter estimates not adequately interrogated
+→ 3. Argumentation / narrative
+
+[W22_PROJECT11|A] Term-time seasonality windows copied from UK measles without verification
+→ 5. Domain / data context
+
+[W22_PROJECT11|C] Initial conditions fixed in global search but estimated in local search
+→ 6. Technical / coding error
+
+[W22_PROJECT11|C] Measurement model uses normal approximation to negative binomial
+→ 6. Technical / coding error
+
+[W22_PROJECT11|C] rho initialized and reported at implausible values
+→ 1. Statistical interpretation
+
+[W22_PROJECT11|C] Global evaluation table presents parameters that are biologically incoherent
+→ 5. Domain / data context
+
+[W22_PROJECT12|A] Global search initialized from a previous mif2 result, not the base pomp object
+→ 6. Technical / coding error
+
+[W22_PROJECT12|A] MLE for beta1 lies outside the global search box (binding box constraint)
+→ 6. Technical / coding error
+
+[W22_PROJECT12|A] Reporting rate rho concentrates at the boundary (rho → 1)
+→ 1. Statistical interpretation
+
+[W22_PROJECT12|A] dmeasure and rmeasure use inconsistent variance formulas
+→ 6. Technical / coding error
+
+[W22_PROJECT12|A] No profile likelihoods; parameter identifiability unassessed
+→ 1. Statistical interpretation
+
+[W22_PROJECT12|A] Accumulator variable H tracks recoveries, not new detected cases
+→ 6. Technical / coding error
+
+[W22_PROJECT12|C] Hard-coded breakpoint for beta transition (t > 33) without justification or sensitivity analysis
+→ 3. Argumentation / narrative
+
+[W22_PROJECT12|C] AIC table caption mislabels Figure 10 description
+→ 4. Presentation / visualization
+
+[W22_PROJECT12|C] Particle filter standard error is large at initial parameter values
+→ 1. Statistical interpretation
+
+[W22_PROJECT12|C] ARIMA model is fitted to the full dataset and the Omicron subset using the same model order without discussion
+→ 1. Statistical interpretation
+
+[W22_PROJECT12|C] No model diagnostics beyond the pairs scatter plot
+→ 1. Statistical interpretation
+
+[W22_PROJECT12|C] mu_EI and mu_IR are fixed throughout without sensitivity analysis
+→ 1. Statistical interpretation
+
+[W22_PROJECT12|C] No forecast or prediction from the fitted model; conclusions are primarily descriptive
+→ 3. Argumentation / narrative
+
+[W22_PROJECT13|A] Severe Global Search Box Misalignment Invalidates All MLE Claims
+→ 6. Technical / coding error
+
+[W22_PROJECT13|A] Profile Likelihood Is a Pseudo-Profile, Not a Genuine Constrained Optimization
+→ 6. Technical / coding error
+
+[W22_PROJECT13|A] Accumulator Variable H Accumulates Recoveries, Not New Infections
+→ 6. Technical / coding error
+
+[W22_PROJECT13|A] No Benchmark Comparison Against a Non-Mechanistic Model
+→ 2. Model improvement direction
+
+[W22_PROJECT13|A] Texas Particle Filter Degeneracy at Initial Parameter Values
+→ 1. Statistical interpretation
+
+[W22_PROJECT13|A] Global Search Code Missing from Rmd (Reproducibility Gap)
+→ 6. Technical / coding error
+
+[W22_PROJECT13|A] mu_EI and mu_IR Fixed Without Sensitivity Analysis or Uncertainty Quantification
+→ 1. Statistical interpretation
+
+[W22_PROJECT13|C] Notation error in transition rate
+→ 4. Presentation / visualization
+
+[W22_PROJECT13|C] rw.sd for tau is effectively zero
+→ 6. Technical / coding error
+
+[W22_PROJECT13|C] Texas rw.sd includes spurious parameters b3 and b4
+→ 6. Technical / coding error
+
+[W22_PROJECT13|C] Direct cross-state log-likelihood comparisons are invalid
+→ 1. Statistical interpretation
+
+[W22_PROJECT13|C] No model diagnostics
+→ 1. Statistical interpretation
+
+[W22_PROJECT13|C] Visual-only fit assessment at initial parameters
+→ 1. Statistical interpretation
+
+[W22_PROJECT13|C] Software version not documented
+→ 4. Presentation / visualization
+
+[W22_PROJECT14|A] Breto Global Search Initialized from a Previous mif2 Result Object (Code Error)
+→ 6. Technical / coding error
+
+[W22_PROJECT14|A] Breto Initial Particle Filter Evaluated on Simulated Data, Not Real Data
+→ 6. Technical / coding error
+
+[W22_PROJECT14|A] Heston rprocess Is Algebraically Misspecified
+→ 6. Technical / coding error
+
+[W22_PROJECT14|A] No Profile Likelihoods or Confidence Intervals
+→ 1. Statistical interpretation
+
+[W22_PROJECT14|A] AIC Comparison Does Not Account for Monte Carlo Noise in POMP Log-Likelihoods
+→ 1. Statistical interpretation
+
+[W22_PROJECT14|A] bake() Cache Double-Evaluation Pattern Causes Repeated Computation
+→ 6. Technical / coding error
+
+[W22_PROJECT14|A] Missing Model Diagnostics: No Conditional Log-Likelihoods, Effective Sample Size Tracking, or Simulation Envelopes
+→ 1. Statistical interpretation
+
+[W22_PROJECT14|C] Heston rprocess Uses Undefined Variable eth.sd_ivp in Breto Model Setup
+→ 6. Technical / coding error
+
+[W22_PROJECT14|C] Heston Global Search Box for phi Spans (0,1) but phi Is logit-Transformed
+→ 6. Technical / coding error
+
+[W22_PROJECT14|C] Breto Global Search Box for sigma_eta Is Implausibly Wide
+→ 6. Technical / coding error
+
+[W22_PROJECT14|C] The Heston Local Search rw.sd Is Defined But Then a Different Value Is Effectively Used
+→ 6. Technical / coding error
+
+[W22_PROJECT14|C] Log-Likelihood Numbers Are Presented Without Units or SE
+→ 4. Presentation / visualization
+
+[W22_PROJECT14|C] Stationarity Assessment Is Informal and Potentially Incorrect
+→ 1. Statistical interpretation
+
+[W22_PROJECT14|C] Missing References and Reproducibility Information
+→ 4. Presentation / visualization
+
+[W22_PROJECT15|A] Global IF2 Search Initialized from Previous mif2 Result (Antipattern)
+→ 6. Technical / coding error
+
+[W22_PROJECT15|A] Global Search Box Excludes the MLE Region for Both Variants
+→ 6. Technical / coding error
+
+[W22_PROJECT15|A] Global Search Box Excludes Delta MLE for mu_IR; Implausible mu_IR at Profile Peak
+→ 6. Technical / coding error
+
+[W22_PROJECT15|A] Model Diagnostics Are Absent
+→ 1. Statistical interpretation
+
+[W22_PROJECT15|A] Parameter Identifiability Not Assessed for mu_EI, mu_IR, and eta
+→ 1. Statistical interpretation
+
+[W22_PROJECT15|C] Global search size (Omicron vs. Delta mismatch)
+→ 6. Technical / coding error
+
+[W22_PROJECT15|C] "k fixed at 10" is a strong assumption not discussed
+→ 1. Statistical interpretation
+
+[W22_PROJECT15|C] The text incorrectly describes Delta as "the most deadly variant"
+→ 5. Domain / data context
+
+[W22_PROJECT15|C] Mixing of observed data time indices across variants
+→ 6. Technical / coding error
+
+[W22_PROJECT15|C] filter(value>-2000) in local search plot
+→ 6. Technical / coding error
+
+[W22_PROJECT15|C] Simulation plot uses guides(color=FALSE) without distinguishing simulated from observed
+→ 4. Presentation / visualization
+
+[W22_PROJECT15|C] No table comparing parameter estimates across variants
+→ 4. Presentation / visualization
+
+[W22_PROJECT15|C] The comparison of log-likelihoods across variants is not meaningful
+→ 1. Statistical interpretation
+
+[W22_PROJECT16|A] SIR-CDR measurement model: C and Rr accumulate overlapping flows, producing double-counted observations
+→ 6. Technical / coding error
+
+[W22_PROJECT16|A] SIR-CDR process model equation: dN_SyH defined twice with different rates
+→ 6. Technical / coding error
+
+[W22_PROJECT16|A] SIR-CDR capacity mechanism is implemented incorrectly and violates compartment conservation
+→ 6. Technical / coding error
+
+[W22_PROJECT16|A] Global IF2 search initialized from a previous mif2 result object rather than the base pomp object
+→ 6. Technical / coding error
+
+[W22_PROJECT16|A] Profile likelihood computed over a range that excludes the global MLE
+→ 6. Technical / coding error
+
+[W22_PROJECT16|A] No quantitative goodness-of-fit metric reported for the SIR-CDR model
+→ 1. Statistical interpretation
+
+[W22_PROJECT16|A] Self-diagnosed convergence failure paired with substantive parameter interpretation
+→ 3. Argumentation / narrative
+
+[W22_PROJECT16|A] SIR-D rprocess: symptomatic compartment update in overflow branch uses stale value of Sy
+→ 6. Technical / coding error
+
+[W22_PROJECT16|C] Parameter Mu_SyR in the SIR-CDR model is absent from paramnames but referenced in the text.
+→ 6. Technical / coding error
+
+[W22_PROJECT16|C] partrans in mif2 local search re-declares transformations independently from the pomp object.
+→ 6. Technical / coding error
+
+[W22_PROJECT16|C] run_level=2 uses only 1000 particles (Np=1e3), which is very low for a model with 5 state variables.
+→ 6. Technical / coding error
+
+[W22_PROJECT16|C] Simulation from best parameters is compared visually to data but no simulation envelope is shown.
+→ 4. Presentation / visualization
+
+[W22_PROJECT16|C] The conclusion misstates the paper's primary contribution.
+→ 3. Argumentation / narrative
+
+[W22_PROJECT17|A] Global search is anchored to the local-search solution, not a true global search
+→ 6. Technical / coding error
+
+[W22_PROJECT17|A] Self-acknowledged non-convergence undermines all SEIR-based conclusions
+→ 3. Argumentation / narrative
+
+[W22_PROJECT17|A] Accumulator variable accumulates recoveries rather than new infections
+→ 6. Technical / coding error
+
+[W22_PROJECT17|A] Measurement model uses a normal approximation with no lower bound enforcement
+→ 6. Technical / coding error
+
+[W22_PROJECT17|A] Insufficient computational effort: run_level=2 with Np=1000, Nmif=100
+→ 6. Technical / coding error
+
+[W22_PROJECT17|A] No profile likelihoods or parameter identifiability analysis
+→ 1. Statistical interpretation
+
+[W22_PROJECT17|C] AIC table for SARIMA is computed with two separate searches that may not be comparable
+→ 1. Statistical interpretation
+
+[W22_PROJECT17|C] Covariate intervention coding has a gap (November 12 to December 8, 2021)
+→ 6. Technical / coding error
+
+[W22_PROJECT17|C] Global search evaluation uses 10 replicates with Np=100, inconsistent with the local search evaluation
+→ 6. Technical / coding error
+
+[W22_PROJECT17|C] The starting parameter text table contains an error: N is listed twice
+→ 4. Presentation / visualization
+
+[W22_PROJECT17|C] No model diagnostics (conditional log-likelihoods, ESS monitoring)
+→ 1. Statistical interpretation
+
+[W22_PROJECT17|C] Reproducibility: no session information, package versions, or total compute time reported
+→ 4. Presentation / visualization
+
+[W22_PROJECT18|A] Global Search Initialized from Previous mif2 Result, Not the Base pomp Object
+→ 6. Technical / coding error
+
+[W22_PROJECT18|A] Profile Likelihood Seeded from Pre-Global-Search CSV State
+→ 6. Technical / coding error
+
+[W22_PROJECT18|A] Profiled Parameter φ Not Fixed During Profile IF2 Search (rw.sd Drift Error)
+→ 6. Technical / coding error
+
+[W22_PROJECT18|A] No Non-Mechanistic Benchmark Comparison
+→ 2. Model improvement direction
+
+[W22_PROJECT18|A] Poor Convergence Self-Acknowledged but Not Addressed
+→ 3. Argumentation / narrative
+
+[W22_PROJECT18|A] GARCH Log-Likelihood Scale Discrepancy
+→ 1. Statistical interpretation
+
+[W22_PROJECT18|A] AIC Computation Uses Best Replicate Log-Likelihood: Verify Against Summary Output
+→ 6. Technical / coding error
+
+[W22_PROJECT18|A] Profile Likelihood Interpretation Reversal
+→ 1. Statistical interpretation
+
+[W22_PROJECT18|A] No Model Diagnostics: Effective Sample Size and Conditional Log-Likelihoods
+→ 1. Statistical interpretation
+
+[W22_PROJECT18|C] Data subsetting by row number rather than year
+→ 6. Technical / coding error
+
+[W22_PROJECT18|C] AIC table for GARCH uses a static image
+→ 4. Presentation / visualization
+
+[W22_PROJECT18|C] Filtering simulation on simulated data (Section 5.2) is not informative
+→ 1. Statistical interpretation
+
+[W22_PROJECT18|C] start=c(unlist(guesses[i,]), params_test) in profile uses nprof=2
+→ 6. Technical / coding error
+
+[W22_PROJECT18|C] No sessionInfo() or package versions reported
+→ 4. Presentation / visualization
+
+[W22_PROJECT18|C] References 8 and 9 cite 2020 lecture notes for a 2022 project.
+→ 4. Presentation / visualization
+
+[W22_PROJECT19|A] Invalid log-likelihood comparison: different datasets and different observation models
+→ 1. Statistical interpretation
+
+[W22_PROJECT19|A] Accumulator variable tracks the wrong epidemiological event
+→ 6. Technical / coding error
+
+[W22_PROJECT19|A] Global search inherits cooling schedule from local search (anti-pattern)
+→ 6. Technical / coding error
+
+[W22_PROJECT19|A] Profile likelihood is neither globally seeded nor valid: 20-unit gap from global MLE
+→ 1. Statistical interpretation
+
+[W22_PROJECT19|A] Profile CI displayed with incorrect units (code bug)
+→ 6. Technical / coding error
+
+[W22_PROJECT19|A] No comparison to a non-mechanistic benchmark on the same data
+→ 2. Model improvement direction
+
+[W22_PROJECT19|A] Key epidemiological parameters mu_EI and mu_IR fixed without sensitivity analysis
+→ 1. Statistical interpretation
+
+[W22_PROJECT19|A] Global MLE contradicts the paper's key biological claim, and the contradiction is not adequately addressed
+→ 3. Argumentation / narrative
+
+[W22_PROJECT19|C] ARIMA model selection criterion
+→ 1. Statistical interpretation
+
+[W22_PROJECT19|C] Data description inconsistency
+→ 3. Argumentation / narrative
+
+[W22_PROJECT19|C] Profile starts (guesses) are stratified correctly by tau, but the IF2 base object is wrong
+→ 6. Technical / coding error
+
+[W22_PROJECT19|C] Measurement model notation inconsistency
+→ 4. Presentation / visualization
+
+[W22_PROJECT19|C] No model diagnostics beyond visual fit
+→ 1. Statistical interpretation
+
+[W22_PROJECT19|C] No forecast methodology
+→ 3. Argumentation / narrative
+
+[W22_PROJECT19|C] Computation level
+→ 6. Technical / coding error
+
+[W22_PROJECT20|A] Global Search Anti-Pattern: Initialized from Local IF2 Result
+→ 6. Technical / coding error
+
+[W22_PROJECT20|A] Reporting Rate Fixed at an Implausible Value Without Justification
+→ 1. Statistical interpretation
+
+[W22_PROJECT20|A] Accumulator Semantics: H Accumulates Recoveries, Not Infections
+→ 6. Technical / coding error
+
+[W22_PROJECT20|C] Section 4.5 (local search)
+→ 3. Argumentation / narrative
+
+[W22_PROJECT20|C] Section 3.3 (SARIMA prediction)
+→ 3. Argumentation / narrative
+
+[W22_PROJECT20|C] Model description (Section 4, equation for Beta)
+→ 6. Technical / coding error
+
+[W22_PROJECT20|C] Section 4.2, rho justification
+→ 3. Argumentation / narrative
+
+[W22_PROJECT20|C] Section 4.7.1, "Poor man's profile likelihood"
+→ 1. Statistical interpretation
+
+[W22_PROJECT20|C] Section 5, CI not reported
+→ 1. Statistical interpretation
+
+[W22_PROJECT20|C] References
+→ 4. Presentation / visualization
+
+[W22_PROJECT20|C] Code quality
+→ 6. Technical / coding error
+
+[W22_PROJECT20|C] Missing model diagnostics
+→ 1. Statistical interpretation
+
+[W22_PROJECT21|A] Dmeasure/Rmeasure Standard Deviation Mismatch (All Three Models)
+→ 6. Technical / coding error
+
+[W22_PROJECT21|A] Smoothed (Non-Integer) Observations Passed to a Normal Approximation Measurement Model
+→ 6. Technical / coding error
+
+[W22_PROJECT21|A] No Profile Likelihoods or Confidence Intervals
+→ 1. Statistical interpretation
+
+[W22_PROJECT21|A] No Model Diagnostics
+→ 1. Statistical interpretation
+
+[W22_PROJECT21|A] Accumulator H Tracks Recoveries (dN_IR), Not New Detected Cases
+→ 6. Technical / coding error
+
+[W22_PROJECT21|C] Local search rw.sd values are very small for the pre-Delta model.
+→ 6. Technical / coding error
+
+[W22_PROJECT21|C] The global search for the pre-Delta model uses only 10 replicates, insufficient for global coverage.
+→ 6. Technical / coding error
+
+[W22_PROJECT21|C] The pairs plot filter threshold loglik.se < 8 for model 1 is unusually permissive.
+→ 1. Statistical interpretation
+
+[W22_PROJECT21|C] The vaccinated compartment dynamics in the SEIRV model are dimensionally inconsistent.
+→ 6. Technical / coding error
+
+[W22_PROJECT21|C] The Omicron model initialization computes R as a residual that may be negative.
+→ 6. Technical / coding error
+
+[W22_PROJECT21|C] No quantitative goodness-of-fit summary is presented for any of the three POMP models.
+→ 1. Statistical interpretation
+
+[W22_PROJECT21|C] The ARMA model is fit to the full time series including all three variant epochs without accounting for structural breaks.
+→ 1. Statistical interpretation
+
+[W22_PROJECT22|A] Global Search Anchored to Local IF2 Result — Invalid Global Optimum
+→ 6. Technical / coding error
+
+[W22_PROJECT22|A] Self-Diagnosed Non-Convergence — Results Interpreted as Final Estimates
+→ 3. Argumentation / narrative
+
+[W22_PROJECT22|A] No Profile Likelihoods — Parameter Identifiability Not Assessed
+→ 1. Statistical interpretation
+
+[W22_PROJECT22|A] No Benchmark Comparison Against Non-Mechanistic Statistical Model
+→ 2. Model improvement direction
+
+[W22_PROJECT22|A] Invalid AIC Comparison Between GARCH and POMP Models
+→ 1. Statistical interpretation
+
+[W22_PROJECT22|A] AIC Computation Uses Summary Log-Likelihood, Not Maximum
+→ 6. Technical / coding error
+
+[W22_PROJECT22|A] Model Diagnostics Absent
+→ 1. Statistical interpretation
+
+[W22_PROJECT22|A] Simplified POMP Model — Forced Simplification Without Statistical Test
+→ 1. Statistical interpretation
+
+[W22_PROJECT22|C] Simulations Presented as Evidence of Model Fit — Visual Comparison Only
+→ 1. Statistical interpretation
+
+[W22_PROJECT22|C] Force-Negative Model Interpreted Without Scientific Justification
+→ 5. Domain / data context
+
+[W22_PROJECT22|C] Computational Parameters at Run Level 2 — Marginal Effort
+→ 6. Technical / coding error
+
+[W22_PROJECT22|C] Parameter Transformation for mu_h Missing
+→ 6. Technical / coding error
+
+[W22_PROJECT22|C] EDA Section Does Not Include ACF/PACF of Squared Returns
+→ 2. Model improvement direction
+
+[W22_PROJECT22|C] Conclusion Claims Simplified POMP Has "Largest Maximized Log Likelihood" — Unverified
+→ 3. Argumentation / narrative
+
+[W22_PROJECT22|C] References Section Incomplete
+→ 4. Presentation / visualization
+
+[W22_PROJECT23|A] SEIQR rprocess omits population-size normalization in force of infection
+→ 6. Technical / coding error
+
+[W22_PROJECT23|A] Log-likelihoods from SIR/SEIR and SEIQR are on incommensurable scales and cannot be compared
+→ 1. Statistical interpretation
+
+[W22_PROJECT23|A] Non-convergence is explicitly acknowledged but results are interpreted substantively
+→ 3. Argumentation / narrative
+
+[W22_PROJECT23|A] SEIR Euler step size is delta.t=7 (weekly) but data and SIR/SEIQR use daily steps
+→ 6. Technical / coding error
+
+[W22_PROJECT23|A] SEIR local search likelihood surface pairs plot incorrectly displays SIR data
+→ 6. Technical / coding error
+
+[W22_PROJECT23|A] No profile likelihoods or confidence intervals for any model
+→ 1. Statistical interpretation
+
+[W22_PROJECT23|C] Population size discrepancy in introduction
+→ 3. Argumentation / narrative
+
+[W22_PROJECT23|C] SEIQR global search uses %do% instead of %dopar%
+→ 6. Technical / coding error
+
+[W22_PROJECT23|C] SEIR partrans in mif2 call is redundant and potentially inconsistent
+→ 6. Technical / coding error
+
+[W22_PROJECT23|C] No model diagnostics beyond visual inspection
+→ 1. Statistical interpretation
+
+[W22_PROJECT23|C] Computational effort is low and not justified
+→ 6. Technical / coding error
+
+[W22_PROJECT23|C] No assessment of model adequacy for the full pandemic period
+→ 1. Statistical interpretation
+
+============================================================
+W24
+============================================================
+
+[W24_PROJECT01|A] Undisclosed parameter substitution: mu_IR replaces mu_PR in the RDS results
+→ 6. Technical / coding error
+
+[W24_PROJECT01|A] Critical error in the process model: N/tot_sov used where R/tot_sov is specified in the text
+→ 6. Technical / coding error
+
+[W24_PROJECT01|A] No convergence diagnostics presented
+→ 1. Statistical interpretation
+
+[W24_PROJECT01|A] The "profile likelihood" plots are not profile likelihoods
+→ 1. Statistical interpretation
+
+[W24_PROJECT01|A] Aggregate global count is not a POMP-appropriate observation
+→ 5. Domain / data context
+
+[W24_PROJECT01|A] The POMP model is outperformed by a simple negative binomial regression; this is not adequately addressed
+→ 3. Argumentation / narrative
+
+[W24_PROJECT01|A] Initial conditions are fixed at implausible values without justification or sensitivity analysis
+→ 1. Statistical interpretation
+
+[W24_PROJECT01|A] The mu_IR (displayed as mu_PR) parameter is completely unidentified
+→ 1. Statistical interpretation
+
+[W24_PROJECT01|C] Figure caption numbering error
+→ 4. Presentation / visualization
+
+[W24_PROJECT01|C] The AIC.iid calculation uses only 2 parameters
+→ 6. Technical / coding error
+
+[W24_PROJECT01|C] Measurement model interpretation of ρ is non-standard and unexplained
+→ 3. Argumentation / narrative
+
+[W24_PROJECT01|C] Grammatical and presentation issues throughout
+→ 4. Presentation / visualization
+
+[W24_PROJECT01|C] No forecast or simulation from the filtering distribution
+→ 2. Model improvement direction
+
+[W24_PROJECT02|A] No profile likelihoods; parameter identifiability unassessed
+→ 1. Statistical interpretation
+
+[W24_PROJECT02|A] Model equation inconsistency: bird equation uses the same noise term as fox equation
+→ 6. Technical / coding error
+
+[W24_PROJECT02|A] Measurement model states the wrong distribution for logCPUE
+→ 6. Technical / coding error
+
+[W24_PROJECT02|A] IF2 convergence not demonstrated; only 50 iterations used in local search
+→ 1. Statistical interpretation
+
+[W24_PROJECT02|C] Bibliography hard-coded to local path
+→ 6. Technical / coding error
+
+[W24_PROJECT02|C] Data path also hard-coded
+→ 6. Technical / coding error
+
+[W24_PROJECT02|C] Q_fit_bird_local_mifs.rds contains extra parameters not in the Rmd model
+→ 6. Technical / coding error
+
+[W24_PROJECT02|C] eval=FALSE on global search chunk means results were not generated from this Rmd
+→ 6. Technical / coding error
+
+[W24_PROJECT02|C] Parameter $\gamma$ in the model
+→ 4. Presentation / visualization
+
+[W24_PROJECT02|C] No simulation-based model validation
+→ 1. Statistical interpretation
+
+[W24_PROJECT02|C] ACF section cross-reference error
+→ 4. Presentation / visualization
+
+[W24_PROJECT02|C] Missing sessionInfo() and package version documentation
+→ 4. Presentation / visualization
+
+[W24_PROJECT02|C] Rodent covariate treated as known without uncertainty
+→ 1. Statistical interpretation
+
+[W24_PROJECT02|C] Species name misspelling: The Latin name is written as *Lapagos lapagos* in the introduction but should be *Lagopus lagopus*.
+→ 4. Presentation / visualization
+
+[W24_PROJECT03|A] Global searches perform worse than the local search — the best MLE is never identified
+→ 1. Statistical interpretation
+
+[W24_PROJECT03|A] The tau (overdispersion) parameter is severely constrained in all optimization searches except the profile
+→ 6. Technical / coding error
+
+[W24_PROJECT03|A] No benchmark comparison between SEIR and SARIMA
+→ 2. Model improvement direction
+
+[W24_PROJECT03|A] Profile confidence interval for rho rests on only three grid points
+→ 1. Statistical interpretation
+
+[W24_PROJECT03|A] b4 and b2 are unidentifiable at the likelihood optimum
+→ 1. Statistical interpretation
+
+[W24_PROJECT03|A] No model diagnostics: effective sample size, conditional log-likelihoods, or filtering checks
+→ 1. Statistical interpretation
+
+[W24_PROJECT03|C] Inappropriate auto-installing of packages.
+→ 6. Technical / coding error
+
+[W24_PROJECT03|C] Duplicate library(tidyverse) call. The setup chunk loads tidyverse twice (lines 38 and 45 of the .qmd), suggesting copy-paste composition.
+→ 6. Technical / coding error
+
+[W24_PROJECT03|C] registerDoParallel() called twice with conflicting arguments.
+→ 6. Technical / coding error
+
+[W24_PROJECT03|C] rds is referenced in the code but not discussed in the text.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT03|C] The rho CI interpretation is questionable.
+→ 1. Statistical interpretation
+
+[W24_PROJECT03|C] SARIMA model uses seasonal period 4 weeks but the data period is ~4.3 weeks.
+→ 6. Technical / coding error
+
+[W24_PROJECT03|C] No convergence traces for the global searches.
+→ 4. Presentation / visualization
+
+[W24_PROJECT03|C] The measurement model description is slightly inconsistent.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT03|C] Missing pomp package version.
+→ 4. Presentation / visualization
+
+[W24_PROJECT03|C] No RNG seeds set before the second global search ("Not Based on Local Search").
+→ 6. Technical / coding error
+
+[W24_PROJECT03|C] Data truncation at Dec 26, 2021, not Dec 31, 2021 as stated.
+→ 6. Technical / coding error
+
+[W24_PROJECT04|A] Critical measurement model mis-specification
+→ 6. Technical / coding error
+
+[W24_PROJECT04|A] Comparison between ARIMA and SEIR is not on a common metric
+→ 1. Statistical interpretation
+
+[W24_PROJECT04|A] No parameter identifiability assessment or uncertainty quantification
+→ 1. Statistical interpretation
+
+[W24_PROJECT04|A] Convergence evidence is absent and the optimization approach is unreliable
+→ 1. Statistical interpretation
+
+[W24_PROJECT04|A] Data preprocessing introduces double-differencing and produces nonsensical values
+→ 6. Technical / coding error
+
+[W24_PROJECT04|A] No model diagnostics
+→ 1. Statistical interpretation
+
+[W24_PROJECT04|A] ARIMA model selection inconsistency
+→ 1. Statistical interpretation
+
+[W24_PROJECT04|A] Population parameter N is treated as a free optimization variable but is externally known
+→ 1. Statistical interpretation
+
+[W24_PROJECT05|A] SARIMA grid search uses incorrect seasonal period
+→ 6. Technical / coding error
+
+[W24_PROJECT05|A] Reporting rate (rho) estimate is biologically implausible
+→ 5. Domain / data context
+
+[W24_PROJECT05|A] Key parameters are poorly identified, but no profile likelihoods are computed
+→ 1. Statistical interpretation
+
+[W24_PROJECT05|A] No benchmark comparison for the POMP model
+→ 2. Model improvement direction
+
+[W24_PROJECT05|A] Log-likelihood direction misstated in the local search narrative
+→ 1. Statistical interpretation
+
+[W24_PROJECT05|C] SARIMA model text inconsistency.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT05|C] rw.sd for phase is extremely small.
+→ 6. Technical / coding error
+
+[W24_PROJECT05|C] k and initial conditions fixed during global search.
+→ 6. Technical / coding error
+
+[W24_PROJECT05|C] Phantom eta parameter in the first SEIRS model.
+→ 6. Technical / coding error
+
+[W24_PROJECT05|C] Inconsistency between claimed and actual search count.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT05|C] No quantitative goodness-of-fit summary for POMP simulations.
+→ 1. Statistical interpretation
+
+[W24_PROJECT05|C] Rationale for restricting data to 2011–2015 requires stronger justification.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT05|C] Decomposition section misstates the seasonal period.
+→ 1. Statistical interpretation
+
+[W24_PROJECT05|C] No discussion of model limitations beyond the parameter estimation issues.
+→ 3. Argumentation / narrative
+
+[W24_PROJECT05|C] Total computational cost not reported.
+→ 4. Presentation / visualization
+
+[W24_PROJECT06|A] Invalid direct log-likelihood comparison across model families
+→ 1. Statistical interpretation
+
+[W24_PROJECT06|A] Non-convergence of mu_h and H_0 left unresolved
+→ 3. Argumentation / narrative
+
+[W24_PROJECT06|A] No profile likelihoods or parameter uncertainty quantification
+→ 1. Statistical interpretation
+
+[W24_PROJECT06|A] Global search initialized from only one local-search run (if1[[1]])
+→ 6. Technical / coding error
+
+[W24_PROJECT06|A] Likelihood evaluation after global search uses the base POMP object but is compared to parameters from the global runs
+→ 6. Technical / coding error
+
+[W24_PROJECT06|C] The title of the POMP model section is "Model Discription" — a typo for "Description."
+→ 4. Presentation / visualization
+
+[W24_PROJECT06|C] The ARMA(4,4) model has 9 parameters (4 AR, 4 MA, 1 intercept).
+→ 1. Statistical interpretation
+
+[W24_PROJECT06|C] The parameter sigma_nu converges near zero in the global search.
+→ 1. Statistical interpretation
+
+[W24_PROJECT06|C] The pairs plot threshold logLik > max(logLik) - 300 is far too wide to be informative about parameter uncertainty.
+→ 6. Technical / coding error
+
+[W24_PROJECT06|C] The variable naming uses NADQ throughout (e.g., NADQ_statenames) but the index is NASDAQ (ticker symbol NDAQ).
+→ 4. Presentation / visualization
+
+[W24_PROJECT06|C] References are cited only as URLs or partial citations.
+→ 4. Presentation / visualization
+
+[W24_PROJECT06|C] ts(time_series_data$Log_Return, start = c(2019, 4), frequency = 1) sets frequency=1, which treats the data as annual observations, one per year.
+→ 6. Technical / coding error
+
+[W24_PROJECT06|C] The QQ-plot for GARCH(1,1) with t-distribution is not a proper t QQ-plot — the code plots the theoretical quantiles against themselves on both axes (plot(t_quantiles, t_quantiles, type='l')) as the reference line, then overlays the sample quantiles.
+→ 6. Technical / coding error
+
+[W24_PROJECT06|C] The beta_n formula in the text ("Where beta_n = Y_n * sigma_eta * sqrt(1 - phi^2)") defines beta as a function of the observed return Y_n, but in the rproc code, beta = Y_state * sigma_eta * sqrt(1 - phi*phi) uses the latent state variable Y_state.
+→ 6. Technical / coding error
+
+[W24_PROJECT07|A] Global search initialized from a previous mif2 result object (anti-pattern)
+→ 6. Technical / coding error
+
+[W24_PROJECT07|A] Irreconcilable log-likelihood discrepancy between particle filter benchmark and IF2 results
+→ 1. Statistical interpretation
+
+[W24_PROJECT07|A] Measurement model uses deterministic observation equation without likelihood specification in text
+→ 3. Argumentation / narrative
+
+[W24_PROJECT07|A] Local search variable naming error: local_results written instead of r.if1
+→ 6. Technical / coding error
+
+[W24_PROJECT07|A] No model diagnostics: conditional log-likelihoods not examined
+→ 1. Statistical interpretation
+
+[W24_PROJECT07|A] Global search box is poorly specified for some parameters
+→ 6. Technical / coding error
+
+[W24_PROJECT07|A] Initial conditions not estimated or assessed for sensitivity
+→ 1. Statistical interpretation
+
+[W24_PROJECT07|C] run_level at 3 but Np only 1000
+→ 6. Technical / coding error
+
+[W24_PROJECT07|C] CatGPT citation for LaTeX
+→ 4. Presentation / visualization
+
+[W24_PROJECT07|C] Data potentially non-reproducible at render time
+→ 6. Technical / coding error
+
+[W24_PROJECT07|C] Conclusion does not connect to quantitative results
+→ 3. Argumentation / narrative
+
+[W24_PROJECT07|C] No sessionInfo() or package version documentation
+→ 4. Presentation / visualization
+
+[W24_PROJECT07|C] phi parameter transform inconsistency
+→ 6. Technical / coding error
+
+[W24_PROJECT07|C] References 3 and 4 are course materials and student projects
+→ 4. Presentation / visualization
+
+[W24_PROJECT08|A] SVEIPR Global Search Uses the Anti-Pattern of Initializing from a Previous IF2 Result
+→ 6. Technical / coding error
+
+[W24_PROJECT08|A] SVEIPR Model Has Substantially Worse Likelihood than SEIR Despite Far Greater Complexity
+→ 1. Statistical interpretation
+
+[W24_PROJECT08|A] Coding Error: dN_RS Reinfection Transition Drawn from I Instead of R
+→ 6. Technical / coding error
+
+[W24_PROJECT08|A] No Benchmark Comparison Against a Non-Mechanistic Model
+→ 2. Model improvement direction
+
+[W24_PROJECT08|A] Parameter Identifiability Crisis: c4, b4, and Related Multipliers Are Unidentifiable
+→ 1. Statistical interpretation
+
+[W24_PROJECT08|A] H Accumulator Only Tracks I→R Transitions, Excluding P→R
+→ 6. Technical / coding error
+
+[W24_PROJECT08|A] SEIR Global Search: 67 of 100 Runs Return NA Log-Likelihoods
+→ 1. Statistical interpretation
+
+[W24_PROJECT08|C] ARIMA Model Applied to Already-Differenced Data, Creating Double-Differencing
+→ 6. Technical / coding error
+
+[W24_PROJECT08|C] SVEIPR Measurement Model Uses Gaussian Approximation with No Justification
+→ 1. Statistical interpretation
+
+[W24_PROJECT08|C] Very High Loglik Standard Errors in SEIR Local Search Indicate Insufficient Particles
+→ 1. Statistical interpretation
+
+[W24_PROJECT08|C] Several Key Parameters Fixed Without Justification in SVEIPR Global Search
+→ 1. Statistical interpretation
+
+[W24_PROJECT08|C] Poor Man's Profile Likelihood Used Instead of Proper Profile
+→ 1. Statistical interpretation
+
+[W24_PROJECT08|C] Lack of Model Diagnostics (Conditional Log-Likelihoods, ESS Monitoring)
+→ 1. Statistical interpretation
+
+[W24_PROJECT08|C] No Forecast or Policy Recommendation Despite Stated Goal
+→ 3. Argumentation / narrative
+
+[W24_PROJECT09|A] Initial particle filter evaluates simulated data, not real data
+→ 6. Technical / coding error
+
+[W24_PROJECT09|A] Global IF2 search initialized from a previous mif2 result, not the base pomp object
+→ 6. Technical / coding error
+
+[W24_PROJECT09|A] Profile likelihood computation uses the wrong parameter source
+→ 6. Technical / coding error
+
+[W24_PROJECT09|A] Invalid cross-model log-likelihood comparison between GARCH and POMP
+→ 1. Statistical interpretation
+
+[W24_PROJECT09|A] No-leverage model comparison is computationally unfair
+→ 1. Statistical interpretation
+
+[W24_PROJECT09|C] Periodogram frequency units
+→ 6. Technical / coding error
+
+[W24_PROJECT09|C] Misstatement of the text vs. the output table
+→ 3. Argumentation / narrative
+
+[W24_PROJECT09|C] sigma_nu converging to zero is not interpreted as a model misspecification signal
+→ 1. Statistical interpretation
+
+[W24_PROJECT09|C] Missing confidence interval for leverage vs. no-leverage comparison
+→ 1. Statistical interpretation
+
+[W24_PROJECT09|C] timing.box assignment error
+→ 6. Technical / coding error
+
+[W24_PROJECT09|C] No model diagnostics for the POMP model
+→ 1. Statistical interpretation
+
+[W24_PROJECT09|C] Data mislabeling
+→ 4. Presentation / visualization
+
+[W24_PROJECT10|A] Critical Csnippet bug in COVID model: R→S transition draws from wrong compartment
+→ 6. Technical / coding error
+
+[W24_PROJECT10|A] Flu Csnippet silently removes the R→S transition entirely
+→ 6. Technical / coding error
+
+[W24_PROJECT10|A] Profile likelihood over mu_SV is mis-designed: starting guesses selected by rho, not mu_SV
+→ 6. Technical / coding error
+
+[W24_PROJECT10|A] Profile confidence interval threshold is nonstandard and its application is inconsistent
+→ 1. Statistical interpretation
+
+[W24_PROJECT10|A] No quantitative goodness-of-fit or model comparison reported for the COVID analysis
+→ 1. Statistical interpretation
+
+[W24_PROJECT10|A] Parameter identifiability not assessed for key parameters
+→ 1. Statistical interpretation
+
+[W24_PROJECT10|C] Hard-coded absolute paths
+→ 6. Technical / coding error
+
+[W24_PROJECT10|C] Flu population size N=1,000,000 unjustified
+→ 5. Domain / data context
+
+[W24_PROJECT10|C] COVID local search uses rw.sd values equal to parameter starting values
+→ 6. Technical / coding error
+
+[W24_PROJECT10|C] Global search mif2 calls chained with a second mif2(Nmif=50) refinement
+→ 6. Technical / coding error
+
+[W24_PROJECT10|C] Profile search mu_SV not included in rw.sd
+→ 6. Technical / coding error
+
+[W24_PROJECT10|C] 90% confidence interval level not justified
+→ 1. Statistical interpretation
+
+[W24_PROJECT10|C] No sessionInfo() or package version documentation
+→ 4. Presentation / visualization
+
+[W24_PROJECT10|C] Methodology section heading misspelling: Section 3 is titled "Methodlogy" (line 35).
+→ 4. Presentation / visualization
+
+[W24_PROJECT10|C] No out-of-sample evaluation or forecast
+→ 2. Model improvement direction
+
+[W24_PROJECT11|A] Global IF2 search anchored to local search result (invalidates global coverage claim)
+→ 6. Technical / coding error
+
+[W24_PROJECT11|A] Initial particle filter evaluated on simulated data, not real data
+→ 6. Technical / coding error
+
+[W24_PROJECT11|A] No profile likelihoods; parameter identifiability not assessed
+→ 1. Statistical interpretation
+
+[W24_PROJECT11|A] No benchmark comparison for the POMP model
+→ 2. Model improvement direction
+
+[W24_PROJECT11|C] K-period log-return formula error (line 95)
+→ 6. Technical / coding error
+
+[W24_PROJECT11|C] GARCH(1,1) discarded for wrong reasons (lines 273-274)
+→ 1. Statistical interpretation
+
+[W24_PROJECT11|C] Shapiro-Wilk test on residuals (line 256)
+→ 1. Statistical interpretation
+
+[W24_PROJECT11|C] Missing root plot for ARMA(0,0)
+→ 4. Presentation / visualization
+
+[W24_PROJECT11|C] Convergence comment overstated (line 546)
+→ 3. Argumentation / narrative
+
+[W24_PROJECT11|C] Missing sessionInfo() or package version documentation
+→ 4. Presentation / visualization
+
+[W24_PROJECT12|A] Global search initialized from a previous mif2 result, not the base pomp object
+→ 6. Technical / coding error
+
+[W24_PROJECT12|A] Profile likelihood for rho3 is invalid: rho3 is not held fixed during optimization
+→ 6. Technical / coding error
+
+[W24_PROJECT12|A] Particle filter failures in the global diagnostic plot are under-diagnosed
+→ 1. Statistical interpretation
+
+[W24_PROJECT12|A] Implausible mu_RS estimate treated as a parameter choice rather than a misspecification signal
+→ 1. Statistical interpretation
+
+[W24_PROJECT12|A] Insufficient model diagnostics: no conditional log-likelihood decomposition, no filtering-distribution comparison
+→ 1. Statistical interpretation
+
+[W24_PROJECT12|A] Profile likelihood CI uses the profile maximum rather than the global maximum
+→ 1. Statistical interpretation
+
+[W24_PROJECT12|A] Weak parameter identifiability acknowledged but not acted upon
+→ 3. Argumentation / narrative
+
+[W24_PROJECT12|C] ARMA(2,2) equation contains a duplicate subscript
+→ 4. Presentation / visualization
+
+[W24_PROJECT12|C] Duplicate N column in profile results artifact
+→ 6. Technical / coding error
+
+[W24_PROJECT12|C] The force of infection in the Csnippet drops the alpha exponent
+→ 6. Technical / coding error
+
+[W24_PROJECT12|C] SEIRS model fails to beat ARMA benchmark but this failure is not fully discussed
+→ 3. Argumentation / narrative
+
+[W24_PROJECT12|C] No model comparison between SEIR and SEIRS
+→ 2. Model improvement direction
+
+[W24_PROJECT12|C] Reporting rate intervals are inconsistent between transmission and reporting rate piecewise definitions
+→ 6. Technical / coding error
+
+[W24_PROJECT12|C] Initial conditions fixed rather than estimated, with no sensitivity analysis
+→ 1. Statistical interpretation
+
+[W24_PROJECT12|C] No sessionInfo() or package version documentation
+→ 4. Presentation / visualization
+
+[W24_PROJECT13|A] Broken R-code step function with undefined variables and wrong argument signatures
+→ 6. Technical / coding error
+
+[W24_PROJECT13|A] Hard-coded absolute path breaks reproducibility
+→ 6. Technical / coding error
+
+[W24_PROJECT13|A] The accumulator variable H tracks recoveries, not quarantined cases — a conceptual mismatch
+→ 6. Technical / coding error
+
+[W24_PROJECT13|A] Model diagnostic checks are absent
+→ 1. Statistical interpretation
+
+[W24_PROJECT13|A] The Beta_or parameter appears in paramnames but is never used in the Csnippet
+→ 6. Technical / coding error
+
+[W24_PROJECT13|C] Confusion about which strains are modeled
+→ 3. Argumentation / narrative
+
+[W24_PROJECT13|C] %do% used instead of %dopar% for the local search
+→ 6. Technical / coding error
+
+[W24_PROJECT13|C] The AIC table for Phase 1 uses non-seasonal ARIMA, not SARIMA
+→ 1. Statistical interpretation
+
+[W24_PROJECT13|C] No reported log-likelihood values in the text
+→ 4. Presentation / visualization
+
+[W24_PROJECT13|C] Typographical and notational errors
+→ 4. Presentation / visualization
+
+[W24_PROJECT14|A] Accumulator variable tracks recoveries, not new infections
+→ 6. Technical / coding error
+
+[W24_PROJECT14|A] No benchmark comparison against a non-mechanistic model
+→ 2. Model improvement direction
+
+[W24_PROJECT14|A] Fixed population N ignores 70 years of U.S. demographic change
+→ 5. Domain / data context
+
+[W24_PROJECT14|A] Measurement model fits incidence counts but pomp object uses Rate as observation variable in one code block
+→ 6. Technical / coding error
+
+[W24_PROJECT14|C] Single mif2 convergence trace shown without discussion
+→ 1. Statistical interpretation
+
+[W24_PROJECT14|C] ARIMA model selection based on AIC alone without model adequacy checks being shown
+→ 1. Statistical interpretation
+
+[W24_PROJECT14|C] No goodness-of-fit quantification for the POMP model beyond a single log-likelihood value
+→ 1. Statistical interpretation
+
+[W24_PROJECT14|C] Effective sample size not monitored during particle filtering
+→ 1. Statistical interpretation
+
+[W24_PROJECT15|A] Accumulator variable tracks recoveries, not new infections
+→ 6. Technical / coding error
+
+[W24_PROJECT15|A] Profile likelihood allows rho_CH to drift during IF2
+→ 6. Technical / coding error
+
+[W24_PROJECT15|A] Global search initialized from a previous mif2 result object rather than the base pomp object
+→ 6. Technical / coding error
+
+[W24_PROJECT15|A] No convergence evidence for the global search
+→ 1. Statistical interpretation
+
+[W24_PROJECT15|A] dmeasure and rmeasure use inconsistent scaling for human cases
+→ 6. Technical / coding error
+
+[W24_PROJECT15|C] R_0 formula
+→ 6. Technical / coding error
+
+[W24_PROJECT15|C] Model diagram file missing
+→ 4. Presentation / visualization
+
+[W24_PROJECT15|C] Fixed rho = 1 not adequately justified
+→ 1. Statistical interpretation
+
+[W24_PROJECT15|C] Profile CI computation reads from results not saudi_mers_params_with_profile.csv
+→ 6. Technical / coding error
+
+[W24_PROJECT15|C] Spectral analysis period calculation error
+→ 6. Technical / coding error
+
+[W24_PROJECT15|C] mu in rw.sd is absent
+→ 6. Technical / coding error
+
+[W24_PROJECT15|C] Insufficient Np and Nmif for final likelihood evaluation
+→ 6. Technical / coding error
+
+[W24_PROJECT15|C] No model diagnostics beyond ESS
+→ 1. Statistical interpretation
+
+[W24_PROJECT15|C] Pairs plot uses local search results for profile section
+→ 6. Technical / coding error
+
+[W24_PROJECT16|A] Accumulator variable tracks recoveries, not reported infections
+→ 6. Technical / coding error
+
+[W24_PROJECT16|A] No cross-population transmission — two independent epidemics
+→ 2. Model improvement direction
+
+[W24_PROJECT16|A] Profile likelihood plots are misidentified global-search scatter plots
+→ 4. Presentation / visualization
+
+[W24_PROJECT16|A] Global IF2 search initialized from local search result (anti-pattern)
+→ 6. Technical / coding error
+
+[W24_PROJECT16|A] k (dispersion parameter) fixed without justification; not estimated
+→ 2. Model improvement direction
+
+[W24_PROJECT16|A] Misleading statement about log-likelihood
+→ 1. Statistical interpretation
+
+[W24_PROJECT16|C] No simulation vs. data plot
+→ 4. Presentation / visualization
+
+[W24_PROJECT16|C] Convergence traces inadequately presented
+→ 4. Presentation / visualization
+
+[W24_PROJECT16|C] Hard-coded absolute path in run.r
+→ 6. Technical / coding error
+
+[W24_PROJECT16|C] Typos and grammatical errors
+→ 4. Presentation / visualization
+
+[W24_PROJECT16|C] No model diagnostics
+→ 1. Statistical interpretation
+
+[W24_PROJECT16|C] Initial condition for I_v and I_u hardcoded to 1
+→ 6. Technical / coding error
+
+[W24_PROJECT16|C] No quantitative goodness-of-fit summary
+→ 1. Statistical interpretation
+
+============================================================
+W25
+============================================================
+
+[W25_PROJECT01|A] Accumulator variable H is manually reset inside the rprocess Csnippet, conflicting with the declared accumvars mechanism
+→ 6. Technical / coding error
+
+[W25_PROJECT01|A] Profile likelihood for rho covers a range that excludes the global MLE estimate
+→ 6. Technical / coding error
+
+[W25_PROJECT01|A] Implausible COVID suppression amplitude A and hard-coded suppression parameters
+→ 5. Domain / data context
+
+[W25_PROJECT01|A] No proper conditional log-likelihood or ESS diagnostics for the final model
+→ 1. Statistical interpretation
+
+[W25_PROJECT01|A] Over-parameterization of the complex model leads to unidentifiable and biologically implausible estimates
+→ 1. Statistical interpretation
+
+[W25_PROJECT01|C] Typo in data loading for SARMA model (line 377)
+→ 6. Technical / coding error
+
+[W25_PROJECT01|C] H accumulator semantics conflict with rprocess design in the basic SEIRS model
+→ 6. Technical / coding error
+
+[W25_PROJECT01|C] Data double-filtering for the complex SEIRS model
+→ 6. Technical / coding error
+
+[W25_PROJECT01|C] Vaccine effectiveness interpolation is annual, not seasonal
+→ 5. Domain / data context
+
+[W25_PROJECT01|C] The poor man's profile rho grid range (0.02–0.08) differs from the true profile range (0.02–0.04)
+→ 6. Technical / coding error
+
+[W25_PROJECT01|C] No sessionInfo() or package versions documented
+→ 4. Presentation / visualization
+
+[W25_PROJECT01|C] Total computational cost not reported
+→ 4. Presentation / visualization
+
+[W25_PROJECT01|C] The rho_grid in the true profile covers only [0.02, 0.04] with 30 points and 5 IF2 runs per point
+→ 1. Statistical interpretation
+
+[W25_PROJECT01|C] Use of ChatGPT for scientific table and plot generation (reference 19)
+→ 3. Argumentation / narrative
+
+[W25_PROJECT01|C] Section title "Regression Model with SARMA Errors" heading states the model uses SARMA errors but the initial identification uses pure ARMA
+→ 3. Argumentation / narrative
+
+[W25_PROJECT02|A] Profile likelihood seeded from locally optimal region and is uninformative
+→ 6. Technical / coding error
+
+[W25_PROJECT02|A] Global search initialization anti-pattern
+→ 6. Technical / coding error
+
+[W25_PROJECT02|A] Likelihood ratio test at the boundary of the parameter space
+→ 1. Statistical interpretation
+
+[W25_PROJECT02|C] No parameter estimates or confidence intervals reported in the main text
+→ 4. Presentation / visualization
+
+[W25_PROJECT02|C] Computational details absent from the main text
+→ 4. Presentation / visualization
+
+[W25_PROJECT02|C] Covariate construction uses future data (acknowledged but insufficiently quantified)
+→ 5. Domain / data context
+
+[W25_PROJECT02|C] Minor coding bug in data processing
+→ 6. Technical / coding error
+
+[W25_PROJECT02|C] Redundant concatenation in MLL calculation
+→ 6. Technical / coding error
+
+[W25_PROJECT02|C] Parameter transformation inconsistency between displayed and executed code
+→ 6. Technical / coding error
+
+[W25_PROJECT02|C] Local search phi convergence not reconciled with global result
+→ 1. Statistical interpretation
+
+[W25_PROJECT02|C] Poor man's profile used for pairwise scatter (local search)
+→ 1. Statistical interpretation
+
+[W25_PROJECT03|A] Accumulator variable tracks recoveries rather than new infections (semantic mismatch)
+→ 6. Technical / coding error
+
+[W25_PROJECT03|A] Invalid direct log-likelihood comparison between ARMA/SARMA and POMP models
+→ 1. Statistical interpretation
+
+[W25_PROJECT03|A] Profile likelihood is a single-path procedure, not a true profile likelihood
+→ 6. Technical / coding error
+
+[W25_PROJECT03|A] Global search uses only 10 replicates with Nmif=50, insufficient to confirm convergence
+→ 6. Technical / coding error
+
+[W25_PROJECT03|A] Profile likelihood range for rho is far too narrow
+→ 6. Technical / coding error
+
+[W25_PROJECT03|A] No benchmark comparison against a non-mechanistic model on the same data
+→ 2. Model improvement direction
+
+[W25_PROJECT03|A] No quantitative model diagnostics beyond visual inspection
+→ 1. Statistical interpretation
+
+[W25_PROJECT03|C] amp is declared as logit-transformed but can equal 1
+→ 6. Technical / coding error
+
+[W25_PROJECT03|C] Profile likelihood for phase grid may wrap around seasonally
+→ 6. Technical / coding error
+
+[W25_PROJECT03|C] Only 4 of 13 parameters are profiled
+→ 1. Statistical interpretation
+
+[W25_PROJECT03|C] Parameter estimates are not compared to independent biological knowledge
+→ 5. Domain / data context
+
+[W25_PROJECT03|C] Notation inconsistency: flu_michigan.csv path hard-coded as ../Data/
+→ 6. Technical / coding error
+
+[W25_PROJECT03|C] Single particle filter evaluation per profile grid point introduces excessive Monte Carlo noise
+→ 6. Technical / coding error
+
+[W25_PROJECT04|A] All profile likelihoods are pseudo-profiles: the profiled parameter is never fixed
+→ 6. Technical / coding error
+
+[W25_PROJECT04|A] Profile guess stratification is wrong for all profile computations
+→ 6. Technical / coding error
+
+[W25_PROJECT04|A] Global search initialization inherits state from local search chain
+→ 6. Technical / coding error
+
+[W25_PROJECT04|A] Accumulator variable H accumulates recoveries rather than new infections
+→ 6. Technical / coding error
+
+[W25_PROJECT04|A] Invalid log-likelihood and AIC comparison between ARIMA and SEIRS models
+→ 1. Statistical interpretation
+
+[W25_PROJECT04|A] mu_RS is fixed at a biologically implausible value with no sensitivity analysis
+→ 5. Domain / data context
+
+[W25_PROJECT04|A] No non-mechanistic statistical benchmark for the SEIRS model
+→ 2. Model improvement direction
+
+[W25_PROJECT04|C] Piecewise interval definition contains a typographical error
+→ 6. Technical / coding error
+
+[W25_PROJECT04|C] The time series frequency is set incorrectly for ARIMA analysis
+→ 6. Technical / coding error
+
+[W25_PROJECT04|C] The rho2 profile plot drops the highest-likelihood row without justification
+→ 6. Technical / coding error
+
+[W25_PROJECT04|C] Initial infected count is fixed at I(0) = 1000 without justification
+→ 5. Domain / data context
+
+[W25_PROJECT04|C] The VAR log-likelihood is manually computed using an approximation
+→ 6. Technical / coding error
+
+[W25_PROJECT04|C] Figure cross-referencing errors
+→ 4. Presentation / visualization
+
+[W25_PROJECT04|C] ChatGPT use disclosure lacks specificity
+→ 3. Argumentation / narrative
+
+[W25_PROJECT05|A] Measurement model is inconsistent between text and code
+→ 6. Technical / coding error
+
+[W25_PROJECT05|A] No non-mechanistic benchmark comparison
+→ 2. Model improvement direction
+
+[W25_PROJECT05|A] Inadequate global search scale
+→ 6. Technical / coding error
+
+[W25_PROJECT05|A] No profile likelihoods or confidence intervals
+→ 1. Statistical interpretation
+
+[W25_PROJECT05|A] No convergence diagnostics
+→ 1. Statistical interpretation
+
+[W25_PROJECT05|A] Measurement model lacks overdispersion
+→ 2. Model improvement direction
+
+[W25_PROJECT05|A] Accumulator variable C is declared in accumvars but used incorrectly
+→ 6. Technical / coding error
+
+[W25_PROJECT05|A] Population dynamics specification is implausible for a ten-year US state dataset
+→ 5. Domain / data context
+
+[W25_PROJECT05|A] Global search parameter box initialization error
+→ 6. Technical / coding error
+
+[W25_PROJECT05|C] Notation error in SARIMA equation
+→ 4. Presentation / visualization
+
+[W25_PROJECT05|C] AIC grid search is narrow
+→ 1. Statistical interpretation
+
+[W25_PROJECT05|C] No Ljung-Box or formal residual test for SARIMA
+→ 1. Statistical interpretation
+
+[W25_PROJECT05|C] sigma_M is not used in the model
+→ 6. Technical / coding error
+
+[W25_PROJECT05|C] Birth rate r = 0.135 is biologically implausible
+→ 5. Domain / data context
+
+[W25_PROJECT05|C] epsilon semantics are ambiguous
+→ 3. Argumentation / narrative
+
+[W25_PROJECT05|C] No convergence traces for local search
+→ 4. Presentation / visualization
+
+[W25_PROJECT05|C] Simulation from best_local uses wrong parameter vector length
+→ 6. Technical / coding error
+
+[W25_PROJECT05|C] No acknowledgment of model limitations for imported malaria
+→ 3. Argumentation / narrative
+
+[W25_PROJECT06|A] Population N is approximately one-quarter of Hungary's actual size, biasing the force of infection
+→ 5. Domain / data context
+
+[W25_PROJECT06|A] Global search anti-pattern: initialized from a previous mif2 result, not the base pomp object
+→ 6. Technical / coding error
+
+[W25_PROJECT06|A] Profile likelihood is a pseudo-profile, not a genuine constrained optimization
+→ 6. Technical / coding error
+
+[W25_PROJECT06|A] ODE equations claim demographic turnover but the Csnippet implements none
+→ 6. Technical / coding error
+
+[W25_PROJECT06|C] SEIR vs. SEIRS mislabeling
+→ 4. Presentation / visualization
+
+[W25_PROJECT06|C] Incorrect CI threshold for profile
+→ 1. Statistical interpretation
+
+[W25_PROJECT06|C] amp upper bound in global search exceeds logit domain
+→ 6. Technical / coding error
+
+[W25_PROJECT06|C] mu_IR lower bound in global search implies implausible infectious period
+→ 5. Domain / data context
+
+[W25_PROJECT06|C] H accumulates recoveries, not cases; emeas gives a nonsensical cumulative total
+→ 6. Technical / coding error
+
+[W25_PROJECT06|C] Deep learning evaluation methodology incompletely described
+→ 3. Argumentation / narrative
+
+[W25_PROJECT06|C] Duplicate library(pomp) call in setup chunk
+→ 6. Technical / coding error
+
+[W25_PROJECT06|C] Auto-installing packages in non-interactive Rmd
+→ 6. Technical / coding error
+
+[W25_PROJECT06|C] plan(multicore) may produce warnings or errors on Windows
+→ 6. Technical / coding error
+
+[W25_PROJECT06|C] Population size not justified
+→ 5. Domain / data context
+
+[W25_PROJECT07|A] SEIR model fitted on a different dataset than the SIRS model
+→ 6. Technical / coding error
+
+[W25_PROJECT07|A] Both global searches are anchored to the local-search mif2 chain (anti-pattern)
+→ 6. Technical / coding error
+
+[W25_PROJECT07|A] SEIR accumulator variable tracks recoveries, not new cases
+→ 6. Technical / coding error
+
+[W25_PROJECT07|A] Invalid direct comparison of SARIMA and POMP log-likelihoods
+→ 1. Statistical interpretation
+
+[W25_PROJECT07|A] No profile likelihoods for any parameter in either model
+→ 1. Statistical interpretation
+
+[W25_PROJECT07|C] SEIR local search uses nbrOfWorkers() replicates instead of Nlocal
+→ 6. Technical / coding error
+
+[W25_PROJECT07|C] Post-local-search SEIR simulations hardcode k=10 instead of using the optimized value
+→ 6. Technical / coding error
+
+[W25_PROJECT07|C] No particle filter diagnostic (ESS) for SEIR before local search
+→ 1. Statistical interpretation
+
+[W25_PROJECT07|C] SIRS run-level switch has 4 values for some parameters but only 3 run levels
+→ 6. Technical / coding error
+
+[W25_PROJECT07|C] SIRS model does not present model diagnostics beyond ESS
+→ 1. Statistical interpretation
+
+[W25_PROJECT07|C] Seasonal amplitude c in SIRS is logit-transformed, restricting it to (0, 1) — inconsistency with model
+→ 6. Technical / coding error
+
+[W25_PROJECT07|C] No out-of-sample or forecasting evaluation
+→ 2. Model improvement direction
+
+[W25_PROJECT08|A] Global search box for phi excludes the optimal parameter region
+→ 6. Technical / coding error
+
+[W25_PROJECT08|A] Measurement model misdescription in the submitted document
+→ 3. Argumentation / narrative
+
+[W25_PROJECT08|A] No profile likelihoods — parameter identifiability not quantified
+→ 1. Statistical interpretation
+
+[W25_PROJECT08|A] Holdout set defined but never evaluated
+→ 3. Argumentation / narrative
+
+[W25_PROJECT08|A] Insufficient computational effort — global search fails to improve on local search for NFLX
+→ 6. Technical / coding error
+
+[W25_PROJECT08|C] Notation inconsistency in Section 6.2 (initialization values)
+→ 4. Presentation / visualization
+
+[W25_PROJECT08|C] Unfinished draft note left in Section 8.2
+→ 4. Presentation / visualization
+
+[W25_PROJECT08|C] Reference [11] used for two different works
+→ 4. Presentation / visualization
+
+[W25_PROJECT08|C] ARIMA residual description uses implausible units
+→ 5. Domain / data context
+
+[W25_PROJECT08|C] Beta standard error formula is incorrect
+→ 6. Technical / coding error
+
+[W25_PROJECT08|C] STL decomposition applied to non-stationary prices
+→ 1. Statistical interpretation
+
+[W25_PROJECT08|C] First log-return set to zero rather than NA
+→ 6. Technical / coding error
+
+[W25_PROJECT09|A] Global search box excludes the MLE found during that same search
+→ 6. Technical / coding error
+
+[W25_PROJECT09|A] Model 3 (attendance) best-parameter simulation uses the wrong pomp object
+→ 6. Technical / coding error
+
+[W25_PROJECT09|A] Global search uses previous mif2 result object as the base rather than the raw pomp object
+→ 6. Technical / coding error
+
+[W25_PROJECT09|A] No benchmark comparison against a non-mechanistic statistical model
+→ 2. Model improvement direction
+
+[W25_PROJECT09|A] Computational adequacy is very low: Np=1000 and Nmif=20 with no convergence evidence
+→ 6. Technical / coding error
+
+[W25_PROJECT09|A] Prediction accuracy is evaluated on training data, not held-out games
+→ 1. Statistical interpretation
+
+[W25_PROJECT09|A] sigma is fixed throughout and never estimated or justified
+→ 1. Statistical interpretation
+
+[W25_PROJECT09|A] rw.sd values are set to the parameter starting values, not appropriate perturbation sizes
+→ 6. Technical / coding error
+
+[W25_PROJECT09|C] Hard-coded absolute paths
+→ 6. Technical / coding error
+
+[W25_PROJECT09|C] p_win is declared as a state variable but is not a population quantity
+→ 6. Technical / coding error
+
+[W25_PROJECT09|C] Model 2 best-parameter simulation uses nba_pomp (Model 1 object) instead of nba_pomp2
+→ 6. Technical / coding error
+
+[W25_PROJECT09|C] ELO is provided both as a covariate and as a data column, creating potential confusion
+→ 6. Technical / coding error
+
+[W25_PROJECT09|C] The attendance logistic regression accuracy is compared against bpm$Win but uses bpm_att for model fitting
+→ 6. Technical / coding error
+
+[W25_PROJECT09|C] No parameter uncertainty or confidence intervals
+→ 1. Statistical interpretation
+
+[W25_PROJECT09|C] The conclusion overstates the evidence
+→ 3. Argumentation / narrative
+
+[W25_PROJECT10|A] Global Search Dramatically Underperforms the Local Search — Global MLE Is Unreliable
+→ 1. Statistical interpretation
+
+[W25_PROJECT10|A] Invalid Log-Likelihood Comparison Between the ARIMA and POMP Models
+→ 1. Statistical interpretation
+
+[W25_PROJECT10|A] No Profile Likelihoods — Parameter Identifiability Completely Unassessed
+→ 1. Statistical interpretation
+
+[W25_PROJECT10|A] Reproducibility Severely Compromised — Data Cannot Be Shared and Analysis Was Run Behind a Firewall
+→ 4. Presentation / visualization
+
+[W25_PROJECT10|C] ARIMA Model Order Selection: AIC is Applied to the Differenced Series but the ARIMA(5,0,6) is Also Referred to Without Explanation
+→ 1. Statistical interpretation
+
+[W25_PROJECT10|C] Simulation from Initial Guess Shows No Trend — But the Data Exhibits a Clear Downward Trend
+→ 1. Statistical interpretation
+
+[W25_PROJECT10|C] Pairs Plot (Figure 5) Is Based on Global Search Results That Are Invalid
+→ 6. Technical / coding error
+
+[W25_PROJECT10|C] The Conclusion's AIC Comparison Numerically Mixes Values from Incompatible Models
+→ 1. Statistical interpretation
+
+[W25_PROJECT10|C] The Linear Regression Benchmark Log-Likelihood Is Computed Incorrectly for Comparison Purposes
+→ 6. Technical / coding error
+
+[W25_PROJECT10|C] Physical Activity Covariate (Energy) Is Dropped Without Analysis
+→ 3. Argumentation / narrative
+
+[W25_PROJECT10|C] No Out-of-Sample or Forecast Evaluation
+→ 2. Model improvement direction
+
+[W25_PROJECT11|A] Global IF2 search initialized from a previous mif2 result object (anti-pattern)
+→ 6. Technical / coding error
+
+[W25_PROJECT11|A] Global search box excludes the region containing the MLE for mu_h
+→ 6. Technical / coding error
+
+[W25_PROJECT11|A] Profile likelihood Monte Carlo variance dominates the confidence interval
+→ 1. Statistical interpretation
+
+[W25_PROJECT11|A] Profile maximum substantially exceeds global search maximum, revealing global search failure
+→ 1. Statistical interpretation
+
+[W25_PROJECT11|A] Simulated-data particle filter result presented as a real-data benchmark
+→ 6. Technical / coding error
+
+[W25_PROJECT11|A] No non-mechanistic benchmark under the same observation model (Wheeler et al. 2024 practice #2)
+→ 2. Model improvement direction
+
+[W25_PROJECT11|C] Profile likelihood plot filtered by round(H_0, 2) rather than phi
+→ 6. Technical / coding error
+
+[W25_PROJECT11|C] apple_params.csv contains stale entries from multiple runs with unrealistic parameter values
+→ 6. Technical / coding error
+
+[W25_PROJECT11|C] Inconsistency between the stated best phi and the parameter table
+→ 3. Argumentation / narrative
+
+[W25_PROJECT11|C] Missing profile likelihood for additional parameters
+→ 1. Statistical interpretation
+
+[W25_PROJECT11|C] Notation inconsistency: psi used in text but theta in ARMA equation
+→ 4. Presentation / visualization
+
+[W25_PROJECT11|C] Missing sessionInfo() and no package version pinning
+→ 4. Presentation / visualization
+
+[W25_PROJECT12|A] Negative estimates of sigma and v0 in the Heston model dismissed without justification
+→ 1. Statistical interpretation
+
+[W25_PROJECT12|A] Profile likelihood uses a single restart per grid point with a single pfilter evaluation; no confidence interval is reported
+→ 6. Technical / coding error
+
+[W25_PROJECT12|A] Regime sequence plot uses forward simulation, not the filtering distribution
+→ 6. Technical / coding error
+
+[W25_PROJECT12|A] No benchmark comparison of the mechanistic POMP models against non-mechanistic alternatives
+→ 2. Model improvement direction
+
+[W25_PROJECT12|A] Regime-switching model's transition probability p11 near 0.5 implies near-random regime switching, contradicting financial theory
+→ 5. Domain / data context
+
+[W25_PROJECT12|C] Figure numbering is inconsistent
+→ 4. Presentation / visualization
+
+[W25_PROJECT12|C] ARIMA model description contains an inconsistency about the mean specification
+→ 3. Argumentation / narrative
+
+[W25_PROJECT12|C] Regime-switching model: the rw_sd for the global search reuses the local-search object without adjustment
+→ 6. Technical / coding error
+
+[W25_PROJECT12|C] The paper claims ESS trajectories were monitored but no ESS plot is shown
+→ 3. Argumentation / narrative
+
+[W25_PROJECT12|C] Heston profile likelihood: pfilter is called on heston_model, not the modified pomp object
+→ 6. Technical / coding error
+
+[W25_PROJECT12|C] No model diagnostics beyond trace plots and profile likelihood
+→ 1. Statistical interpretation
+
+[W25_PROJECT12|C] The Heston model's sigma and v0 are not constrained to be positive, and the paper does not use parameter transformations
+→ 6. Technical / coding error
+
+[W25_PROJECT12|C] Final MLE parameter vectors are not archived; results cannot be reproduced without re-running optimization
+→ 4. Presentation / visualization
+
+[W25_PROJECT12|C] The ADF test interpretation states "rejecting the null of stationarity"
+→ 1. Statistical interpretation
+
+[W25_PROJECT13|A] Goodness-of-Fit Assessed Only Visually; No Log-Likelihood or AIC Reported
+→ 1. Statistical interpretation
+
+[W25_PROJECT13|A] No Parameter Identifiability Analysis; No Confidence Intervals
+→ 1. Statistical interpretation
+
+[W25_PROJECT13|A] Conceptual Misuse of p_1 as a "Probability of True Exoplanet Signal"
+→ 1. Statistical interpretation
+
+[W25_PROJECT13|A] delta.t = 1 for OU Process Is Inconsistent With the Data Sampling Interval
+→ 6. Technical / coding error
+
+[W25_PROJECT13|A] Reproducibility: Hard-Coded Absolute Paths and Python Dependency
+→ 6. Technical / coding error
+
+[W25_PROJECT13|C] OU Discretization Step Hard-Coded Rather Than Using dt
+→ 6. Technical / coding error
+
+[W25_PROJECT13|C] Internal Contradictions in Reported Results
+→ 3. Argumentation / narrative
+
+[W25_PROJECT13|C] No Model Diagnostics Beyond Residual Plots
+→ 1. Statistical interpretation
+
+[W25_PROJECT13|C] Boxcar Transit Duration Is Implausibly Long
+→ 5. Domain / data context
+
+[W25_PROJECT13|C] Detrending Applied After Quality Filtering but Before POMP Model Setup Is Inconsistent
+→ 6. Technical / coding error
+
+[W25_PROJECT14|A] SIRS model uses U.S. population (N = 3.25e8) instead of Nova Scotia population
+→ 6. Technical / coding error
+
+[W25_PROJECT14|A] Inverted log-likelihood interpretation in conclusion
+→ 1. Statistical interpretation
+
+[W25_PROJECT14|A] Cross-model log-likelihood comparison is invalid due to different measurement models
+→ 1. Statistical interpretation
+
+[W25_PROJECT14|A] SEIRS global search uses local-search chain as first argument to mif2
+→ 6. Technical / coding error
+
+[W25_PROJECT14|A] Profile likelihood singleton confidence interval
+→ 1. Statistical interpretation
+
+[W25_PROJECT14|A] Profile likelihood maximum exceeds global search maximum by 9.2 log-units
+→ 1. Statistical interpretation
+
+[W25_PROJECT14|A] SIR global search second mif2 call uses previous chain
+→ 6. Technical / coding error
+
+[W25_PROJECT14|C] Inconsistent observation count
+→ 6. Technical / coding error
+
+[W25_PROJECT14|C] SIR mu_IR biologically implausible
+→ 5. Domain / data context
+
+[W25_PROJECT14|C] Accumulator variable accumulates recoveries, not new infections
+→ 6. Technical / coding error
+
+[W25_PROJECT14|C] No model diagnostics beyond visual simulations
+→ 1. Statistical interpretation
+
+[W25_PROJECT14|C] Profile likelihood covers only rho
+→ 1. Statistical interpretation
+
+[W25_PROJECT14|C] SIRS model uses Poisson measurement model without justification
+→ 1. Statistical interpretation
+
+[W25_PROJECT14|C] SIRS beta switch at t=261 is not biologically motivated
+→ 5. Domain / data context
+
+[W25_PROJECT14|C] SEIRS mu_EI estimate yields implausibly short latent period
+→ 5. Domain / data context
+
+[W25_PROJECT14|C] SIRS best_index mismatch in conclusion
+→ 6. Technical / coding error
+
+[W25_PROJECT14|C] SEIRS global search seeded from influenza_params.csv but CSV state is ambiguous
+→ 6. Technical / coding error
+
+[W25_PROJECT15|A] Global search IF2 initialized from previous mif2 result, not base pomp object
+→ 6. Technical / coding error
+
+[W25_PROJECT15|A] Initial particle filter benchmark computed on simulated data, not real data
+→ 6. Technical / coding error
+
+[W25_PROJECT15|A] Heston process equation in code does not match text specification
+→ 6. Technical / coding error
+
+[W25_PROJECT15|A] No profile likelihoods computed; parameter identifiability not formally assessed
+→ 1. Statistical interpretation
+
+[W25_PROJECT15|A] Duplicate stew() file name invalidates new global search for basic Breto
+→ 6. Technical / coding error
+
+[W25_PROJECT15|C] Degrees of freedom for t-distribution fixed without formal justification
+→ 1. Statistical interpretation
+
+[W25_PROJECT15|C] Data reproducibility: Fear & Greed Index fetched live from API
+→ 6. Technical / coding error
+
+[W25_PROJECT15|C] Stationarity of FG Index assessed only by ACF inspection, not formal test
+→ 1. Statistical interpretation
+
+[W25_PROJECT15|C] sigma_nu converges to zero without identifiability discussion
+→ 1. Statistical interpretation
+
+[W25_PROJECT15|C] Title typo: "olatility" should be "Volatility"
+→ 4. Presentation / visualization
+
+[W25_PROJECT15|C] H_0 non-convergence dismissed without investigation
+→ 3. Argumentation / narrative
+
+[W25_PROJECT15|C] No final MLE parameter table for reproducibility
+→ 4. Presentation / visualization
+
+[W25_PROJECT15|C] Model comparison narrative inconsistent with POMP log-likelihood direction
+→ 3. Argumentation / narrative
+
+[W25_PROJECT16|A] Related skill: sarima-baseline-audit (invalid log-likelihood comparison between ARMA-family and POMP models with different observation models).
+→ 1. Statistical interpretation
+
+[W25_PROJECT16|A] Global search initialized from previous mif2 result objects (all three searches)
+→ 6. Technical / coding error
+
+[W25_PROJECT16|A] Accumulator variable H tracks recoveries, not new infections
+→ 6. Technical / coding error
+
+[W25_PROJECT16|A] SIR global search box excludes the region containing the MLE
+→ 6. Technical / coding error
+
+[W25_PROJECT16|A] SEIR model fails to distinguish outbreak from endemic transmission (base_beta ≈ outbreak_beta at MLE)
+→ 1. Statistical interpretation
+
+[W25_PROJECT16|C] Label error in EDA plot
+→ 4. Presentation / visualization
+
+[W25_PROJECT16|C] ARCH-X specification
+→ 2. Model improvement direction
+
+[W25_PROJECT16|C] rw.sd for global SIR search not explicitly set
+→ 6. Technical / coding error
+
+[W25_PROJECT16|C] SEIR initial conditions
+→ 1. Statistical interpretation
+
+[W25_PROJECT16|C] Missing data imputation not documented for POMP
+→ 3. Argumentation / narrative
+
+[W25_PROJECT16|C] No profile likelihoods reported
+→ 1. Statistical interpretation
+
+[W25_PROJECT17|A] Global search uses previous mif2 result as first argument to mif2 — all three models
+→ 6. Technical / coding error
+
+[W25_PROJECT17|A] Log-likelihood comparison between SV and GARCH models is invalid
+→ 1. Statistical interpretation
+
+[W25_PROJECT17|A] Hardcoded event windows introduce look-ahead bias
+→ 6. Technical / coding error
+
+[W25_PROJECT17|A] Initial filtered log-likelihoods are reported for simulated data, not real data
+→ 6. Technical / coding error
+
+[W25_PROJECT17|A] No profile likelihoods computed for any parameter
+→ 1. Statistical interpretation
+
+[W25_PROJECT17|A] No non-mechanistic benchmark comparison for the POMP models
+→ 2. Model improvement direction
+
+[W25_PROJECT17|A] Model comparison AIC table uses hardcoded log-likelihoods not computed from the same data or model version
+→ 6. Technical / coding error
+
+[W25_PROJECT17|A] Inadequate model diagnostics — no conditional log-likelihood plot, no filtering distribution plot
+→ 1. Statistical interpretation
+
+[W25_PROJECT17|A] Daily data loaded in Section 2.1 but only used for a visualization — no analysis justification
+→ 3. Argumentation / narrative
+
+[W25_PROJECT17|C] Simulated log-likelihood notation mismatch.
+→ 4. Presentation / visualization
+
+[W25_PROJECT17|C] tau receives rw.sd = 1 in the modified models.
+→ 6. Technical / coding error
+
+[W25_PROJECT17|C] write.table appending in local and global CSV export chunks is never read back.
+→ 6. Technical / coding error
+
+[W25_PROJECT17|C] GARCH AIC table selection has numerical tie-breaking ambiguity.
+→ 1. Statistical interpretation
+
+[W25_PROJECT17|C] No seasonal decomposition of the volatility time series.
+→ 2. Model improvement direction
+
+[W25_PROJECT17|C] Parameter estimates not reported in any table.
+→ 4. Presentation / visualization
+
+[W25_PROJECT17|C] Missing file Daily_New_York_Harbor_Conventional_Gasoline_Regular_Spot_Price_FOB.csv.
+→ 6. Technical / coding error
+
+=== TALLY ===
+Statistical interpretation: 287
+Model improvement direction: 50
+Argumentation / narrative: 72
+Presentation / visualization: 99
+Domain / data context: 38
+Technical / coding error: 403
+Total: 949

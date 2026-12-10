@@ -3,7 +3,7 @@ import glob
 from collections import defaultdict
 from pathlib import Path
 
-DATA_DIR = Path(__file__).parent.parent / "results" / "comparator"
+DATA_DIR = Path(__file__).parent.parent.parent / "results" / "comparator"
 
 def get_semester(fname):
     fname = fname.lower()
