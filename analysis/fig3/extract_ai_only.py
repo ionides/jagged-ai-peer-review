@@ -1,7 +1,7 @@
 """
 Extracts the AI-only findings (Comparator categories A = major, C = minor) for each AI
 reviewer, using the reviewer's OWN finding title from its original review, not the
-Comparator's one-line paraphrase (which is what ac_findings.txt contains).
+Comparator's one-line paraphrase.
 
 How: for each project and reviewer, the original review's weakness sections are split
 into findings (title + body). Every finding line in the Comparator's section for that

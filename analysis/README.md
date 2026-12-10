@@ -33,8 +33,7 @@ Output: `theme_counts_setA.csv`, `theme_counts_setB.csv`, `theme_counts_ai_all.c
 
 Produces the per-agent matrix of AI-unique (A/C) findings (`fig-matrix`)
 
-1. **`extract_ac_findings.py`**: Pulls every AI-unique (A/C) finding into `ac_findings.txt` for preliminary anecdote-hunting.
-2. **`matrix_comparison.py`**: Generates `matrix_comparison.png`. Per-agent "X.X/proj" counts (blocks 2-4) are computed directly from `comparator_results.csv`. The specific labels shown in each row are hard-coded rather than regenerated per run, since repeated LLM categorization are not guaranteed to reproduce identical groupings. 
+1. **`matrix_comparison.py`**: Generates `matrix_comparison.png`. Per-agent "X.X/proj" counts (blocks 2-4) are computed directly from `comparator_results.csv`. The row labels were chosen by asking Claude to identify the most commonly recurring themes among each agent's AI-unique (A/C) findings, and are hard-coded rather than regenerated per run, since repeated LLM categorization is not guaranteed to reproduce identical groupings. The full list of each agent's A/C findings is in `fig3/ai_only_*.txt`. 
 
 **Output**: `matrix_comparison.png`: `ms.qmd`'s Figure 4 (`fig-matrix`)
 
