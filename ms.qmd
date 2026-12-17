@@ -440,9 +440,9 @@ clustered into five recurring themes, shown in @fig-themes.
 #| fig-pos: "H"
 pie_colors = ['#4C72B0', '#DD8452', '#55A868', '#C44E52', '#8172B3', '#937860']
 INSIDE_MIN = 8      # slices below this % get a smaller label turned along the slice
-panels = [(theme_df, "Human issues missed\nby all four agents"),
-          (theme_B, "Human issues found\nby at least one agent"),
-          (theme_AI, "AI-only findings\n(all four agents)")]
+panels = [(theme_df, "(a) Human issues missed\nby all four agents"),
+          (theme_B, "(b) Human issues found\nby at least one agent"),
+          (theme_AI, "(c) AI-only findings\n(all four agents)")]
 
 fig, axes = plt.subplots(1, 3, figsize=(21, 7.8))
 for ax, (panel_df, title) in zip(axes, panels):
