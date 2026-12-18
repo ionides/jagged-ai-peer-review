@@ -906,13 +906,15 @@ result.style.hide()
 ```{python}
 #| echo: false
 #| label: tbl-themes
-#| tbl-cap: "Counts of human-only findings (E category for all agents) by theme across all semesters."
+#| tbl-cap: "Theme counts (and percentages within each column) for the three sets in Figure 3: (a) human issues missed by all four agents, (b) human issues found by at least one agent, and (c) AI-only findings from all four agents, aggregated over the four semesters."
 def count_pct(panel_df):
     c = panel_df['Count']
     return [f"{n} ({p:.1f}%)" for n, p in zip(c, c / c.sum() * 100)]
 tbl = pd.DataFrame({'Theme': theme_df['Theme'],
-                    'Missed by all agents': count_pct(theme_df),
-                    'Found by at least one agent': count_pct(theme_B),
-                    'AI-only': count_pct(theme_AI)})
+                    '(a) Missed by all agents': count_pct(theme_df),
+                    '(b) Found by at least one agent': count_pct(theme_B),
+                    '(c) AI-only': count_pct(theme_AI)})
+tbl = tbl.iloc[theme_df['Count'].sort_values(ascending=False, kind='stable').index]
+tbl.loc[len(tbl)] = ['Total'] + [str(int(d['Count'].sum())) for d in (theme_df, theme_B, theme_AI)]
 tbl.style.hide()
 ```
